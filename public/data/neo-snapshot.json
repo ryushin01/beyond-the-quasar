@@ -1,23 +1,7 @@
 {
-  "fetchedAt": "2026-11-22T04:34:00.296Z",
+  "fetchedAt": "2026-11-23T13:08:18.554Z",
   "source": "NASA/JPL SBDB Close Approach Data API",
   "approaches": [
-    {
-      "designation": "2026 WJ",
-      "name": "(2026 WJ)",
-      "date": "2026-11-22T04:20:13.000Z",
-      "distanceAu": 0.00431411288519246,
-      "velocityKmS": 9.23483672085487,
-      "absoluteMagnitude": 26.97
-    },
-    {
-      "designation": "2026 WC1",
-      "name": "(2026 WC1)",
-      "date": "2026-11-22T23:52:40.000Z",
-      "distanceAu": 0.015095395861493,
-      "velocityKmS": 19.6806971022749,
-      "absoluteMagnitude": 26.773
-    },
     {
       "designation": "2026 WF",
       "name": "(2026 WF)",
@@ -45,10 +29,10 @@
     {
       "designation": "2026 VQ5",
       "name": "(2026 VQ5)",
-      "date": "2026-11-25T21:20:12.000Z",
-      "distanceAu": 0.0134209173230883,
-      "velocityKmS": 11.679543571448,
-      "absoluteMagnitude": 23.886
+      "date": "2026-11-25T21:20:21.000Z",
+      "distanceAu": 0.013426314054315,
+      "velocityKmS": 11.6839015487765,
+      "absoluteMagnitude": 23.887
     },
     {
       "designation": "2026 VV11",
@@ -61,10 +45,18 @@
     {
       "designation": "2026 VQ19",
       "name": "(2026 VQ19)",
-      "date": "2026-11-26T10:14:00.000Z",
-      "distanceAu": 0.0101229376188139,
-      "velocityKmS": 6.77752425105359,
-      "absoluteMagnitude": 25.299
+      "date": "2026-11-26T10:14:03.000Z",
+      "distanceAu": 0.0101225278987311,
+      "velocityKmS": 6.77719192739731,
+      "absoluteMagnitude": 25.278
+    },
+    {
+      "designation": "2026 WX1",
+      "name": "(2026 WX1)",
+      "date": "2026-11-26T20:14:20.000Z",
+      "distanceAu": 0.0356464934987276,
+      "velocityKmS": 8.70945662690876,
+      "absoluteMagnitude": 27.577
     },
     {
       "designation": "2026 WU1",
@@ -150,8 +142,8 @@
       "designation": "2026 QQ8",
       "name": "(2026 QQ8)",
       "date": "2026-12-13T13:39:49.000Z",
-      "distanceAu": 0.00903690078195964,
-      "velocityKmS": 0.796699973751417,
+      "distanceAu": 0.0090369005698778,
+      "velocityKmS": 0.796699979692635,
       "absoluteMagnitude": 31.367
     },
     {
