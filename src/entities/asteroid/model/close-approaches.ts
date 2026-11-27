@@ -1,6 +1,8 @@
 import { useQuery } from '@tanstack/vue-query'
 import { computed, type Ref } from 'vue'
 
+import { getJson } from '@/shared/api'
+
 import { toCloseApproach, type CloseApproach } from '../lib/approach'
 
 interface Snapshot {
@@ -9,10 +11,8 @@ interface Snapshot {
   approaches: CloseApproach[]
 }
 
-async function fetchSnapshot(): Promise<Snapshot> {
-  const response = await fetch(`${import.meta.env.BASE_URL}data/neo-snapshot.json`)
-  if (!response.ok) throw new Error(`Close approach request failed: ${response.status}`)
-  const body = (await response.json()) as { fetchedAt?: unknown; source?: unknown; approaches?: unknown }
+async function fetchSnapshot({ signal }: { signal?: AbortSignal } = {}): Promise<Snapshot> {
+  const body = await getJson<{ fetchedAt?: unknown; source?: unknown; approaches?: unknown }>(`${import.meta.env.BASE_URL}data/neo-snapshot.json`, { signal })
   const approaches = Array.isArray(body.approaches) ? body.approaches.map(toCloseApproach).filter((item): item is CloseApproach => item !== null) : []
   return { fetchedAt: String(body.fetchedAt ?? ''), source: String(body.source ?? ''), approaches }
 }

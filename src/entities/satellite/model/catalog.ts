@@ -2,14 +2,15 @@ import { useQuery } from '@tanstack/vue-query'
 import { useIntervalFn, useNow } from '@vueuse/core'
 import { computed } from 'vue'
 
+import { getJson } from '@/shared/api'
+
 import { staleSnapshotDays } from '../lib/freshness'
 import { classifyOrbit, tleEpoch } from '../lib/orbit'
 import type { Satellite, Snapshot } from './types'
 
-async function fetchSnapshot(): Promise<Snapshot> {
-  const response = await fetch(`${import.meta.env.BASE_URL}data/tle-snapshot.json`)
-  if (!response.ok) throw new Error(`Catalog request failed: ${response.status}`)
-  return response.json() as Promise<Snapshot>
+/** TLE는 텍스트(3줄 형식)가 아니라 스냅샷 JSON 안의 `line1`·`line2` 문자열로 받습니다. */
+function fetchSnapshot({ signal }: { signal?: AbortSignal } = {}): Promise<Snapshot> {
+  return getJson<Snapshot>(`${import.meta.env.BASE_URL}data/tle-snapshot.json`, { signal })
 }
 
 function toSatellites(snapshot: Snapshot): Satellite[] {

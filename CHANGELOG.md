@@ -1,5 +1,13 @@
 # 버전 기록
 
+## 1.3.2 (2026-11-27)
+
+리팩터링: 데이터 요청을 Fetch API 직접 호출에서 ofetch로.
+
+- 궤도 카탈로그·소행성 접근·우주 기상의 `queryFn`이 공용 도우미 `shared/api`의 `getJson`(ofetch, `responseType: 'json'`)으로 받음. Vue Query는 그대로 두고, `queryFn`의 `signal`을 요청에 넘겨 화면을 떠나면 진행 중인 요청을 멈춤
+- 동작은 그대로: ofetch의 자동 재시도(기본 1회)를 끄고 재시도는 Vue Query `retry`에 맡김, JSON이 아니거나 빈 본문은 `response.json()`처럼 실패로 봄, NOAA 8초 시간 제한과 스냅샷 대체·CSP는 그대로
+- 도우미와 우주 기상 대체·취소 동작의 단위 테스트 추가
+
 ## 1.3.1 (2026-11-22)
 
 유지보수: 의존성 패치, 타입 단언 정리, 단위 테스트 속도.
