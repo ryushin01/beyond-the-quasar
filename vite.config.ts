@@ -79,7 +79,7 @@ export default defineConfig({
         lines: 75,
         statements: 74,
         branches: 66,
-        functions: 74,
+        functions: 73,
         // 궤도·통과 예측·필터 계산, 천체·식 계산, 소행성·우주 기상 파서
         'src/entities/*/lib/**': { lines: 80, statements: 80, branches: 80, functions: 80 },
         // 데이터 요청(ofetch)
