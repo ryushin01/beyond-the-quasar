@@ -1,6 +1,8 @@
 import { useQuery } from '@tanstack/vue-query'
 import { computed, type Ref } from 'vue'
 
+import { getJson, withTimeout } from '@/shared/api'
+
 import { parseKp, parseScales, type SpaceWeather } from '../lib/parse'
 
 const SCALES_URL = 'https://services.swpc.noaa.gov/products/noaa-scales.json'
@@ -15,21 +17,16 @@ export interface SpaceWeatherResult {
   snapshotAt: Date | null
 }
 
-async function getJson(url: string, signal?: AbortSignal): Promise<unknown> {
-  const response = await fetch(url, signal ? { signal } : undefined)
-  if (!response.ok) throw new Error(`Space weather request failed: ${response.status}`)
-  return response.json()
-}
-
-async function fetchLive(): Promise<SpaceWeather> {
-  const signal = AbortSignal.timeout(LIVE_TIMEOUT_MS)
-  const [scales, kp] = await Promise.all([getJson(SCALES_URL, signal), getJson(KP_URL, signal)])
+async function fetchLive(querySignal?: AbortSignal): Promise<SpaceWeather> {
+  // 두 요청이 한 시간 제한을 함께 씁니다(둘 중 늦은 쪽까지 8초).
+  const signal = withTimeout(LIVE_TIMEOUT_MS, querySignal)
+  const [scales, kp] = await Promise.all([getJson(SCALES_URL, { signal }), getJson(KP_URL, { signal })])
   return { ...parseScales(scales), kp: parseKp(kp) }
 }
 
 /** `public/data/space-weather-snapshot.json`(`bun run data:space-weather`, 주간 갱신) */
-async function fetchSnapshot(): Promise<SpaceWeatherResult> {
-  const body = await getJson(`${import.meta.env.BASE_URL}data/space-weather-snapshot.json`)
+async function fetchSnapshot(signal?: AbortSignal): Promise<SpaceWeatherResult> {
+  const body = await getJson(`${import.meta.env.BASE_URL}data/space-weather-snapshot.json`, { signal })
   if (typeof body !== 'object' || body === null) throw new Error('Space weather snapshot is not an object')
   const { scales, kp, fetchedAt } = body as { scales?: unknown; kp?: unknown; fetchedAt?: unknown }
   const at = new Date(String(fetchedAt ?? ''))
@@ -37,11 +34,11 @@ async function fetchSnapshot(): Promise<SpaceWeatherResult> {
 }
 
 /** NOAA에서 받지 못하면(오프라인·차단·시간 초과·형식 오류) 저장소의 스냅샷을 보여 줍니다. */
-export async function fetchSpaceWeather(): Promise<SpaceWeatherResult> {
+export async function fetchSpaceWeather({ signal }: { signal?: AbortSignal } = {}): Promise<SpaceWeatherResult> {
   try {
-    return { weather: await fetchLive(), snapshotAt: null }
+    return { weather: await fetchLive(signal), snapshotAt: null }
   } catch {
-    return fetchSnapshot()
+    return fetchSnapshot(signal)
   }
 }
 
