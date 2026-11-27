@@ -92,7 +92,7 @@
     "eslint-plugin-vuejs-accessibility": "^2.6.3",
     "fontverter": "2.1.0",
     "harfbuzzjs": "1.6.4",
-    "histoire": "^1.0.0-beta.1",
+    "histoire": "^1.0.0-beta.2",
     "jsdom": "^31.0.1",
     "oxlint": "^1.94.0",
     "sass-embedded": "^1.108.2",
