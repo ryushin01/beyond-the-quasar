@@ -17,6 +17,8 @@ const TIME_WRAP_SECONDS = 3600
 const SLOW_FRAME_MS = 34
 const SAMPLE_FRAMES = 40
 const MIN_QUALITY = 0.45
+/** 이보다 느린 장이 나오면 바로 가장 낮은 해상도로 내립니다. */
+const STALL_FRAME_MS = 120
 
 const { enabled } = useMotionPreference()
 const canvas = ref<HTMLCanvasElement>()
@@ -36,10 +38,22 @@ let from = props.active
 let to = props.active
 let changedAt = -Infinity
 
+/** 소프트웨어 렌더러(SwiftShader·llvmpipe 등)인지. GPU가 없는 CI·가상 머신에서 셰이더가 화면을 멈추게 하지 않으려고 봅니다. */
+function isSoftwareRenderer(context: WebGLRenderingContext): boolean {
+  const info = context.getExtension('WEBGL_debug_renderer_info')
+  const renderer = String(context.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : context.RENDERER) ?? '')
+  return /swiftshader|llvmpipe|software|softpipe/i.test(renderer)
+}
+
 function setup(): boolean {
   // GPU 가속이 없으면 잡음 계산이 CPU에서 돌아 화면이 멈추므로 정적 대체 화면을 씁니다.
   gl = canvas.value?.getContext('webgl', { antialias: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !props.allowSoftware }) ?? null
   if (!gl) return false
+  if (!props.allowSoftware && isSoftwareRenderer(gl)) {
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+    gl = null
+    return false
+  }
   const found = createFullscreenShader(gl, VERTEX_SHADER, FRAGMENT_SHADER, UNIFORMS)
   if (!found) return false
   uniforms = found
@@ -80,6 +94,14 @@ function adaptQuality(now: number): void {
     frameCount += 1
   }
   lastFrameAt = now
+  // 한 장이 눈에 띄게 오래 걸리면 평균을 기다리지 않고 바로 해상도를 낮춥니다.
+  if (frameCount > 0 && frameSum / frameCount > STALL_FRAME_MS && quality > MIN_QUALITY) {
+    quality = MIN_QUALITY
+    frameSum = 0
+    frameCount = 0
+    resize()
+    return
+  }
   if (frameCount < SAMPLE_FRAMES) return
   const average = frameSum / frameCount
   frameSum = 0

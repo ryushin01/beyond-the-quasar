@@ -9,7 +9,9 @@ const OUT = 'docs/images'
 const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(',')) : null
 const wanted = (name) => !ONLY || ONLY.has(name)
 // WebGL(블랙홀·궤도 지구본)이 그려지도록 소프트웨어 렌더러를 켭니다.
-const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
+// 「우주에서 지구를 보다」는 소프트웨어 렌더러에서 정적 대체 화면을 쓰므로, 그 화면은 GPU로 찍습니다(맥: GL=metal).
+const GL = process.env.GL ? [`--use-angle=${process.env.GL}`] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+const browser = await chromium.launch({ args: [...GL, '--ignore-gpu-blocklist'] })
 
 const DESKTOP = { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }
 const MOBILE = { viewport: { width: 393, height: 800 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }

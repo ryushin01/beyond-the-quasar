@@ -55,7 +55,10 @@ function next(): void {
 }
 
 useEventListener(window, 'scroll', onScroll, { passive: true })
-useEventListener(window, 'resize', onScroll, { passive: true })
+// 창 크기가 바뀔 때는 장만 다시 고르고 맞춰 서지는 않습니다(Lighthouse 전체 화면 캡처처럼 화면 높이가 크게 바뀔 때 스크롤이 튀지 않게).
+useEventListener(window, 'resize', () => {
+  if (!frame) frame = requestAnimationFrame(measure)
+}, { passive: true })
 
 onMounted(measure)
 onBeforeUnmount(() => {
