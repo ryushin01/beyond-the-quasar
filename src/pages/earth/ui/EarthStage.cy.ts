@@ -17,8 +17,9 @@ describe('EarthStage (실제 브라우저)', () => {
   CHAPTERS.forEach((chapter, index) => {
     it(`${chapter} 장면을 대체 화면 없이 WebGL로 그린다`, () => {
       cy.mount(Framed, { props: { active: index } })
+      // 소프트웨어 렌더링은 느려서 내부 해상도를 가장 낮게(틀 480px의 45%) 내릴 수 있으므로 그 아래로만 떨어지지 않는지 봅니다.
       cy.get('.stage__canvas').should(($canvas) => {
-        expect(($canvas[0] as HTMLCanvasElement).height, '셰이더 준비 후 크기 맞춤').to.be.greaterThan(300)
+        expect(($canvas[0] as HTMLCanvasElement).height, '셰이더 준비 후 크기 맞춤').to.be.greaterThan(200)
       })
       cy.get('.stage__fallback').should('not.exist')
       cy.get('.stage__canvas').should(($canvas) => {
