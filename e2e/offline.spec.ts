@@ -32,6 +32,7 @@ const SCREENS = [
   { path: '/control?sat=25544', heading: /위성 관제/ },
   { path: '/catalog', heading: /위성 카탈로그/ },
   { path: '/observatory', heading: /천체 관측/ },
+  { path: '/earth', heading: /우주에서 지구를 보다/ },
   { path: '/event', heading: /사건의 지평선/ },
 ]
 
@@ -47,6 +48,13 @@ for (const { path, heading } of SCREENS) {
     expect(await violations(page)).toEqual([])
   })
 }
+
+test('오프라인 우주에서 지구를 보다: 첫 장 제목·본문·이동 단추가 보인다', async ({ page }) => {
+  await page.goto('/earth')
+  await expect(page.getByRole('heading', { level: 1, name: /우주에서\s*지구를\s*내려다보다/ })).toBeVisible()
+  await expect(page.getByText(/국제우주정거장/)).toBeVisible()
+  await expect(page.getByRole('link', { name: '위성 관제 보기' })).toBeVisible()
+})
 
 test('오프라인 관제: 궤도 스냅샷으로 위성을 추적한다', async ({ page }) => {
   await page.goto('/control?sat=25544')

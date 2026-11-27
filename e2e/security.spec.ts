@@ -31,7 +31,7 @@ const violations = (page: import('@playwright/test').Page) => page.evaluate(() =
 
 test('운영 CSP에서 화면과 주요 조작이 위반 없이 동작한다', async ({ page }) => {
   test.setTimeout(90_000)
-  for (const path of ['/', '/control', '/catalog?view=globe', '/observatory', '/event', '/missing']) {
+  for (const path of ['/', '/control', '/catalog?view=globe', '/observatory', '/earth', '/event', '/missing']) {
     await page.goto(path)
     await page.waitForLoadState('networkidle')
     expect(await violations(page), path).toEqual([])

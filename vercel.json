@@ -5,8 +5,8 @@
   "buildCommand": "bun run build:site",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/:page(control|catalog|observatory|event)", "destination": "/:page/index.html" },
-    { "source": "/:page(control|catalog|observatory|event)/", "destination": "/:page/index.html" }
+    { "source": "/:page(control|catalog|observatory|earth|event)", "destination": "/:page/index.html" },
+    { "source": "/:page(control|catalog|observatory|earth|event)/", "destination": "/:page/index.html" }
   ],
   "headers": [
     {

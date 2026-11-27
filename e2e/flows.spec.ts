@@ -376,6 +376,57 @@ test.describe('이벤트 화면', () => {
   })
 })
 
+test.describe('우주에서 지구를 보다', () => {
+  test.use({ reducedMotion: 'reduce', locale: 'ko-KR' })
+
+  test('메뉴 04로 들어오고, 이벤트는 05로 밀린다', async ({ page, isMobile }) => {
+    await page.goto('/catalog')
+    if (isMobile) {
+      await page.getByRole('button', { name: '메뉴 열기' }).click()
+      const menu = page.getByRole('dialog', { name: '주요 메뉴' })
+      // 번호는 장식 글자라 링크 이름에서 빠지므로 보이는 글자로 확인합니다.
+      await expect(menu.getByRole('listitem').nth(4)).toContainText(/05\s*이벤트/)
+      await expect(menu.getByRole('listitem').nth(3)).toContainText(/04\s*우주에서 지구를 보다/)
+      await menu.getByRole('link', { name: '우주에서 지구를 보다' }).click()
+    } else {
+      const nav = page.getByRole('navigation', { name: '주요 메뉴' })
+      await expect(nav.getByRole('listitem').nth(3)).toContainText('04')
+      await expect(nav.getByRole('listitem').nth(4)).toContainText(/05\s*이벤트/)
+      await nav.getByRole('link', { name: '우주에서 지구를 보다' }).click()
+    }
+    // 새 화면은 지연 로딩하므로 부하가 큰 환경에서도 버티게 넉넉히 기다립니다.
+    await expect(page).toHaveURL(/\/earth$/, { timeout: 15_000 })
+    await expect(page.getByRole('heading', { level: 1, name: /우주에서\s*지구를\s*내려다보다/ })).toBeVisible({ timeout: 15_000 })
+    // 모바일 메뉴는 닫히며 메뉴 단추로 초점을 돌려주므로 본문 초점은 넓은 화면에서만 봅니다.
+    if (!isMobile) await expect(page.locator('main')).toBeFocused()
+  })
+
+  test('홈의 시스템 목록에서 들어온다', async ({ page }) => {
+    await page.goto('/')
+    await page.getByRole('link', { name: /우주에서 지구를 보다.*관측 이야기/ }).click()
+    await expect(page).toHaveURL(/\/earth$/)
+  })
+
+  test('목차로 장을 옮기면 그 장의 제목이 보이고 현재 위치가 바뀐다', async ({ page, isMobile }) => {
+    test.skip(isMobile, '좁은 화면에서는 목차 대신 다음 단추를 씁니다')
+    await page.goto('/earth')
+    const rail = page.getByRole('navigation', { name: '지구 관측 구역' })
+    await rail.getByRole('link', { name: '유산' }).click()
+    await expect(page.locator('#earth-legacy')).toBeFocused()
+    await expect(rail.getByRole('link', { name: '유산' })).toHaveAttribute('aria-current', 'location')
+    await expect(page.getByRole('heading', { level: 2, name: /그리고\s*내일의\s*지도를\s*그리다/ })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 })).toBeHidden()
+  })
+
+  test('아래 띠의 다음 단추로 한 장씩 넘긴다', async ({ page, isMobile }) => {
+    test.skip(!isMobile, '넓은 화면에서는 다음 단추 대신 스크롤 안내를 보여 줍니다')
+    await page.goto('/earth')
+    await page.getByRole('button', { name: '다음' }).click()
+    await expect(page.getByRole('heading', { level: 2, name: /강과\s*구름을\s*매일\s*다시\s*읽다/ })).toBeVisible()
+    await expect(page.getByRole('link', { name: '위성 카탈로그 보기' })).toBeVisible()
+  })
+})
+
 test.describe('Histoire 바로가기', () => {
   test.use({ reducedMotion: 'no-preference', locale: 'ko-KR' })
 

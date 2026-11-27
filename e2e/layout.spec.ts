@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const PATHS = ['/', '/control', '/catalog', '/observatory', '/missing']
+const PATHS = ['/', '/control', '/catalog', '/observatory', '/earth', '/missing']
 
 for (const mode of ['reduce', 'no-preference'] as const) {
   test.describe(`모션 ${mode}`, () => {

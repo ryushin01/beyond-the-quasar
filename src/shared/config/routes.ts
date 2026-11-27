@@ -3,6 +3,7 @@ export const ROUTES = {
   control: '/control',
   catalog: '/catalog',
   observatory: '/observatory',
+  earth: '/earth',
   event: '/event',
 } as const
 

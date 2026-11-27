@@ -12,6 +12,7 @@ export const PAGES = [
   { path: '/control', key: 'control' },
   { path: '/catalog', key: 'catalog' },
   { path: '/observatory', key: 'observatory' },
+  { path: '/earth', key: 'earth', usesSnapshot: false },
   { path: '/event', key: 'event', usesSnapshot: false },
 ]
 
