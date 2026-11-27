@@ -1,12 +1,28 @@
 name: CI
 
+# 검사 내용은 `bun run check <단계>`(scripts/check.mjs) 하나에 모아 두고, 여기서는 단계를 작업으로 나눠 동시에 돌립니다.
+# 로컬에서는 `bun run check`로 같은 검사를 차례로 돌립니다.
 on:
   push:
     branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'LICENSE', '.github/ISSUE_TEMPLATE/**']
   pull_request:
+    paths-ignore: ['**.md', 'docs/**', 'LICENSE', '.github/ISSUE_TEMPLATE/**']
+
+# 같은 브랜치에 새로 푸시하면 앞선 실행을 멈춥니다(main은 병합마다 끝까지 돌립니다).
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+env:
+  BUN_VERSION: 1.4.4
 
 jobs:
-  verify:
+  static:
+    name: 린트·타입·단위 테스트
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -14,18 +30,231 @@ jobs:
         with:
           node-version-file: .nvmrc
       - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
       - run: bun install --frozen-lockfile
-      - run: bun run lint
-      - run: bun run typecheck
-      - run: bun run test
-      - run: bun run build
-      - run: bun run story:build
-      - run: bunx playwright install --with-deps chromium
-      - run: bun run test:e2e
-      - run: bun run size
-      - run: bun run lhci
-      # 모바일(느린 4G, CPU 4배 느림)은 기준선을 쌓는 중이라 경고만 남깁니다.
-      - run: bun run lhci:mobile
-      # 캔버스·WebGL 컴포넌트를 실제 브라우저에서 확인합니다. bun은 설치 스크립트를 돌리지 않으므로 실행 파일을 따로 받습니다.
-      - run: bunx cypress install
-      - run: bun run test:component
+      # Vitest 결과 순서·Vite 의존성 미리 묶기 캐시
+      - uses: actions/cache@v6
+        with:
+          path: node_modules/.vite
+          key: vite-test-${{ runner.os }}-${{ hashFiles('bun.lock', 'vite.config.ts') }}-${{ github.sha }}
+          restore-keys: vite-test-${{ runner.os }}-${{ hashFiles('bun.lock', 'vite.config.ts') }}-
+      # 커버리지 표는 이 단계가 $GITHUB_STEP_SUMMARY에 씁니다.
+      - run: bun run check static
+      - name: 커버리지 리포트(실패할 때만)
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: coverage/
+          retention-days: 7
+
+  build:
+    name: 빌드·Histoire·번들 예산
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun install --frozen-lockfile
+      # Vite·Histoire 의존성 미리 묶기 캐시
+      - uses: actions/cache@v6
+        with:
+          path: |
+            node_modules/.vite
+            node_modules/.histoire
+          key: vite-build-${{ runner.os }}-${{ hashFiles('bun.lock', 'vite.config.ts', 'histoire.config.ts') }}
+      - run: bun run check build
+      # 빌드 결과를 E2E·시각 회귀·Lighthouse가 다시 씁니다(다시 빌드하지 않음).
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: |
+            dist/
+            .histoire/dist/
+          include-hidden-files: true
+          retention-days: 1
+
+  e2e:
+    name: E2E (${{ matrix.shard }}/2)
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+      - id: playwright
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - id: browsers
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - if: steps.browsers.outputs.cache-hit != 'true'
+        run: bunx playwright install --with-deps chromium
+      - if: steps.browsers.outputs.cache-hit == 'true'
+        run: bunx playwright install-deps chromium
+      - run: bun run check e2e
+        env:
+          E2E_SHARD: ${{ matrix.shard }}/2
+      - name: E2E 리포트(실패할 때만)
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-report-${{ matrix.shard }}
+          path: test-results/
+          retention-days: 7
+
+  visual:
+    name: 시각 회귀
+    needs: build
+    runs-on: ubuntu-latest
+    # 기준 이미지를 만든 것과 같은 Linux 이미지에서 비교합니다(로컬은 scripts/visual-docker.sh).
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm install -g --silent bun@${{ env.BUN_VERSION }}
+      # 이 작업은 Cypress를 쓰지 않으므로 실행 파일을 받지 않습니다.
+      - run: echo CYPRESS_INSTALL_BINARY=0 >> "$GITHUB_ENV"
+      - uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: bun-container-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-container-
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+      - run: bun run check visual
+      - name: 시각 차이 이미지(실패할 때만)
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-diff
+          path: |
+            test-results/
+            playwright-report-visual/
+          retention-days: 7
+
+  lighthouse:
+    name: Lighthouse ${{ matrix.name }}
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      # 데스크톱은 화면마다 3번씩 재므로 주소를 나눠 동시에 돌립니다. 화면별 기준(lighthouserc.json의 assertMatrix)은 그대로입니다.
+      matrix:
+        include:
+          - { name: 데스크톱 1, profile: desktop, urls: '/,/catalog' }
+          - { name: 데스크톱 2, profile: desktop, urls: '/control,/observatory' }
+          - { name: 데스크톱 3, profile: desktop, urls: '/earth,/event' }
+          - { name: 모바일, profile: mobile, urls: '' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+      - run: bun run check lighthouse
+        env:
+          LHCI_PROFILE: ${{ matrix.profile }}
+          LHCI_URLS: ${{ matrix.urls || '' }}
+      - name: Lighthouse 리포트(실패할 때만)
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-${{ strategy.job-index }}
+          path: .lighthouseci/
+          include-hidden-files: true
+          retention-days: 7
+
+  component:
+    name: Cypress 컴포넌트
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun install --frozen-lockfile
+      - id: cypress
+        run: echo "version=$(node -p "require('cypress/package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cache/Cypress
+            node_modules/.vite
+          key: cypress-${{ runner.os }}-${{ steps.cypress.outputs.version }}-${{ hashFiles('bun.lock', 'vite.config.ts') }}
+          restore-keys: cypress-${{ runner.os }}-${{ steps.cypress.outputs.version }}-
+      - run: bun run check component
+      - name: Cypress 화면(실패할 때만)
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cypress
+          path: |
+            cypress/screenshots/
+            cypress/videos/
+          retention-days: 7
+
+  # 모든 작업의 결과를 하나로 모읍니다(예전 단일 작업 이름 verify를 그대로 씁니다).
+  verify:
+    if: always()
+    needs: [static, build, e2e, visual, lighthouse, component]
+    runs-on: ubuntu-latest
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
+      - run: echo '모든 검사를 통과했습니다.'

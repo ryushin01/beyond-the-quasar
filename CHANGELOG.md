@@ -1,5 +1,16 @@
 # 버전 기록
 
+## 1.5.2 (2026-11-27)
+
+품질 개선: 커버리지 기준선, 시각 회귀, 3D 화면 프레임 검사, 번들 여유 확보, CI를 한 명령으로 묶고 나눠 돌리기.
+
+- 커버리지: Vitest v8(`bun run test:coverage`). 로직 계층(`entities/*/lib`, `shared/api`) 80%, 전체는 지금 값(줄 75·문장 74·분기 66·함수 73%) 아래로 못 내려가게 기준선을 걸고, CI 실행 요약에 표를 씀
+- 시각 회귀: Playwright `toHaveScreenshot`으로 주요 화면(데스크톱·모바일)과 Histoire 스토리 전체 변형을 비교. 시각·데이터를 고정하고 캔버스(WebGL·three.js)는 가리며 GSAP 연출은 끔. 기준 이미지는 Playwright 공식 Docker 이미지에서 만들고 CI도 같은 컨테이너에서 비교(`bun run test:visual:docker`)
+- 3D 화면 성능: 홈·관제 지구본·지구·이벤트에서 LCP·CLS·긴 작업과 프레임(평균 fps·95번째 프레임 시간)을 재는 E2E(`e2e/performance.spec.ts`)
+- 번들: 차트 눈금을 d3-scale 대신 같은 식의 작은 함수(`shared/lib/scale.ts`)로 그려 d3-scale·d3-format·d3-time·d3-time-format을 뺌. 전체 JS 536.6 → 527.6 kB(예산 540 kB는 그대로)
+- 검사 한 명령: `bun run check`(`scripts/check.mjs`)가 CI와 같은 검사를 돌리고, CI도 단계별로 이것을 부름
+- CI: 작업을 나눠 동시에(정적 검사·빌드·Cypress 먼저, 빌드 결과를 받아 E2E 2개 샤드·시각 회귀·Lighthouse 데스크톱 3묶음+모바일), bun·Vite·Histoire·Playwright·Cypress 캐시, 같은 브랜치의 이전 실행 취소, 문서만 바뀌면 건너뜀. 실패할 때만 리포트·차이 이미지를 7일 보관
+
 ## 1.5.1 (2026-11-27)
 
 수정: 외부가 끊기거나 저장소를 오래 뒤에 받아도 화면이 비지 않게, 오프라인 검사를 모든 화면·상태로 넓힘.

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { extent } from 'd3-array'
-import { scaleLinear } from 'd3-scale'
 import { line } from 'd3-shape'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -10,7 +9,7 @@ import { useObserver } from '@/entities/observer'
 import { lookAngleAt, orbitalPeriodMin, SatelliteTags, stateAt, toSatrec, type Satellite } from '@/entities/satellite'
 import { CopyLinkButton } from '@/features/share-link'
 import { WatchToggle } from '@/features/watch-satellite'
-import { formatDms, formatNumber } from '@/shared/lib'
+import { formatDms, formatNumber, linearScale } from '@/shared/lib'
 import { DataRow } from '@/shared/ui'
 
 const props = defineProps<{ satellite: Satellite }>()
@@ -41,8 +40,8 @@ const profile = computed(() => {
   }
   const [min = 0, max = 1] = extent(samples, (sample) => sample.altitude)
   const pad = Math.max(0.5, (max - min) * 0.15)
-  const x = scaleLinear().domain([0, period.value]).range([0, WIDTH])
-  const y = scaleLinear().domain([min - pad, max + pad]).range([HEIGHT - 4, 4])
+  const x = linearScale([0, period.value], [0, WIDTH])
+  const y = linearScale([min - pad, max + pad], [HEIGHT - 4, 4])
   return {
     min,
     max,

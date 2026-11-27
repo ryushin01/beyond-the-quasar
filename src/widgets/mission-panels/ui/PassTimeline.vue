@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { scaleUtc } from 'd3-scale'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -7,7 +6,7 @@ import { useMissionClock } from '@/entities/clock'
 import { useObserver } from '@/entities/observer'
 import { buildPassSchedule, isVisiblePass, toSatrec, useTracking, useWatchlist, type Pass, type Satellite } from '@/entities/satellite'
 import { ExportPassesButton } from '@/features/export-passes'
-import { formatUtc } from '@/shared/lib'
+import { formatUtc, linearScale, utcHourTicks } from '@/shared/lib'
 
 const props = defineProps<{ satellite: Satellite; satellites: Satellite[] }>()
 
@@ -39,13 +38,14 @@ const exportItems = computed(() =>
   }),
 )
 
-const scale = computed(() => scaleUtc().domain([new Date(startMs.value), new Date(startMs.value + HOURS * 3_600_000)]).range([0, 100]).clamp(true))
-const ticks = computed(() => scale.value.ticks(4).map((tick) => ({ left: scale.value(tick), label: `${String(tick.getUTCHours()).padStart(2, '0')}Z` })))
-const nowLeft = computed(() => scale.value(clock.now))
+const endMs = computed(() => startMs.value + HOURS * 3_600_000)
+const scale = computed(() => linearScale([startMs.value, endMs.value], [0, 100], { clamp: true }))
+const ticks = computed(() => utcHourTicks(startMs.value, endMs.value, 4).map((tick) => ({ left: scale.value(tick), label: `${String(new Date(tick).getUTCHours()).padStart(2, '0')}Z` })))
+const nowLeft = computed(() => scale.value(clock.now.getTime()))
 
 const barStyle = (pass: Pass): Record<string, string> => {
-  const left = scale.value(pass.aos)
-  return { left: `${left}%`, width: `${Math.max(scale.value(pass.los) - left, 0.5)}%` }
+  const left = scale.value(pass.aos.getTime())
+  return { left: `${left}%`, width: `${Math.max(scale.value(pass.los.getTime()) - left, 0.5)}%` }
 }
 const nextLabel = (row: (typeof rows.value)[number]): string => {
   if (!row.next) return t('schedule.none')
