@@ -1,7 +1,7 @@
 # 🔵 Beyond the Quasar
 
 [![CI](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml/badge.svg)](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.4.0-1a3fe0)
+![version](https://img.shields.io/badge/version-1.5.0-1a3fe0)
 ![Histoire](https://img.shields.io/badge/Histoire-1.0_beta-34D399)
 
 군사·항법·기상·통신 위성을 추적하고 오늘 밤의 하늘을 관측하는 위성 관제·천체 관측 웹 앱입니다.
@@ -42,9 +42,13 @@
 |---|---|
 | ![군사 필터를 켠 위성 목록, 지상 궤적 지도, 원격 측정과 상공 현황 패널](docs/images/control-map.jpg) | ![위성을 표시한 지구본과 통과 예측 표](docs/images/control-globe.jpg) |
 
-| 위성 카탈로그 | 위성 상세 |
+| 위성 카탈로그: 첫 화면 | 위성 카탈로그: 탐색 |
 |---|---|
-| ![임무, 운영 주체, 궤도 필터와 군사 위성 플레이트 목록](docs/images/catalog.jpg) | ![SBIRS GEO-1의 임무 유형 도식과 임무, 운영 주체, 발사일, 궤도 값을 보여 주는 대화상자](docs/images/catalog-detail.jpg) |
+| ![검은 바탕에 파란 작은 머리글과 큰 대문자 '위성 카탈로그' 제목, 오른쪽에 파란 선으로 그린 위성, 아래에 빛나는 지구 가장자리](docs/images/catalog-hero.jpg) | ![어두운 타일마다 임무 선 도식과 큰 회색 임무 코드가 있는 군사 위성 목록, 오른쪽의 조건 선택 패널과 아래의 파란 보기 막대](docs/images/catalog.jpg) |
+
+| 위성 상세 | |
+|---|---|
+| ![SBIRS GEO-1의 임무 유형 도식과 임무, 운영 주체, 발사일, 궤도 값을 보여 주는 대화상자](docs/images/catalog-detail.jpg) |
 
 | 궤도 분포도 | 3D 궤도 |
 |---|---|
@@ -67,9 +71,10 @@
 | 메뉴 | 내용 |
 |---|---|
 | 위성 관제 | 위성 151기 실시간 전파, 지상 궤적·가시 범위·낮밤 경계 지도(평면·지구본), 원격 측정, 통과 예측, 관심 위성 24시간 통과 일정, 맨눈으로 보이는 통과 표시, 통과 일정 달력 파일(.ics) 내보내기, 지상국 상공 현황, 근접 위성, 임무 시계 배속, 시뮬레이션 명령 전송 |
-| 위성 카탈로그 | 분류·임무·궤도·운영 주체·겸용 여부 필터와 검색, 플레이트 목록, 경사각·고도 궤도 분포도, 3D 궤도(three.js), 위성 상세(임무 유형 도식, NORAD 번호, 발사일, 원지점, 근지점 등) |
+| 위성 카탈로그 | 분류·임무·궤도·운영 주체·겸용 여부 필터와 검색(임무는 선 도식 타일), 위성·군사 위성·운영 주체·궤도 종류 숫자 요약, 타일 목록, 경사각·고도 궤도 분포도, 3D 궤도(three.js), 위성 상세(임무 유형 도식, NORAD 번호, 발사일, 원지점, 근지점 등) |
 | 천체 관측 | 관측지별 일몰·박명·월출, 달 위상, 하늘 지도, 시각 조절, 퀘이사·은하·성운·성단 고도 곡선, 관측 일지(CSV 내보내기), 내 위치를 관측지로, 우주 위협(NOAA 우주 기상 등급·Kp 지수, 앞으로 60일의 근지구 소행성 접근) |
 | 홈 별자리 | 선택한 지상국의 현재 하늘을 계산한 별자리선·밝은 별·달·행성, 끌어서 방향 전환, 다음 천문 현상 안내 |
+| (카탈로그 디자인) | 레퍼런스: [EnduroSat Space Service](https://www.endurosat.com/space-service/)([CSS Design Awards](https://www.cssdesignawards.com/sites/endurosat-space-service/50293/)). 검은 바탕, 큰 대문자 제목, 파란 선 도식, 아래 단계 막대(보기 전환)와 오른쪽 아래 이동 단추 |
 | 우주에서 지구를 보다 | 관측 위성의 시선을 따라가는 여섯 장(궤도·관측·연결·정밀·목적·유산). 사진 없이 셰이더로 그린 수면 위의 지구·협곡의 강·궤도 빛줄기·도시 불빛, 블록 글리치 장면 전환, 글자마다 깜박이며 켜지는 제목, 왼쪽 목차와 아래 띠(모션 정지·진행 막대·모바일 '다음' 단추). 레퍼런스: [Hubtown](https://hubtown.co.in/)([CSS Design Awards](https://www.cssdesignawards.com/sites/hubtown/49408/)) |
 | 이벤트 | 다음 보름달·절기·월식·일식 계산 일정과 그날 하늘 보기(관측 화면 `?at=`), 일식·월식 망원경 시야와 5분 단위 시각 이동, 광선 적분으로 그린 WebGL 블랙홀, 스크롤로 이어지는 네 구역 |
 | 공통 | Histoire 문서로 가는 워프 전환 버튼, `Ctrl/⌘ K` 검색 팔레트, 관심 위성, 필터·위성이 담긴 공유 링크, 한국어·영어, 밝은·어두운 화면, 모션 정지 버튼과 동작 줄이기 대응, 궤도 데이터가 10일 넘게 오래되면 관제·카탈로그에 경고, 홈 화면에 설치(웹 앱 매니페스트) |
@@ -157,7 +162,7 @@ src/
 | 에이투지체 (A2Z) | 한글 제목·본문 | 300·400·600·700·800 |
 | Roboto Mono | 좌표·시각 (영문·숫자) | 100~700 가변 |
 | 나눔고딕코딩 (화면 글자 파일은 BTQ Coding) | 좌표·시각 (한글) | 400·700 |
-| Hanken Grotesk | 「우주에서 지구를 보다」 제목·본문 (영문 글자만 받음) | 300·400·700 |
+| Hanken Grotesk | 「우주에서 지구를 보다」·위성 카탈로그 제목·본문 (영문 글자만 받음) | 300·400·700 |
 | Commit Mono | 「우주에서 지구를 보다」 아래 띠 (영문 글자만 받음) | 400 |
 
 저작자·라이선스·원본은 아래 출처 표에 있습니다. 모두 같은 사이트에서 제공하고(외부 글꼴 CDN 없음), 첫 화면을 막지 않게 화면을 그린 뒤 받습니다. 에이투지체와 나눔고딕코딩은 화면에 쓰는 글자만 담은 작은 파일을 먼저 쓰고, 나머지 글자 조각은 그 글자를 쓸 때만 받습니다(`bun run fonts`로 다시 만듦, [개발 문서](docs/development.md)). 나눔고딕코딩의 화면 글자 파일은 OFL 예약 글꼴 이름(Nanum) 때문에 'BTQ Coding'으로 이름을 바꿨습니다.
@@ -178,6 +183,6 @@ src/
 | Roboto Mono 글꼴 (font) | The Roboto Mono Project Authors | SIL OFL 1.1 | [googlefonts/robotomono](https://github.com/googlefonts/robotomono) |
 | Gothic A1 글꼴 (font) | HanYang I&C | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Gothic+A1) |
 | Nanum Gothic Coding (나눔고딕코딩) 글꼴 (font; 화면 글자만 남기고 'BTQ Coding'으로 이름을 바꾼 파일 포함 / includes a subset renamed to 'BTQ Coding') | NHN (NAVER), designed by Sandoll Communications | SIL OFL 1.1 | [google/fonts](https://github.com/google/fonts/tree/main/ofl/nanumgothiccoding) |
-| Hanken Grotesk 글꼴 (font; 레퍼런스의 유료 Grotesk 대신 / replaces the reference site's commercial Grotesk) | The Hanken Grotesk Project Authors | SIL OFL 1.1 | [Fontsource](https://fontsource.org/fonts/hanken-grotesk) |
+| Hanken Grotesk 글꼴 (font; 레퍼런스의 유료 Grotesk·Magnetik 대신 / replaces the reference sites' commercial Grotesk and Magnetik) | The Hanken Grotesk Project Authors | SIL OFL 1.1 | [Fontsource](https://fontsource.org/fonts/hanken-grotesk) |
 | Commit Mono 글꼴 (font; 레퍼런스와 같은 무료 글꼴을 Fontsource에서 받음 / same free font as the reference, from Fontsource) | Eigil Nikolajsen | SIL OFL 1.1 | [Fontsource](https://fontsource.org/fonts/commit-mono) |
 | 에이투지체 (A2Z) 글꼴 (font) | 이주임, 오토노머스에이투지 (PT&) | SIL OFL 1.1 | [눈누 (noonnu)](https://noonnu.cc/font_page/1778) |

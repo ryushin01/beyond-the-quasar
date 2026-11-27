@@ -106,19 +106,24 @@ function trackIt(satellite: Satellite): void {
 <style scoped>
 .gallery__count {
   margin: 0 0 1rem;
-  color: var(--muted);
-  font: 500 0.8125rem var(--font-mono);
+  color: #68717d;
+  font: 600 0.8125rem/1 var(--catalog-sans, var(--font-mono));
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
 }
 .gallery__empty {
   padding: 3rem 0;
+  color: #a7b2bf;
   font-size: 1.125rem;
 }
+/* 칸 사이를 1px 선으로만 나눈 타일 격자(참고 사이트의 선택 패널) */
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-  gap: var(--gutter);
+  gap: 1px;
   margin: 0;
-  padding: 0;
+  padding: 1px;
+  background: #1d2026;
   list-style: none;
 }
 .plate-move,

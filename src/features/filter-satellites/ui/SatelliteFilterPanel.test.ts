@@ -40,4 +40,29 @@ describe('SatelliteFilterPanel', () => {
     const text = mount(SatelliteFilterPanel, { props: { satellites, dense: true } }).text()
     expect(text).not.toContain('운영 주체')
   })
+
+  describe('카탈로그용 타일 모양', () => {
+    it('임무는 선 도식 타일로, 분류·궤도는 탭 단추로 같은 필터를 바꾼다', async () => {
+      const wrapper = mount(SatelliteFilterPanel, { props: { satellites, variant: 'tiles' } })
+      const store = useSatelliteFilter()
+      const tile = wrapper.findAll('.tiles__tile').find((button) => button.text().startsWith('군 위성통신'))!
+      expect(tile.find('svg path').attributes('d')).toMatch(/^M/)
+      expect(tile.text()).toContain('2')
+      await tile.trigger('click')
+      expect(store.filter.missions).toEqual(['milsatcom'])
+      expect(tile.attributes('aria-pressed')).toBe('true')
+      const tab = wrapper.findAll('.tiles__tab').find((button) => button.text().startsWith('GEO'))!
+      await tab.trigger('click')
+      expect(store.filter.orbits).toEqual(['GEO'])
+    })
+
+    it('검색 칸과 초기화 단추를 그대로 제공한다', async () => {
+      const wrapper = mount(SatelliteFilterPanel, { props: { satellites, variant: 'tiles' } })
+      expect(wrapper.text()).toContain('조건 선택')
+      expect(wrapper.find('.tiles__reset').exists()).toBe(false)
+      await wrapper.findAll('.tiles__tab').find((button) => button.text().startsWith('군사'))!.trigger('click')
+      await wrapper.get('.tiles__reset').trigger('click')
+      expect(useSatelliteFilter().isActive).toBe(false)
+    })
+  })
 })

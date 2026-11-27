@@ -47,6 +47,15 @@ async function stop(page, id, ratio) {
   await page.waitForTimeout(2200)
 }
 
+/** 카탈로그의 탐색 구역 제목을 헤더 바로 아래에 둡니다. */
+async function toStep(page) {
+  await page.evaluate(() => {
+    const step = document.querySelector('.catalog__step')
+    window.scrollTo({ top: step.getBoundingClientRect().top + window.scrollY - 90, behavior: 'instant' })
+  })
+  await page.waitForTimeout(2500)
+}
+
 /** 이벤트 화면의 장(#event-*)을 화면 맨 위에 둡니다. */
 async function chapter(page, id) {
   await page.evaluate((cid) => {
@@ -183,6 +192,9 @@ for (const [name, query, site] of [
 // 카탈로그: 군사 위성 플레이트, 상세, 궤도 분포도, 3D 궤도
 {
   const { page, context } = await open('/catalog?category=military')
+  await shot(page, 'catalog-hero')
+  // 첫 화면 아래 탐색 구역(타일 목록과 조건 선택 패널)이 화면을 채우게
+  await toStep(page)
   await shot(page, 'catalog')
   await page.getByRole('button', { name: 'SBIRS GEO-1 (USA 230) 상세 정보' }).click()
   await page.waitForTimeout(1500)
@@ -191,6 +203,7 @@ for (const [name, query, site] of [
 }
 {
   const { page, context } = await open('/catalog?category=military&view=orbit')
+  await toStep(page)
   // 군사 위성 점 하나에 포인터를 올려 말풍선을 띄웁니다.
   const box = await page.locator('.scatter__point--mil').nth(8).boundingBox()
   if (box) await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
