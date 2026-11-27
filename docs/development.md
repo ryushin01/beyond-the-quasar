@@ -140,6 +140,14 @@ E2E는 프로덕션 빌드(`bun run build`)를 대상으로 합니다. `4173` �
 
 관제 화면은 CI에서 CLS가 0.198로 나옵니다(로컬 0.01). 느린 기기에서 지도와 위성 데이터가 늦게 자리를 잡아 화면이 밀리는 것으로 보여 따로 고치고, 그때까지 경고로 둡니다.
 
+### 품질 검사와 CI (1.5.2)
+
+- **한 명령:** `bun run check`가 CI와 같은 검사를 차례로 돌립니다(`scripts/check.mjs`). 단계만 고를 수 있고(`bun run check static build`), CI는 단계를 작업으로 나눠 부릅니다. 로컬 Lighthouse는 결과를 공개 저장소에 올리지 않고 `.lighthouseci/reports`에만 남깁니다.
+- **커버리지:** `bun run test:coverage`(Vitest v8). 로직 계층(`src/entities/*/lib`: 궤도·통과 예측·필터·천체·식 계산과 소행성·우주 기상 파서, `src/shared/api`)은 줄·문장·분기·함수 모두 80%, 전체는 1.5.2 측정값(줄 75·문장 74·분기 66·함수 74%) 아래로 내려가면 실패합니다(`vite.config.ts`의 `coverage.thresholds`). CI는 표를 실행 요약에 씁니다(`scripts/coverage-summary.mjs`).
+- **시각 회귀:** `e2e/visual/`의 화면 8장 + 패널 2장(데스크톱·모바일)과 Histoire 스토리의 모든 변형을 `toHaveScreenshot`으로 비교합니다. 시각을 2026-11-27 12:00Z로 멈추고, 궤도·소행성·우주 기상은 `e2e/visual/fixtures/`의 고정 사본을 쓰고(주간 스냅샷 갱신으로 깨지지 않게), 캔버스(WebGL·three.js·2D 그림)는 가리고, 동작 줄이기로 GSAP 연출을 끕니다. 글자 렌더링이 운영체제마다 달라 기준 이미지는 Playwright 공식 Docker 이미지에서만 만들고 비교합니다: `bun run build && bun run story:build` 뒤 `bun run test:visual:docker`(화면을 일부러 바꿨다면 `-- --update-snapshots`). CI는 같은 이미지의 컨테이너에서 돌리고, 실패하면 차이 이미지를 7일 동안 올립니다.
+- **3D 화면 성능:** `e2e/performance.spec.ts`가 홈·관제 지구본·지구·이벤트를 연출을 켠 채 열어 LCP·CLS·긴 작업과 3초 동안의 프레임(평균 fps, 95번째 프레임 시간)을 잽니다. 기준은 GPU 없는 CI에서만 걸고(로컬은 기록만), Lighthouse 기준과 번들 예산은 그대로입니다.
+- **번들 여유:** 차트 눈금을 d3-scale 대신 `shared/lib/scale.ts`(같은 식의 일차·로그 변환과 UTC 정시 눈금)로 그려 d3-scale·d3-format·d3-time·d3-time-format이 번들에서 빠졌습니다(전체 JS 536.6 → 527.6 kB).
+
 ### 첫 화면의 알려진 접근성 문제
 
 Lighthouse가 첫 화면에서 두 가지를 찾았습니다. 디자인을 바꿔야 해서 따로 고치고, 그때까지 첫 화면만 두 항목을 경고로 둡니다(접근성 점수 기준 90).

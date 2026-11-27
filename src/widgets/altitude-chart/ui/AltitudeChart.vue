@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { scaleLinear, scaleUtc } from 'd3-scale'
 import { line } from 'd3-shape'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useObserver } from '@/entities/observer'
 import { altitudeCurve, nightBrief, type DeepSkyTarget } from '@/entities/sky'
-import { formatUtc } from '@/shared/lib'
+import { formatUtc, linearScale, utcHourTicks } from '@/shared/lib'
 import { gsap, useMotionPreference } from '@/shared/motion'
 
 const props = defineProps<{ target: DeepSkyTarget; from: Date }>()
@@ -23,21 +22,22 @@ const PAD = { top: 16, right: 16, bottom: 28, left: 44 }
 // 15분 단위로 묶어 슬라이더를 움직일 때마다 다시 계산하지 않습니다.
 const startMs = computed(() => Math.floor(props.from.getTime() / 900_000) * 900_000)
 const points = computed(() => altitudeCurve(props.target.ra, props.target.dec, observer.site, new Date(startMs.value), { hours: 16, stepMin: 10 }))
-const x = computed(() => scaleUtc().domain([new Date(startMs.value), new Date(startMs.value + 16 * 3_600_000)]).range([PAD.left, WIDTH - PAD.right]))
-const y = scaleLinear().domain([-30, 90]).range([HEIGHT - PAD.bottom, PAD.top])
+const endMs = computed(() => startMs.value + 16 * 3_600_000)
+const x = computed(() => linearScale([startMs.value, endMs.value], [PAD.left, WIDTH - PAD.right]))
+const y = linearScale([-30, 90], [HEIGHT - PAD.bottom, PAD.top])
 
-const path = computed(() => line<{ date: Date; altitude: number }>().x((point) => x.value(point.date)).y((point) => y(point.altitude))(points.value) ?? '')
+const path = computed(() => line<{ date: Date; altitude: number }>().x((point) => x.value(point.date.getTime())).y((point) => y(point.altitude))(points.value) ?? '')
 const peak = computed(() => points.value.reduce((best, point) => (point.altitude > best.altitude ? point : best), points.value[0]!))
 
 const night = computed(() => {
   const brief = nightBrief(new Date(startMs.value), observer.site)
   if (!brief.duskAstronomical || !brief.dawnAstronomical) return null
-  const start = Math.max(x.value(brief.duskAstronomical), PAD.left)
-  const end = Math.min(x.value(brief.dawnAstronomical), WIDTH - PAD.right)
+  const start = Math.max(x.value(brief.duskAstronomical.getTime()), PAD.left)
+  const end = Math.min(x.value(brief.dawnAstronomical.getTime()), WIDTH - PAD.right)
   return end > start ? { x: start, width: end - start } : null
 })
 
-const xTicks = computed(() => x.value.ticks(6).map((tick) => ({ x: x.value(tick), label: `${String(tick.getUTCHours()).padStart(2, '0')}Z` })))
+const xTicks = computed(() => utcHourTicks(startMs.value, endMs.value, 6).map((tick) => ({ x: x.value(tick), label: `${String(new Date(tick).getUTCHours()).padStart(2, '0')}Z` })))
 const yTicks = [0, 30, 60, 90]
 
 const summary = computed(() =>
@@ -69,7 +69,7 @@ watch(() => props.target.id, () => nextTick(animate))
         <text :x="tick.x" :y="HEIGHT - 8" text-anchor="middle" class="chart__tick">{{ tick.label }}</text>
       </g>
       <path ref="curvePath" :d="path" fill="none" stroke="var(--signal-text)" stroke-width="2" />
-      <g :transform="`translate(${x(peak.date)} ${y(peak.altitude)})`">
+      <g :transform="`translate(${x(peak.date.getTime())} ${y(peak.altitude)})`">
         <circle r="4" fill="var(--ink)" />
         <text y="-10" text-anchor="middle" class="chart__peak">{{ Math.round(peak.altitude) }}°</text>
       </g>

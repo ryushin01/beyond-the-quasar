@@ -1,7 +1,7 @@
 # 🔵 Beyond the Quasar
 
 [![CI](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml/badge.svg)](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.5.1-1a3fe0)
+![version](https://img.shields.io/badge/version-1.5.2-1a3fe0)
 ![Histoire](https://img.shields.io/badge/Histoire-1.0_beta-34D399)
 
 군사·항법·기상·통신 위성을 추적하고 오늘 밤의 하늘을 관측하는 위성 관제·천체 관측 웹 앱입니다.
@@ -124,6 +124,9 @@ bun run build && bun run preview   # 오프라인에서도 http://localhost:4173
 | `bun run test:e2e` | 프로덕션 빌드의 레이아웃·접근성·업무 흐름 검사 (먼저 `build` 필요, 4173이 쓰이고 있으면 `E2E_PORT=4300`처럼 빈 포트) |
 | `bun run test:offline` | localhost 밖 요청을 모두 끊은 상태에서 모든 화면(404 포함)과 주요 상태(필터·위성 상세·통과 예측·우주 기상·소행성)가 스냅샷으로 뜨는지, NOAA 장애(503·JSON 아님·형식 바뀜·무응답) 대체와 axe 검사 (`test:e2e`에도 포함) |
 | `bun run size` / `lhci` | 번들 크기 예산 / Lighthouse 기준 검사 (먼저 `build` 필요) |
+| `bun run check` | CI와 같은 검사 전체(린트·타입·커버리지·빌드·번들·E2E·시각 회귀·Lighthouse·Cypress). `bun run check static build`처럼 단계만 고를 수 있음 |
+| `bun run test:coverage` | 단위 테스트 + v8 커버리지(로직 계층 80%, 전체 기준선) |
+| `bun run test:visual:docker` | 시각 회귀(주요 화면·Histoire 스토리)를 CI와 같은 Linux Docker 이미지에서 비교 (먼저 `build`·`story:build`, 갱신은 `-- --update-snapshots`) |
 | `bun run data:tle` | CelesTrak에서 궤도 스냅샷 갱신 |
 | `bun run data:neo` / `data:space-weather` | NASA/JPL 소행성 접근 / NOAA 우주 기상 스냅샷 갱신 (주간 워크플로가 함께 받음) |
 | `bun run screenshots` | README 화면과 링크 공유 미리보기(`public/og.jpg`) 다시 찍기 (먼저 `build:site` 뒤 `preview` 실행) |

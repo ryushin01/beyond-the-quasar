@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { useElementSize } from '@vueuse/core'
-import { scaleLinear, scaleLog } from 'd3-scale'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { ORBITS, countBy, type Satellite } from '@/entities/satellite'
 import { useSatelliteFilter } from '@/features/filter-satellites'
-import { formatNumber } from '@/shared/lib'
+import { formatNumber, linearScale, logScale } from '@/shared/lib'
 
 const props = defineProps<{ satellites: Satellite[] }>()
 const emit = defineEmits<{ open: [satellite: Satellite] }>()
@@ -24,8 +23,8 @@ const PAD = { top: 16, right: 16, bottom: 44, left: 60 }
 const HIT_RADIUS = 28
 const GEO_KM = 35786
 
-const x = computed(() => scaleLinear().domain([0, 150]).range([PAD.left, WIDTH.value - PAD.right]))
-const y = computed(() => scaleLog().domain([200, 200_000]).range([HEIGHT.value - PAD.bottom, PAD.top]).clamp(true))
+const x = computed(() => linearScale([0, 150], [PAD.left, WIDTH.value - PAD.right]))
+const y = computed(() => logScale([200, 200_000], [HEIGHT.value - PAD.bottom, PAD.top], { clamp: true }))
 const xTicks = [0, 30, 60, 90, 120, 150]
 const yTicks = computed(() => (narrow.value ? [200, 1000, 10_000, 100_000] : [200, 500, 1000, 2000, 5000, 10_000, 20_000, 50_000, 100_000, 200_000]))
 

@@ -68,5 +68,23 @@ export default defineConfig({
     setupFiles: ['./src/shared/lib/test/setup.ts'],
     server: { deps: { inline: ['quasar'] } },
     css: false,
+    // `bun run test:coverage`(CI)에서만 켭니다. 로직 계층은 80%, 전체는 2026-11-27 측정값 아래로 내려가지 않게 막습니다.
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.{ts,vue}'],
+      exclude: ['src/**/*.{test,cy}.ts', 'src/**/*.story.vue', 'src/**/*.d.ts', 'src/shared/lib/test/**', 'src/app/histoire.setup.ts'],
+      reporter: ['text-summary', 'json-summary', 'html'],
+      reportsDirectory: 'coverage',
+      thresholds: {
+        lines: 75,
+        statements: 74,
+        branches: 66,
+        functions: 74,
+        // 궤도·통과 예측·필터 계산, 천체·식 계산, 소행성·우주 기상 파서
+        'src/entities/*/lib/**': { lines: 80, statements: 80, branches: 80, functions: 80 },
+        // 데이터 요청(ofetch)
+        'src/shared/api/**': { lines: 80, statements: 80, branches: 80, functions: 80 },
+      },
+    },
   },
 })
