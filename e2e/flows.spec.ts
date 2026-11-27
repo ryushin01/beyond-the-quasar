@@ -69,6 +69,27 @@ test.describe('위성 카탈로그', () => {
     await expect(page.getByRole('region', { name: '원격 측정' })).toContainText('SBIRS GEO-1')
   })
 
+  test('첫 화면 아래 숫자 요약을 보여 주고, 아래 보기 막대로 궤도 분포로 바꾼다', async ({ page }) => {
+    await page.goto('/catalog')
+    const stats = page.getByRole('region', { name: '공개 카탈로그 기준' })
+    await expect(stats).toContainText('추적 위성')
+    await expect(stats.locator('dd').first()).toHaveText(/^1\d\d$/)
+    const views = page.getByRole('group', { name: '보기 방식' })
+    await expect(views.getByRole('button', { name: '플레이트' })).toHaveAttribute('aria-pressed', 'true')
+    await views.getByRole('button', { name: '궤도 분포' }).click()
+    await expect(page).toHaveURL(/view=orbit/)
+    await expect(views.getByRole('button', { name: '궤도 분포' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  test('임무 타일로 거르면 그 임무의 위성만 남는다', async ({ page }) => {
+    await page.goto('/catalog')
+    const filters = page.getByRole('complementary', { name: '필터' })
+    await filters.getByRole('button', { name: /^유인 우주정거장/ }).click()
+    await expect(filters.getByRole('button', { name: /^유인 우주정거장/ })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByRole('status').filter({ hasText: /기 표시/ })).toHaveText(/^[1-9]기 표시/)
+    await expect(page.getByRole('button', { name: /ISS \(ZARYA\) 상세 정보/ })).toBeVisible()
+  })
+
   test('조건에 맞는 위성이 없으면 안내하고 초기화할 수 있다', async ({ page }) => {
     await page.goto('/catalog')
     await page.getByLabel('위성 검색').fill('존재하지않는위성')
