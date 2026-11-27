@@ -3,7 +3,7 @@ import { useElementVisibility, useIntervalFn, useNow } from '@vueuse/core'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { estimateDiameterM, toLunarDistances, upcomingApproaches, useCloseApproaches } from '@/entities/asteroid'
+import { estimateDiameterM, recentApproaches, toLunarDistances, upcomingApproaches, useCloseApproaches } from '@/entities/asteroid'
 import { useSpaceWeather, type ScaleKey } from '@/entities/space-weather'
 import { formatNumber } from '@/shared/lib'
 
@@ -52,8 +52,11 @@ const kp = computed(() => {
   }
 })
 
+const upcoming = computed(() => upcomingApproaches(neo.approaches.value, now.value, props.limit))
+// 주간 갱신이 오래 멈춰 스냅샷의 접근이 모두 지났으면, 표를 비우지 않고 가장 최근의 지난 접근을 지난 접근이라고 알리며 보여 줍니다.
+const showingPast = computed(() => !upcoming.value.length)
 const approaches = computed(() =>
-  upcomingApproaches(neo.approaches.value, now.value, props.limit).map((item) => {
+  (showingPast.value ? recentApproaches(neo.approaches.value, now.value, props.limit) : upcoming.value).map((item) => {
     const lunar = toLunarDistances(item.distanceAu)
     const size = item.absoluteMagnitude === null ? null : estimateDiameterM(item.absoluteMagnitude)
     const iso = item.date.toISOString()
@@ -70,6 +73,7 @@ const approaches = computed(() =>
 // NOAA에 닿지 못해 저장소의 스냅샷을 보여 줄 때의 자료 날짜(UTC)
 const weatherSnapshotDate = computed(() => space.snapshotAt.value?.toISOString().slice(0, 10) ?? null)
 const snapshotDate = computed(() => neo.fetchedAt.value?.toISOString().slice(0, 10) ?? '—')
+const neoCaption = computed(() => t(showingPast.value ? 'hazards.neoPastCaption' : 'hazards.neoCaption', { date: snapshotDate.value }))
 </script>
 
 <template>
@@ -117,10 +121,10 @@ const snapshotDate = computed(() => neo.fetchedAt.value?.toISOString().slice(0, 
         <p v-else-if="!approaches.length" class="hazards__state">{{ t('hazards.neoNone', { date: snapshotDate }) }}</p>
         <template v-else>
         <!-- 좁은 화면에서는 표만 가로로 밀리므로, 설명은 표 밖에 보이고 표 안의 설명은 화면 낭독기용으로 둡니다. -->
-        <p class="hazards__caption" aria-hidden="true">{{ t('hazards.neoCaption', { date: snapshotDate }) }}</p>
+        <p class="hazards__caption" aria-hidden="true">{{ neoCaption }}</p>
         <div class="hazards__scroll" role="region" tabindex="0" :aria-label="t('hazards.table')">
           <table class="table">
-            <caption class="sr-only">{{ t('hazards.neoCaption', { date: snapshotDate }) }}</caption>
+            <caption class="sr-only">{{ neoCaption }}</caption>
             <thead>
               <tr>
                 <th scope="col">{{ t('hazards.date') }}</th>

@@ -27,10 +27,10 @@ function respond(url: string): Response {
   return new Response('', { status: 404 })
 }
 
-function mountHazards() {
+function mountHazards(now = new Date('2026-11-16T03:00:00Z')) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   return mount(SpaceHazards, {
-    props: { now: new Date('2026-11-16T03:00:00Z') },
+    props: { now },
     global: { plugins: [[VueQueryPlugin, { queryClient: client }]] },
   })
 }
@@ -70,6 +70,18 @@ describe('SpaceHazards', () => {
     expect(rows[1]!.text()).toContain('달보다 가까움')
     // 등급 1 이상은 앰버
     expect(wrapper.find('.hazards__value--alert').exists()).toBe(true)
+  })
+
+  it('스냅샷의 접근이 모두 지났으면 표를 비우지 않고 가장 최근의 지난 접근을 지난 접근이라고 알리며 보여 준다', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => respond(url)))
+    // 주간 갱신이 오래 멈춘 뒤에 받은 저장소를 띄운 상황
+    const wrapper = mountHazards(new Date('2027-03-01T00:00:00Z'))
+    await flushPromises()
+    const rows = wrapper.findAll('tbody tr')
+    expect(rows).toHaveLength(3)
+    expect(rows[2]!.text()).toContain('2026-11-20')
+    expect(wrapper.text()).toContain('지난 접근')
+    expect(wrapper.text()).not.toContain('접근이 없습니다')
   })
 
   it('NOAA에 닿지 못하면 저장소의 스냅샷을 보여 주고 오프라인 자료라고 알린다', async () => {

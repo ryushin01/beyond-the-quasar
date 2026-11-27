@@ -33,6 +33,12 @@ export function upcomingApproaches(approaches: CloseApproach[], now: Date, limit
     .slice(0, limit)
 }
 
+/** 지금까지 지난 접근 가운데 가장 최근 것 `limit`개를 날짜순으로(앞으로의 접근이 스냅샷에 없을 때 표를 비우지 않으려고 씀) */
+export function recentApproaches(approaches: CloseApproach[], now: Date, limit = Number.POSITIVE_INFINITY): CloseApproach[] {
+  const past = approaches.filter((item) => item.date.getTime() < now.getTime()).sort((a, b) => a.date.getTime() - b.date.getTime())
+  return Number.isFinite(limit) ? past.slice(-limit) : past
+}
+
 /** 스냅샷의 접근 한 줄을 앱 형식으로. 형식이 다르면 null(그 줄만 버림) */
 export function toCloseApproach(raw: unknown): CloseApproach | null {
   if (typeof raw !== 'object' || raw === null) return null
