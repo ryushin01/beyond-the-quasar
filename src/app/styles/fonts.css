@@ -1,6 +1,7 @@
 /*
  * 웹 글꼴 선언. 제목 Oswald(영문), 본문 영문 Gothic A1(영문 글자만), 한글은 제목·본문 모두 에이투지체,
  * 좌표·시각 Roboto Mono(영문·숫자)·나눔고딕코딩(한글).
+ * 「우주에서 지구를 보다」 화면만 Hanken Grotesk(제목·본문 영문)와 Commit Mono(작은 표시 글자)를 씁니다.
  * 에이투지체는 화면에 쓰는 글자만 담은 파일(a2z.css)과 나머지 글자 조각(a2z-rest.css)으로 나눴습니다(pnpm fonts로 만듦).
  * 나눔고딕코딩도 화면에 쓰는 글자만 담은 파일(btq-coding.css)을 먼저 씁니다. OFL 예약 이름("Nanum") 때문에 줄인 파일은
  * 'BTQ Coding'으로 이름을 바꿨고, 그 밖의 글자(사용자가 입력한 글자 등)는 원본 그대로인 fontsource 조각이 맡습니다.
@@ -15,3 +16,7 @@
 @import './fonts/btq-coding.css';
 @import '@fontsource/nanum-gothic-coding/400.css';
 @import '@fontsource/nanum-gothic-coding/700.css';
+@import '@fontsource/hanken-grotesk/latin-300.css';
+@import '@fontsource/hanken-grotesk/latin-400.css';
+@import '@fontsource/hanken-grotesk/latin-700.css';
+@import '@fontsource/commit-mono/latin-400.css';

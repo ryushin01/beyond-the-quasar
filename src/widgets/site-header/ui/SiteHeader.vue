@@ -17,7 +17,8 @@ const links = [
   { to: ROUTES.control, key: 'nav.control', code: '01' },
   { to: ROUTES.catalog, key: 'nav.catalog', code: '02' },
   { to: ROUTES.observatory, key: 'nav.observatory', code: '03' },
-  { to: ROUTES.event, key: 'nav.event', code: '04' },
+  { to: ROUTES.earth, key: 'nav.earth', code: '04' },
+  { to: ROUTES.event, key: 'nav.event', code: '05' },
 ]
 
 const utc = ref(formatUtc(new Date()))

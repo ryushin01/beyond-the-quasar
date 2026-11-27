@@ -13,6 +13,7 @@ const systems = [
   { to: ROUTES.control, title: 'home.systemControl', desc: 'home.systemControlDesc', code: 'C2' },
   { to: ROUTES.catalog, title: 'home.systemCatalog', desc: 'home.systemCatalogDesc', code: 'DB' },
   { to: ROUTES.observatory, title: 'home.systemObservatory', desc: 'home.systemObservatoryDesc', code: 'OBS' },
+  { to: ROUTES.earth, title: 'home.systemEarth', desc: 'home.systemEarthDesc', code: 'EO' },
 ]
 
 useGsapContext(root, () => {

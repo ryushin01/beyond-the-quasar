@@ -1,7 +1,7 @@
 # 🔵 Beyond the Quasar
 
 [![CI](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml/badge.svg)](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.3.2-1a3fe0)
+![version](https://img.shields.io/badge/version-1.4.0-1a3fe0)
 ![Histoire](https://img.shields.io/badge/Histoire-1.0_beta-34D399)
 
 군사·항법·기상·통신 위성을 추적하고 오늘 밤의 하늘을 관측하는 위성 관제·천체 관측 웹 앱입니다.
@@ -25,6 +25,10 @@
 | 실시간 별자리 | Histoire 워프 전환 |
 |---|---|
 | ![검은 하늘에 대전 상공의 별자리선과 별 이름을 그리고 왼쪽 아래에 UTC 시계, 오른쪽 아래에 다음 천문 현상과 방향 조절 버튼을 둔 화면](docs/images/home-sky.jpg) | ![파란 빛줄기가 사방으로 뻗는 가운데 HISTOIRE 글자가 크게 나타나는 화면 전환](docs/images/histoire-warp.jpg) |
+
+| 우주에서 지구를 보다: 궤도 | 우주에서 지구를 보다: 유산 |
+|---|---|
+| ![어두운 산 사이 수면 위에 푸른 지구가 떠 있고, 모서리를 깎은 테두리 안 아래쪽 가운데에 큰 대문자 제목과 단추, 왼쪽에 여섯 장 목차가 있는 화면](docs/images/earth-orbit.jpg) | ![빛나는 언덕 사이 평원에 도시 불빛이 점점이 켜진 장면과 '그리고 내일의 지도를 그리다' 제목](docs/images/earth-legacy.jpg) |
 
 | 이벤트: 입구 | 이벤트: 사건의 지평선 |
 |---|---|
@@ -56,7 +60,7 @@
 
 | 모바일 | |
 |---|---|
-| <img src="docs/images/mobile-home.jpg" alt="모바일 첫 화면" width="200"> <img src="docs/images/mobile-control.jpg" alt="모바일 관제 지도와 임무 시계" width="200"> | <img src="docs/images/mobile-sky.jpg" alt="모바일 실시간 별자리" width="200"> <img src="docs/images/mobile-event.jpg" alt="모바일 이벤트 화면의 블랙홀과 제목" width="200"> |
+| <img src="docs/images/mobile-home.jpg" alt="모바일 첫 화면" width="200"> <img src="docs/images/mobile-control.jpg" alt="모바일 관제 지도와 임무 시계" width="200"> | <img src="docs/images/mobile-sky.jpg" alt="모바일 실시간 별자리" width="200"> <img src="docs/images/mobile-event.jpg" alt="모바일 이벤트 화면의 블랙홀과 제목" width="200"> <img src="docs/images/mobile-earth.jpg" alt="모바일 우주에서 지구를 보다 화면의 지구와 왼쪽 정렬 제목, 아래 띠의 다음 단추" width="200"> |
 
 ## 주요 기능
 
@@ -66,6 +70,7 @@
 | 위성 카탈로그 | 분류·임무·궤도·운영 주체·겸용 여부 필터와 검색, 플레이트 목록, 경사각·고도 궤도 분포도, 3D 궤도(three.js), 위성 상세(임무 유형 도식, NORAD 번호, 발사일, 원지점, 근지점 등) |
 | 천체 관측 | 관측지별 일몰·박명·월출, 달 위상, 하늘 지도, 시각 조절, 퀘이사·은하·성운·성단 고도 곡선, 관측 일지(CSV 내보내기), 내 위치를 관측지로, 우주 위협(NOAA 우주 기상 등급·Kp 지수, 앞으로 60일의 근지구 소행성 접근) |
 | 홈 별자리 | 선택한 지상국의 현재 하늘을 계산한 별자리선·밝은 별·달·행성, 끌어서 방향 전환, 다음 천문 현상 안내 |
+| 우주에서 지구를 보다 | 관측 위성의 시선을 따라가는 여섯 장(궤도·관측·연결·정밀·목적·유산). 사진 없이 셰이더로 그린 수면 위의 지구·협곡의 강·궤도 빛줄기·도시 불빛, 블록 글리치 장면 전환, 글자마다 깜박이며 켜지는 제목, 왼쪽 목차와 아래 띠(모션 정지·진행 막대·모바일 '다음' 단추). 레퍼런스: [Hubtown](https://hubtown.co.in/)([CSS Design Awards](https://www.cssdesignawards.com/sites/hubtown/49408/)) |
 | 이벤트 | 다음 보름달·절기·월식·일식 계산 일정과 그날 하늘 보기(관측 화면 `?at=`), 일식·월식 망원경 시야와 5분 단위 시각 이동, 광선 적분으로 그린 WebGL 블랙홀, 스크롤로 이어지는 네 구역 |
 | 공통 | Histoire 문서로 가는 워프 전환 버튼, `Ctrl/⌘ K` 검색 팔레트, 관심 위성, 필터·위성이 담긴 공유 링크, 한국어·영어, 밝은·어두운 화면, 모션 정지 버튼과 동작 줄이기 대응, 궤도 데이터가 10일 넘게 오래되면 관제·카탈로그에 경고, 홈 화면에 설치(웹 앱 매니페스트) |
 
@@ -128,7 +133,7 @@ scripts/         스냅샷 생성 스크립트
 e2e/             E2E 테스트
 src/
 ├─ app/          진입점, 라우터, 전역 스타일, Histoire 설정
-├─ pages/        홈, 관제, 카탈로그, 관측, 이벤트, 404
+├─ pages/        홈, 관제, 카탈로그, 관측, 우주에서 지구를 보다, 이벤트, 404
 ├─ widgets/      지도, 하늘 지도, 원격 측정, 퀘이사 셰이더, 플레이트 덱 등
 ├─ features/     Histoire 바로가기, 위성 필터, 명령 전송, 관측지 변경, 임무 시계, 관측 일지, 환경 설정
 ├─ entities/     satellite, sky, observer, clock
@@ -152,6 +157,8 @@ src/
 | 에이투지체 (A2Z) | 한글 제목·본문 | 300·400·600·700·800 |
 | Roboto Mono | 좌표·시각 (영문·숫자) | 100~700 가변 |
 | 나눔고딕코딩 (화면 글자 파일은 BTQ Coding) | 좌표·시각 (한글) | 400·700 |
+| Hanken Grotesk | 「우주에서 지구를 보다」 제목·본문 (영문 글자만 받음) | 300·400·700 |
+| Commit Mono | 「우주에서 지구를 보다」 아래 띠 (영문 글자만 받음) | 400 |
 
 저작자·라이선스·원본은 아래 출처 표에 있습니다. 모두 같은 사이트에서 제공하고(외부 글꼴 CDN 없음), 첫 화면을 막지 않게 화면을 그린 뒤 받습니다. 에이투지체와 나눔고딕코딩은 화면에 쓰는 글자만 담은 작은 파일을 먼저 쓰고, 나머지 글자 조각은 그 글자를 쓸 때만 받습니다(`bun run fonts`로 다시 만듦, [개발 문서](docs/development.md)). 나눔고딕코딩의 화면 글자 파일은 OFL 예약 글꼴 이름(Nanum) 때문에 'BTQ Coding'으로 이름을 바꿨습니다.
 
@@ -171,4 +178,6 @@ src/
 | Roboto Mono 글꼴 (font) | The Roboto Mono Project Authors | SIL OFL 1.1 | [googlefonts/robotomono](https://github.com/googlefonts/robotomono) |
 | Gothic A1 글꼴 (font) | HanYang I&C | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Gothic+A1) |
 | Nanum Gothic Coding (나눔고딕코딩) 글꼴 (font; 화면 글자만 남기고 'BTQ Coding'으로 이름을 바꾼 파일 포함 / includes a subset renamed to 'BTQ Coding') | NHN (NAVER), designed by Sandoll Communications | SIL OFL 1.1 | [google/fonts](https://github.com/google/fonts/tree/main/ofl/nanumgothiccoding) |
+| Hanken Grotesk 글꼴 (font; 레퍼런스의 유료 Grotesk 대신 / replaces the reference site's commercial Grotesk) | The Hanken Grotesk Project Authors | SIL OFL 1.1 | [Fontsource](https://fontsource.org/fonts/hanken-grotesk) |
+| Commit Mono 글꼴 (font; 레퍼런스와 같은 무료 글꼴을 Fontsource에서 받음 / same free font as the reference, from Fontsource) | Eigil Nikolajsen | SIL OFL 1.1 | [Fontsource](https://fontsource.org/fonts/commit-mono) |
 | 에이투지체 (A2Z) 글꼴 (font) | 이주임, 오토노머스에이투지 (PT&) | SIL OFL 1.1 | [눈누 (noonnu)](https://noonnu.cc/font_page/1778) |

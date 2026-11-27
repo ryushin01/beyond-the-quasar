@@ -7,7 +7,9 @@
       "dependencies": {
         "@fontsource-variable/oswald": "^5.3.0",
         "@fontsource-variable/roboto-mono": "^5.3.0",
+        "@fontsource/commit-mono": "^5.3.0",
         "@fontsource/gothic-a1": "^5.3.0",
+        "@fontsource/hanken-grotesk": "^5.3.0",
         "@fontsource/nanum-gothic-coding": "^5.3.0",
         "@quasar/extras": "^2.1.0",
         "@sentry/browser": "^11.16.0",
@@ -215,7 +217,11 @@
 
     "@fontsource-variable/roboto-mono": ["@fontsource-variable/roboto-mono@5.3.0", "", {}, "sha512-h5r+KY/6qy8JEOj33JgcrFO81YAnvrc1EAwMpl/EPJLb2OIvOy0/jmB5M7qs7x/uXk5JUP5Ux4LrkeOK7faHkQ=="],
 
+    "@fontsource/commit-mono": ["@fontsource/commit-mono@5.3.0", "", {}, "sha512-Bs+zlEWHDgk/cCVWEMJJaA7LbBU3Ixi5Zums+SSwMKdm2N7RJ4P7jCJTwsMHRt5WFiXYB0tu0q9HMfkn0YsLsQ=="],
+
     "@fontsource/gothic-a1": ["@fontsource/gothic-a1@5.3.0", "", {}, "sha512-0HmmE3YQgdcXkVZd/pRTw7MOc9PffY7tNrR/dovEGO00cno/4ImiHxEXdJoq80Bs2jC52wuvuFRcepJ38mksEw=="],
+
+    "@fontsource/hanken-grotesk": ["@fontsource/hanken-grotesk@5.3.0", "", {}, "sha512-eiqAvcMT88tCMCBzn6qKgMHGLJKq3NEXO3+0y9JXqzyty2U6KZnaGtbfiQgzRAXfwFp559hJQ0zBgJ6d89AuTA=="],
 
     "@fontsource/nanum-gothic-coding": ["@fontsource/nanum-gothic-coding@5.3.0", "", {}, "sha512-1xUOE+ro+F1J5lYw+0WwMbhesK85JCjbAP3/rOGHB3DbZI2/s0dR4WHSuTcag1uJAfT8ozH9B50L88tMn4eFkw=="],
 

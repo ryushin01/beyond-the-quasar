@@ -8,6 +8,7 @@
         "http://localhost:4173/catalog",
         "http://localhost:4173/control",
         "http://localhost:4173/observatory",
+        "http://localhost:4173/earth",
         "http://localhost:4173/event"
       ],
       "numberOfRuns": 1

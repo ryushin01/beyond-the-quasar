@@ -90,6 +90,16 @@ if (wanted('og')) {
   await context.close()
 }
 
+// 우주에서 지구를 보다: 궤도(수면 위의 지구)와 유산(도시 불빛) 장
+{
+  const { page, context } = await open('/earth')
+  await page.waitForTimeout(2000)
+  await shot(page, 'earth-orbit')
+  await chapter(page, 'earth-legacy')
+  await shot(page, 'earth-legacy')
+  await context.close()
+}
+
 // 관측소: 하늘 지도, 일식·월식 망원경 시야
 {
   const { page, context } = await open('/observatory')
@@ -209,6 +219,12 @@ for (const [name, query, site] of [
   })
   await page.waitForTimeout(1500)
   await shot(page, 'mobile-control')
+  await context.close()
+}
+{
+  const { page, context } = await open('/earth', MOBILE)
+  await page.waitForTimeout(2000)
+  await shot(page, 'mobile-earth')
   await context.close()
 }
 {
