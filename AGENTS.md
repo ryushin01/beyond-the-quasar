@@ -30,8 +30,8 @@
 | `bun run test`                    | 단위·컴포넌트·그리기 지문(Vitest)                            |
 | `bun run build` / `build:site`    | 타입 검사 후 빌드와 화면별 HTML / Histoire를 `/histoire/`에 합침 |
 | `bun run story:build`             | Histoire 빌드                                                |
-| `bun run test:e2e`                | 프로덕션 빌드 E2E(넘침, 흐름, axe, CSP, 오프라인) (먼저 `build`) |
-| `bun run test:offline`            | 오프라인 E2E만(`e2e/offline.spec.ts`, localhost 밖 요청을 모두 막음) |
+| `bun run test:e2e`                | 프로덕션 빌드 E2E(넘침, 흐름, axe, CSP, 오프라인) (먼저 `build`, 빈 포트는 `E2E_PORT`) |
+| `bun run test:offline`            | 오프라인 E2E만(`e2e/offline.spec.ts`, localhost 밖 요청을 모두 막음, 404·주요 상태·NOAA 장애 포함) |
 | `bun run size` / `lhci` / `lhci:mobile` | 번들 예산(JS 540 kB, CSS 140 kB) / Lighthouse 데스크톱 / 모바일(경고만) |
 | `bun run test:component`          | Cypress 컴포넌트(캔버스·WebGL 실제 브라우저)                 |
 
