@@ -1,70 +1,22 @@
 {
-  "fetchedAt": "2026-11-23T13:08:18.554Z",
+  "fetchedAt": "2026-11-30T13:57:21.867Z",
   "source": "NASA/JPL SBDB Close Approach Data API",
   "approaches": [
     {
-      "designation": "2026 WF",
-      "name": "(2026 WF)",
-      "date": "2026-11-23T07:16:41.000Z",
-      "distanceAu": 0.0171686906597079,
-      "velocityKmS": 10.9411069412494,
-      "absoluteMagnitude": 26.291
+      "designation": "2026 WJ4",
+      "name": "(2026 WJ4)",
+      "date": "2026-11-30T02:21:02.000Z",
+      "distanceAu": 0.000735946251944212,
+      "velocityKmS": 7.00993692150312,
+      "absoluteMagnitude": 31.646
     },
     {
-      "designation": "2026 VF18",
-      "name": "(2026 VF18)",
-      "date": "2026-11-23T10:22:49.000Z",
-      "distanceAu": 0.02682419391563,
-      "velocityKmS": 7.49685682371159,
-      "absoluteMagnitude": 26.686
-    },
-    {
-      "designation": "2026 WD",
-      "name": "(2026 WD)",
-      "date": "2026-11-23T18:11:54.000Z",
-      "distanceAu": 0.0114083741008187,
-      "velocityKmS": 13.9255782652643,
-      "absoluteMagnitude": 26.896
-    },
-    {
-      "designation": "2026 VQ5",
-      "name": "(2026 VQ5)",
-      "date": "2026-11-25T21:20:21.000Z",
-      "distanceAu": 0.013426314054315,
-      "velocityKmS": 11.6839015487765,
-      "absoluteMagnitude": 23.887
-    },
-    {
-      "designation": "2026 VV11",
-      "name": "(2026 VV11)",
-      "date": "2026-11-25T21:21:20.000Z",
-      "distanceAu": 0.0417833979605851,
-      "velocityKmS": 8.78704330116148,
-      "absoluteMagnitude": 24.727
-    },
-    {
-      "designation": "2026 VQ19",
-      "name": "(2026 VQ19)",
-      "date": "2026-11-26T10:14:03.000Z",
-      "distanceAu": 0.0101225278987311,
-      "velocityKmS": 6.77719192739731,
-      "absoluteMagnitude": 25.278
-    },
-    {
-      "designation": "2026 WX1",
-      "name": "(2026 WX1)",
-      "date": "2026-11-26T20:14:20.000Z",
-      "distanceAu": 0.0356464934987276,
-      "velocityKmS": 8.70945662690876,
-      "absoluteMagnitude": 27.577
-    },
-    {
-      "designation": "2026 WU1",
-      "name": "(2026 WU1)",
-      "date": "2026-11-27T04:32:17.000Z",
-      "distanceAu": 0.0322250298756685,
-      "velocityKmS": 12.3655536523895,
-      "absoluteMagnitude": 24.735
+      "designation": "2026 WR4",
+      "name": "(2026 WR4)",
+      "date": "2026-11-30T15:53:56.000Z",
+      "distanceAu": 0.0363104604253023,
+      "velocityKmS": 7.53454126648585,
+      "absoluteMagnitude": 26.394
     },
     {
       "designation": "2025 CP1",
@@ -75,12 +27,20 @@
       "absoluteMagnitude": 28.72
     },
     {
+      "designation": "2026 WK4",
+      "name": "(2026 WK4)",
+      "date": "2026-12-01T18:03:24.000Z",
+      "distanceAu": 0.01914191405763,
+      "velocityKmS": 14.5004775191548,
+      "absoluteMagnitude": 26.261
+    },
+    {
       "designation": "2026 WK1",
       "name": "(2026 WK1)",
-      "date": "2026-12-03T11:07:08.000Z",
-      "distanceAu": 0.0134888539016526,
-      "velocityKmS": 6.33437475340908,
-      "absoluteMagnitude": 25.774
+      "date": "2026-12-03T12:42:14.000Z",
+      "distanceAu": 0.0135523629425753,
+      "velocityKmS": 6.29593044945032,
+      "absoluteMagnitude": 25.808
     },
     {
       "designation": "2019 XF2",
@@ -89,6 +49,14 @@
       "distanceAu": 0.00795386356544704,
       "velocityKmS": 10.2034308257869,
       "absoluteMagnitude": 27.1
+    },
+    {
+      "designation": "2026 WN4",
+      "name": "(2026 WN4)",
+      "date": "2026-12-05T07:54:11.000Z",
+      "distanceAu": 0.0170736930742143,
+      "velocityKmS": 6.54268033290971,
+      "absoluteMagnitude": 27.101
     },
     {
       "designation": "2023 XH3",
@@ -101,33 +69,49 @@
     {
       "designation": "2020 XC3",
       "name": "(2020 XC3)",
-      "date": "2026-12-08T00:42:34.000Z",
-      "distanceAu": 0.0371477058612161,
-      "velocityKmS": 14.2984535272132,
+      "date": "2026-12-08T00:42:35.000Z",
+      "distanceAu": 0.0371477010680284,
+      "velocityKmS": 14.2984421423805,
       "absoluteMagnitude": 22.55
     },
     {
       "designation": "2026 WG",
       "name": "(2026 WG)",
-      "date": "2026-12-08T03:26:28.000Z",
-      "distanceAu": 0.0294534297377114,
-      "velocityKmS": 6.25799177187906,
-      "absoluteMagnitude": 25.435
+      "date": "2026-12-08T03:30:38.000Z",
+      "distanceAu": 0.0294517348784028,
+      "velocityKmS": 6.25558886651607,
+      "absoluteMagnitude": 25.206
     },
     {
       "designation": "2016 NV",
       "name": "(2016 NV)",
       "date": "2026-12-08T18:41:59.000Z",
-      "distanceAu": 0.0366182418708845,
-      "velocityKmS": 10.4160205747197,
+      "distanceAu": 0.0366182483230502,
+      "velocityKmS": 10.4160207265665,
       "absoluteMagnitude": 19.86
+    },
+    {
+      "designation": "2026 WQ4",
+      "name": "(2026 WQ4)",
+      "date": "2026-12-10T01:52:53.000Z",
+      "distanceAu": 0.0303974849059371,
+      "velocityKmS": 13.8763733285722,
+      "absoluteMagnitude": 25.15
+    },
+    {
+      "designation": "2026 WB4",
+      "name": "(2026 WB4)",
+      "date": "2026-12-11T16:08:40.000Z",
+      "distanceAu": 0.0191028752183385,
+      "velocityKmS": 3.09238542094459,
+      "absoluteMagnitude": 26.77
     },
     {
       "designation": "2010 VQ",
       "name": "(2010 VQ)",
-      "date": "2026-12-12T04:54:12.000Z",
-      "distanceAu": 0.011715191719348,
-      "velocityKmS": 4.29956615577849,
+      "date": "2026-12-12T04:52:45.000Z",
+      "distanceAu": 0.0117164462365114,
+      "velocityKmS": 4.29952557456944,
       "absoluteMagnitude": 27.72
     },
     {
@@ -153,6 +137,14 @@
       "distanceAu": 0.0368973248377911,
       "velocityKmS": 11.1526534266355,
       "absoluteMagnitude": 24.995
+    },
+    {
+      "designation": "2026 WD4",
+      "name": "(2026 WD4)",
+      "date": "2026-12-15T03:15:27.000Z",
+      "distanceAu": 0.0357197445764528,
+      "velocityKmS": 6.79373387337394,
+      "absoluteMagnitude": 24.776
     },
     {
       "designation": "2025 YN",
@@ -225,6 +217,46 @@
       "distanceAu": 0.0331236035385388,
       "velocityKmS": 7.70805448090738,
       "absoluteMagnitude": 29.66
+    },
+    {
+      "designation": "2020 BY",
+      "name": "(2020 BY)",
+      "date": "2027-01-22T09:53:05.000Z",
+      "distanceAu": 0.0139559666851348,
+      "velocityKmS": 16.216151615791,
+      "absoluteMagnitude": 24.5
+    },
+    {
+      "designation": "2015 DG200",
+      "name": "(2015 DG200)",
+      "date": "2027-01-22T11:59:29.000Z",
+      "distanceAu": 0.00952786213700134,
+      "velocityKmS": 20.0395746579654,
+      "absoluteMagnitude": 22.29
+    },
+    {
+      "designation": "2022 BB2",
+      "name": "(2022 BB2)",
+      "date": "2027-01-23T21:15:29.000Z",
+      "distanceAu": 0.0477961670908406,
+      "velocityKmS": 16.3377618698391,
+      "absoluteMagnitude": 26.54
+    },
+    {
+      "designation": "2020 XA5",
+      "name": "(2020 XA5)",
+      "date": "2027-01-27T00:11:10.000Z",
+      "distanceAu": 0.0391938720510557,
+      "velocityKmS": 9.83283088510286,
+      "absoluteMagnitude": 24.29
+    },
+    {
+      "designation": "2020 OP3",
+      "name": "(2020 OP3)",
+      "date": "2027-01-28T23:32:19.000Z",
+      "distanceAu": 0.0195089021426305,
+      "velocityKmS": 16.8575085051621,
+      "absoluteMagnitude": 20.95
     }
   ]
 }
