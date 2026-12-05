@@ -65,7 +65,10 @@ async function getText(url) {
 }
 
 function parseTle(text) {
-  const lines = text.split(/\r?\n/).map((line) => line.trimEnd()).filter(Boolean)
+  const lines = text
+    .split(/\r?\n/)
+    .map((line) => line.trimEnd())
+    .filter(Boolean)
   const rows = []
   for (let i = 0; i + 2 < lines.length; i += 3) {
     if (lines[i + 1].startsWith('1 ') && lines[i + 2].startsWith('2 ')) {

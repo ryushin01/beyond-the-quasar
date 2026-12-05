@@ -12,6 +12,8 @@ const offset = ref(0)
 
 <template>
   <Story title="pages/observatory/EclipsePanel">
-    <Variant title="반영월식(대전)"><EclipsePanel v-model:offset="offset" :eclipse="lunar" :date="new Date(lunar.peak.getTime() + offset * 60_000)" /></Variant>
+    <Variant title="반영월식(대전)"
+      ><EclipsePanel v-model:offset="offset" :eclipse="lunar" :date="new Date(lunar.peak.getTime() + offset * 60_000)"
+    /></Variant>
   </Story>
 </template>

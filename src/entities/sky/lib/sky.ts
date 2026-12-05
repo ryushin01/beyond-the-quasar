@@ -1,14 +1,4 @@
-import {
-  Body,
-  Equator,
-  Horizon,
-  Illumination,
-  MoonPhase,
-  Observer,
-  SearchAltitude,
-  SearchRiseSet,
-  SiderealTime,
-} from 'astronomy-engine'
+import { Body, Equator, Horizon, Illumination, MoonPhase, Observer, SearchAltitude, SearchRiseSet, SiderealTime } from 'astronomy-engine'
 
 export const PLANETS = ['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'] as const
 export type SkyBodyName = 'Sun' | 'Moon' | (typeof PLANETS)[number]
@@ -46,7 +36,7 @@ export function localSiderealHours(date: Date, longitude: number): number {
 /** 태양 직하점(위도·경도). 낮밤 경계를 그리는 데 씁니다. */
 export function subsolarPoint(date: Date): { latitude: number; longitude: number } {
   const equator = Equator(Body.Sun, date, new Observer(0, 0, 0), true, false)
-  const longitude = ((((equator.ra - SiderealTime(date)) * 15 + 180) % 360) + 360) % 360 - 180
+  const longitude = (((((equator.ra - SiderealTime(date)) * 15 + 180) % 360) + 360) % 360) - 180
   return { latitude: equator.dec, longitude }
 }
 

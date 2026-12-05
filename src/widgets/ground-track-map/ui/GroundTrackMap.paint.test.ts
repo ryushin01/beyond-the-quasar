@@ -12,7 +12,10 @@ import GroundTrackMap from './GroundTrackMap.vue'
 class SizedResizeObserver {
   constructor(private readonly callback: ResizeObserverCallback) {}
   observe(target: Element): void {
-    this.callback([{ target, contentRect: { width: 960, height: 520 } } as unknown as ResizeObserverEntry], this as unknown as ResizeObserver)
+    this.callback(
+      [{ target, contentRect: { width: 960, height: 520 } } as unknown as ResizeObserverEntry],
+      this as unknown as ResizeObserver,
+    )
   }
   unobserve(): void {}
   disconnect(): void {}
@@ -45,7 +48,9 @@ describe('GroundTrackMap 그리기', () => {
         "sha256": "45242f53c0ed9d21",
       }
     `)
-    expect(wrapper.get('.map__marker').attributes('style')).toMatchInlineSnapshot(`"display: block; transform: translate(668.325px, 103.977px);"`)
+    expect(wrapper.get('.map__marker').attributes('style')).toMatchInlineSnapshot(
+      `"display: block; transform: translate(668.325px, 103.977px);"`,
+    )
 
     calls.length = 0
     await wrapper.get('button[aria-label="지도 확대"]').trigger('click')
@@ -57,14 +62,19 @@ describe('GroundTrackMap 그리기', () => {
     `)
 
     calls.length = 0
-    await wrapper.findAll('button').find((button) => button.text() === '지구본')!.trigger('click')
+    await wrapper
+      .findAll('button')
+      .find((button) => button.text() === '지구본')!
+      .trigger('click')
     expect(fingerprint(calls)).toMatchInlineSnapshot(`
       {
         "calls": 17624,
         "sha256": "b17ec4bcb30c9474",
       }
     `)
-    expect(wrapper.get('.map__marker').attributes('style')).toMatchInlineSnapshot(`"display: block; transform: translate(480px, 193.951px);"`)
+    expect(wrapper.get('.map__marker').attributes('style')).toMatchInlineSnapshot(
+      `"display: block; transform: translate(480px, 193.951px);"`,
+    )
     wrapper.unmount()
   })
 

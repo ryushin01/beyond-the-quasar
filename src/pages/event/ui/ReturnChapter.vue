@@ -17,8 +17,12 @@ const { t } = useI18n()
         <span>{{ t('event.return.titleB') }}</span>
       </h2>
       <div class="return__links" data-reveal>
-        <RouterLink :to="ROUTES.observatory" class="cut-link"><span class="cut-link__mark" aria-hidden="true" />{{ t('event.return.toObservatory') }}</RouterLink>
-        <RouterLink :to="ROUTES.control" class="cut-link"><span class="cut-link__mark" aria-hidden="true" />{{ t('event.return.toControl') }}</RouterLink>
+        <RouterLink :to="ROUTES.observatory" class="cut-link"
+          ><span class="cut-link__mark" aria-hidden="true" />{{ t('event.return.toObservatory') }}</RouterLink
+        >
+        <RouterLink :to="ROUTES.control" class="cut-link"
+          ><span class="cut-link__mark" aria-hidden="true" />{{ t('event.return.toControl') }}</RouterLink
+        >
       </div>
     </div>
   </section>

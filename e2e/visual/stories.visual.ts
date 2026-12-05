@@ -20,7 +20,8 @@ test.beforeEach(async ({ page }) => {
 
 // 계속 움직이는 것이 본체인 스토리(WebGL 셰이더·three.js·회전 도식·전환 연출)는 캔버스를 가리면 남는 것이 없거나 멈출 수 없어 뺍니다.
 // 이 화면들은 Cypress 컴포넌트 테스트(셰이더 컴파일·그리기)와 E2E가 봅니다.
-const MOVING = /satelliteglyph-story-vue-1$|earthstage|earthpage|eventstage|eventpage|quasarfield|orbitglobe|routeshutter|homehero|preloader|constellationsky/
+const MOVING =
+  /satelliteglyph-story-vue-1$|earthstage|earthpage|eventstage|eventpage|quasarfield|orbitglobe|routeshutter|homehero|preloader|constellationsky/
 
 for (const story of index.stories) {
   for (const variant of story.variants.filter((item) => !MOVING.test(item.id))) {

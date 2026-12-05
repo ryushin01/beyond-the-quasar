@@ -8,14 +8,19 @@ import EventStage from './EventStage.vue'
 const Framed = defineComponent({
   props: { mix: { type: Number, default: 0 }, fall: { type: Number, default: 0 } },
   // CI 브라우저에는 GPU가 없으므로 소프트웨어 렌더링을 허용해 셰이더 컴파일을 확인합니다.
-  setup: (props) => () => h('div', { style: 'position: relative; height: 480px' }, [h(EventStage, { mix: props.mix, fall: props.fall, allowSoftware: true })]),
+  setup: (props) => () =>
+    h('div', { style: 'position: relative; height: 480px' }, [h(EventStage, { mix: props.mix, fall: props.fall, allowSoftware: true })]),
 })
 
 const isLoop = (call: { args: unknown[] }): boolean => (call.args[0] as { name?: string }).name === 'loop'
 
 // jsdom에는 WebGL이 없어 단위 테스트는 대체 화면만 봅니다. 여기서는 실제 셰이더가 컴파일되는지 확인합니다.
 describe('EventStage (실제 브라우저)', () => {
-  for (const [title, props] of [['입구 장면', { mix: 0 }], ['블랙홀 장면', { mix: 1 }], ['낙하 장면', { mix: 1, fall: 0.6 }]] as const) {
+  for (const [title, props] of [
+    ['입구 장면', { mix: 0 }],
+    ['블랙홀 장면', { mix: 1 }],
+    ['낙하 장면', { mix: 1, fall: 0.6 }],
+  ] as const) {
     it(`${title}을 대체 화면 없이 WebGL로 그린다`, () => {
       cy.mount(Framed, { props })
       // 무대는 한가할 때 켜지므로, 크기가 틀(480px)에 맞춰질 때까지 기다린 뒤 판정합니다.

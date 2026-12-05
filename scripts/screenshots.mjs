@@ -229,9 +229,12 @@ for (const [name, query, site] of [
 {
   const { page, context } = await open('/control', MOBILE)
   // 지상 궤적 지도가 위에 오게
-  await page.getByText('지상 궤적 지도').first().evaluate((el) => {
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'instant' })
-  })
+  await page
+    .getByText('지상 궤적 지도')
+    .first()
+    .evaluate((el) => {
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'instant' })
+    })
   await page.waitForTimeout(1500)
   await shot(page, 'mobile-control')
   await context.close()

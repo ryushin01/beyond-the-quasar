@@ -6,7 +6,14 @@ import { filterToQuery, queryToFilter } from './url'
 
 describe('필터와 주소 변환', () => {
   it('왕복해도 값이 같다', () => {
-    const filter = { ...EMPTY_FILTER, query: 'gps', categories: ['military' as const], orbits: ['GEO' as const, 'LEO' as const], owners: ['US'], dualUseOnly: true }
+    const filter = {
+      ...EMPTY_FILTER,
+      query: 'gps',
+      categories: ['military' as const],
+      orbits: ['GEO' as const, 'LEO' as const],
+      owners: ['US'],
+      dualUseOnly: true,
+    }
     expect(queryToFilter(filterToQuery(filter))).toEqual(filter)
   })
 

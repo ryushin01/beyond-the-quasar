@@ -22,8 +22,14 @@ describe('activeChapter', () => {
 
 describe('splitWords', () => {
   it('낱말 단위로 묶은 뒤 글자로 나눈다(한글 포함)', () => {
-    expect(splitWords('우주에서 지구를')).toEqual([['우', '주', '에', '서'], ['지', '구', '를']])
-    expect(splitWords('  Earth   view ')).toEqual([['E', 'a', 'r', 't', 'h'], ['v', 'i', 'e', 'w']])
+    expect(splitWords('우주에서 지구를')).toEqual([
+      ['우', '주', '에', '서'],
+      ['지', '구', '를'],
+    ])
+    expect(splitWords('  Earth   view ')).toEqual([
+      ['E', 'a', 'r', 't', 'h'],
+      ['v', 'i', 'e', 'w'],
+    ])
   })
 })
 

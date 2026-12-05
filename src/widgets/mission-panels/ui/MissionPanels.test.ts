@@ -13,7 +13,10 @@ function mountPanels(satellite = ISS_FIXTURE) {
 }
 
 async function openTab(wrapper: ReturnType<typeof mountPanels>, label: string): Promise<void> {
-  await wrapper.findAll('[role="tab"]').find((tab) => tab.text() === label)!.trigger('click')
+  await wrapper
+    .findAll('[role="tab"]')
+    .find((tab) => tab.text() === label)!
+    .trigger('click')
   await flushPromises()
 }
 

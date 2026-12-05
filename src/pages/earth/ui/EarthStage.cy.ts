@@ -7,7 +7,8 @@ import EarthStage from './EarthStage.vue'
 const Framed = defineComponent({
   props: { active: { type: Number, default: 0 } },
   // CI 브라우저에는 GPU가 없으므로 소프트웨어 렌더링을 허용해 셰이더 컴파일을 확인합니다.
-  setup: (props) => () => h('div', { style: 'position: relative; height: 480px' }, [h(EarthStage, { active: props.active, allowSoftware: true })]),
+  setup: (props) => () =>
+    h('div', { style: 'position: relative; height: 480px' }, [h(EarthStage, { active: props.active, allowSoftware: true })]),
 })
 
 const isLoop = (call: { args: unknown[] }): boolean => (call.args[0] as { name?: string }).name === 'loop'

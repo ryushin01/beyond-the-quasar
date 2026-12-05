@@ -8,6 +8,8 @@ const date = new Date('2026-11-06T13:00:00Z')
 
 <template>
   <Story title="widgets/SkyDome">
-    <Variant title="대전, 밤"><div style="max-width: 560px"><SkyDome :date="date" selected-id="m45" :satellites="FIXTURES" /></div></Variant>
+    <Variant title="대전, 밤"
+      ><div style="max-width: 560px"><SkyDome :date="date" selected-id="m45" :satellites="FIXTURES" /></div
+    ></Variant>
   </Story>
 </template>

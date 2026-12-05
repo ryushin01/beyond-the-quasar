@@ -14,7 +14,12 @@ export interface CommandSources {
 
 const SATELLITE_LIMIT = 8
 
-const toSatelliteItem = (satellite: Satellite): CommandItem => ({ kind: 'satellite', id: `sat-${satellite.noradId}`, label: satellite.name, satellite })
+const toSatelliteItem = (satellite: Satellite): CommandItem => ({
+  kind: 'satellite',
+  id: `sat-${satellite.noradId}`,
+  label: satellite.name,
+  satellite,
+})
 
 /** 이름 앞부분이 맞는 위성을 먼저, 그다음 이름·NORAD 번호·국제 식별 번호가 포함된 위성을 보여 줍니다. */
 function rankSatellites(satellites: Satellite[], query: string): Satellite[] {

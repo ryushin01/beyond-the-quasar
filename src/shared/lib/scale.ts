@@ -9,7 +9,12 @@ export interface ScaleOptions {
   clamp?: boolean
 }
 
-function continuous([d0, d1]: readonly [number, number], [r0, r1]: readonly [number, number], transform: (value: number) => number, clamp: boolean): Scale {
+function continuous(
+  [d0, d1]: readonly [number, number],
+  [r0, r1]: readonly [number, number],
+  transform: (value: number) => number,
+  clamp: boolean,
+): Scale {
   const low = Math.min(d0, d1)
   const high = Math.max(d0, d1)
   // d3와 같이 정의역이 거꾸로면 양쪽을 뒤집어 계산하고, 폭이 0이면 치역 가운데를 돌려줍니다.
@@ -23,7 +28,11 @@ function continuous([d0, d1]: readonly [number, number], [r0, r1]: readonly [num
 }
 
 /** 정의역 → 치역 일차 변환(d3 scaleLinear와 같은 값) */
-export function linearScale(domain: readonly [number, number], range: readonly [number, number], { clamp = false }: ScaleOptions = {}): Scale {
+export function linearScale(
+  domain: readonly [number, number],
+  range: readonly [number, number],
+  { clamp = false }: ScaleOptions = {},
+): Scale {
   return continuous(domain, range, (value) => value, clamp)
 }
 
@@ -44,7 +53,13 @@ export function utcHourTicks(startMs: number, stopMs: number, count: number): nu
   const target = Math.abs(stopMs - startMs) / count
   const index = HOUR_STEPS.findIndex((step) => step > target)
   const step =
-    index === -1 ? HOUR_STEPS.at(-1)! : index === 0 ? HOUR_STEPS[0]! : target / HOUR_STEPS[index - 1]! < HOUR_STEPS[index]! / target ? HOUR_STEPS[index - 1]! : HOUR_STEPS[index]!
+    index === -1
+      ? HOUR_STEPS.at(-1)!
+      : index === 0
+        ? HOUR_STEPS[0]!
+        : target / HOUR_STEPS[index - 1]! < HOUR_STEPS[index]! / target
+          ? HOUR_STEPS[index - 1]!
+          : HOUR_STEPS[index]!
   const ticks: number[] = []
   for (let tick = Math.ceil(Math.min(startMs, stopMs) / step) * step; tick <= Math.max(startMs, stopMs); tick += step) ticks.push(tick)
   return ticks

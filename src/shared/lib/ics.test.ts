@@ -25,7 +25,16 @@ describe('iCalendar', () => {
 
   it('일정 문서를 CRLF로 만든다', () => {
     const ics = toIcs(
-      [{ uid: 'pass-25544-20261116T0526Z@btq', start: new Date('2026-11-16T05:26:00Z'), end: new Date('2026-11-16T05:32:00Z'), title: 'ISS 통과', description: '최대 52°', location: '대전' }],
+      [
+        {
+          uid: 'pass-25544-20261116T0526Z@btq',
+          start: new Date('2026-11-16T05:26:00Z'),
+          end: new Date('2026-11-16T05:32:00Z'),
+          title: 'ISS 통과',
+          description: '최대 52°',
+          location: '대전',
+        },
+      ],
       { productId: '-//Beyond the Quasar//Passes//KO', now: new Date('2026-11-16T00:00:00Z') },
     )
     expect(ics.startsWith('BEGIN:VCALENDAR\r\nVERSION:2.0\r\n')).toBe(true)
@@ -45,7 +54,12 @@ it('길이가 0인 일정은 DTEND 없이 순간 일정으로 둔다', () => {
 
 describe('CSV', () => {
   it('BOM을 붙이고 쉼표·따옴표·줄바꿈이 든 칸만 감싼다', () => {
-    expect(toCsv([['대상', '메모'], ['M42', '맑음, "투명도" 좋음\n바람']])).toBe('\uFEFF대상,메모\r\nM42,"맑음, ""투명도"" 좋음\n바람"\r\n')
+    expect(
+      toCsv([
+        ['대상', '메모'],
+        ['M42', '맑음, "투명도" 좋음\n바람'],
+      ]),
+    ).toBe('\uFEFF대상,메모\r\nM42,"맑음, ""투명도"" 좋음\n바람"\r\n')
   })
 
   it('수식처럼 보이는 글은 작은따옴표를 붙여 글자로 둔다(수식 주입 방지), 숫자 값은 그대로', () => {

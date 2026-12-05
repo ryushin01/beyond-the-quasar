@@ -1,12 +1,4 @@
-export const CATEGORIES = [
-  'military',
-  'navigation',
-  'earth-observation',
-  'weather',
-  'communications',
-  'science',
-  'crewed',
-] as const
+export const CATEGORIES = ['military', 'navigation', 'earth-observation', 'weather', 'communications', 'science', 'crewed'] as const
 export type Category = (typeof CATEGORIES)[number]
 
 export const MISSIONS = [

@@ -1,6 +1,18 @@
 import { describe, expect, it } from 'vitest'
 
-import { classifyOrbit, footprintRadiusDeg, groundTrack, lookAngleAt, orbitalPeriodMin, orbitPath, predictPasses, scenePosition, stateAt, tleEpoch, toSatrec } from './orbit'
+import {
+  classifyOrbit,
+  footprintRadiusDeg,
+  groundTrack,
+  lookAngleAt,
+  orbitalPeriodMin,
+  orbitPath,
+  predictPasses,
+  scenePosition,
+  stateAt,
+  tleEpoch,
+  toSatrec,
+} from './orbit'
 
 // ISS, 고정된 예시 TLE
 const LINE1 = '1 25544U 98067A   26309.50000000  .00016717  00000+0  10270-3 0  9990'

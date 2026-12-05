@@ -11,12 +11,19 @@ function brightPixels(canvas: HTMLCanvasElement): number {
   const { data } = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height)
   let count = 0
   for (let index = 0; index < data.length; index += 4) {
-    if ((data[index + 3] as number) > 0 && (data[index] as number) + (data[index + 1] as number) + (data[index + 2] as number) > 120) count += 1
+    if ((data[index + 3] as number) > 0 && (data[index] as number) + (data[index + 1] as number) + (data[index + 2] as number) > 120)
+      count += 1
   }
   return count
 }
 
-const RouterLink = defineComponent({ props: { to: { type: [String, Object], required: true } }, setup: (_, { slots }) => () => h('a', { href: '#' }, slots.default?.()) })
+const RouterLink = defineComponent({
+  props: { to: { type: [String, Object], required: true } },
+  setup:
+    (_, { slots }) =>
+    () =>
+      h('a', { href: '#' }, slots.default?.()),
+})
 const mountSky = () => cy.mount(ConstellationSky, { global: { stubs: { RouterLink } } })
 
 // jsdom은 2D 캔버스를 그리지 못하므로 실제 브라우저에서 하늘이 그려지고 조작에 따라 바뀌는지 봅니다.
@@ -27,7 +34,6 @@ describe('ConstellationSky (실제 브라우저)', () => {
       expect(brightPixels($canvas[0] as HTMLCanvasElement)).to.be.greaterThan(1500)
     })
   })
-
 
   it('가로로 끌면 하늘이 돌아간다', () => {
     // 별이 반짝이면 끌지 않아도 화소가 바뀌므로, 모션을 멈춰 끌기의 효과만 비교합니다.

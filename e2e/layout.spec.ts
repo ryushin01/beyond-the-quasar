@@ -59,7 +59,10 @@ test.describe('동작 줄이기', () => {
     await page.goto('/')
     await expect(page.locator('.loader')).toHaveCount(0)
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Beyond The Quasar')
-    const opacity = await page.locator('.manifesto__word').first().evaluate((node) => getComputedStyle(node).opacity)
+    const opacity = await page
+      .locator('.manifesto__word')
+      .first()
+      .evaluate((node) => getComputedStyle(node).opacity)
     expect(opacity).toBe('1')
   })
 })

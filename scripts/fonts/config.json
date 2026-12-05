@@ -1,14 +1,7 @@
 {
   "outDir": "src/app/styles/fonts",
-  "scan": [
-    "src",
-    "index.html"
-  ],
-  "dataExtensions": [
-    "json",
-    "vue",
-    "html"
-  ],
+  "scan": ["src", "index.html"],
+  "dataExtensions": ["json", "vue", "html"],
   "extra": "년월일시분초오전후요화수목금토만억조",
   "fonts": [
     {

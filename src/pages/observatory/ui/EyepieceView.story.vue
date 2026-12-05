@@ -13,9 +13,17 @@ const lunarTotal = eyepieceScene('lunarEclipse', new Date('2028-12-31T16:52:00Z'
 
 <template>
   <Story title="pages/observatory/EyepieceView">
-    <Variant title="금환일식 절정"><div style="width: 360px; background: #000"><EyepieceView id="solarEclipse" :scene="solarPeak" /></div></Variant>
-    <Variant title="부분일식 진행"><div style="width: 360px; background: #000"><EyepieceView id="solarEclipse" :scene="solarPartial" /></div></Variant>
-    <Variant title="반영월식"><div style="width: 360px; background: #000"><EyepieceView id="lunarEclipse" :scene="lunar" /></div></Variant>
-    <Variant title="개기월식"><div style="width: 360px; background: #000"><EyepieceView id="lunarEclipse" :scene="lunarTotal" /></div></Variant>
+    <Variant title="금환일식 절정"
+      ><div style="width: 360px; background: #000"><EyepieceView id="solarEclipse" :scene="solarPeak" /></div
+    ></Variant>
+    <Variant title="부분일식 진행"
+      ><div style="width: 360px; background: #000"><EyepieceView id="solarEclipse" :scene="solarPartial" /></div
+    ></Variant>
+    <Variant title="반영월식"
+      ><div style="width: 360px; background: #000"><EyepieceView id="lunarEclipse" :scene="lunar" /></div
+    ></Variant>
+    <Variant title="개기월식"
+      ><div style="width: 360px; background: #000"><EyepieceView id="lunarEclipse" :scene="lunarTotal" /></div
+    ></Variant>
   </Story>
 </template>

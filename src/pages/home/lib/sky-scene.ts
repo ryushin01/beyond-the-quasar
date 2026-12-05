@@ -31,10 +31,17 @@ export const EMPTY_SKY: SkyScene = { constellations: [], stars: [], field: [], b
 export function placeSky(date: Date, site: Site): SkyScene {
   const sidereal = localSiderealHours(date, site.longitude)
   const place = (ra: number, dec: number): AltAz => toAltAz(ra, dec, sidereal, site.latitude)
-  const constellations = CONSTELLATIONS.map((item) => ({ name: item.name, paths: item.paths.map((path) => path.map(([ra, dec]) => place(ra, dec))) }))
+  const constellations = CONSTELLATIONS.map((item) => ({
+    name: item.name,
+    paths: item.paths.map((path) => path.map(([ra, dec]) => place(ra, dec))),
+  }))
   return {
     constellations,
-    stars: BRIGHT_STARS.filter((star) => star.magnitude < LABELLED_MAGNITUDE).map((star) => ({ ...place(star.ra, star.dec), name: star.name, magnitude: star.magnitude })),
+    stars: BRIGHT_STARS.filter((star) => star.magnitude < LABELLED_MAGNITUDE).map((star) => ({
+      ...place(star.ra, star.dec),
+      name: star.name,
+      magnitude: star.magnitude,
+    })),
     field: FIELD_STARS.map((star) => ({ ...place(star.ra, star.dec), size: star.size, phase: star.phase })),
     bodies: BODIES.map((name) => ({ ...bodyPosition(name, date, site), name })),
     visibleNames: constellations

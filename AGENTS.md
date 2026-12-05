@@ -23,20 +23,20 @@
 
 ## 4. 검사·테스트 명령
 
-| 명령                              | 내용                                                         |
-| --------------------------------- | ------------------------------------------------------------ |
-| `bun run lint`                    | oxlint(`src`, `e2e`) + ESLint(Vue 템플릿 접근성)             |
-| `bun run typecheck`               | vue-tsc(앱, Cypress)                                         |
-| `bun run test`                    | 단위·컴포넌트·그리기 지문(Vitest)                            |
-| `bun run build` / `build:site`    | 타입 검사 후 빌드와 화면별 HTML / Histoire를 `/histoire/`에 합침 |
-| `bun run story:build`             | Histoire 빌드                                                |
-| `bun run test:e2e`                | 프로덕션 빌드 E2E(넘침, 흐름, axe, CSP, 오프라인) (먼저 `build`, 빈 포트는 `E2E_PORT`) |
-| `bun run test:offline`            | 오프라인 E2E만(`e2e/offline.spec.ts`, localhost 밖 요청을 모두 막음, 404·주요 상태·NOAA 장애 포함) |
-| `bun run size` / `lhci` / `lhci:mobile` | 번들 예산(JS 540 kB, CSS 140 kB) / Lighthouse 데스크톱 / 모바일(경고만) |
-| `bun run test:component`          | Cypress 컴포넌트(캔버스·WebGL 실제 브라우저)                 |
-| `bun run test:coverage`           | 단위 테스트 + v8 커버리지(로직 `entities/*/lib`·`shared/api` 80%, 전체는 기준선 아래로 못 내려감) |
-| `bun run test:visual:docker`      | 시각 회귀(화면 데스크톱·모바일 + Histoire 스토리), Linux Docker에서만. 갱신은 `-- --update-snapshots` |
-| `bun run check [단계…]`            | CI와 같은 검사 전체(`static`·`build`·`e2e`·`visual`·`lighthouse`·`component`), CI도 이것을 부름 |
+| 명령                                    | 내용                                                                                                  |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `bun run lint`                          | oxlint(`src`, `e2e`) + ESLint(Vue 템플릿 접근성)                                                      |
+| `bun run typecheck`                     | vue-tsc(앱, Cypress)                                                                                  |
+| `bun run test`                          | 단위·컴포넌트·그리기 지문(Vitest)                                                                     |
+| `bun run build` / `build:site`          | 타입 검사 후 빌드와 화면별 HTML / Histoire를 `/histoire/`에 합침                                      |
+| `bun run story:build`                   | Histoire 빌드                                                                                         |
+| `bun run test:e2e`                      | 프로덕션 빌드 E2E(넘침, 흐름, axe, CSP, 오프라인) (먼저 `build`, 빈 포트는 `E2E_PORT`)                |
+| `bun run test:offline`                  | 오프라인 E2E만(`e2e/offline.spec.ts`, localhost 밖 요청을 모두 막음, 404·주요 상태·NOAA 장애 포함)    |
+| `bun run size` / `lhci` / `lhci:mobile` | 번들 예산(JS 540 kB, CSS 140 kB) / Lighthouse 데스크톱 / 모바일(경고만)                               |
+| `bun run test:component`                | Cypress 컴포넌트(캔버스·WebGL 실제 브라우저)                                                          |
+| `bun run test:coverage`                 | 단위 테스트 + v8 커버리지(로직 `entities/*/lib`·`shared/api` 80%, 전체는 기준선 아래로 못 내려감)     |
+| `bun run test:visual:docker`            | 시각 회귀(화면 데스크톱·모바일 + Histoire 스토리), Linux Docker에서만. 갱신은 `-- --update-snapshots` |
+| `bun run check [단계…]`                 | CI와 같은 검사 전체(`static`·`build`·`e2e`·`visual`·`lighthouse`·`component`), CI도 이것을 부름       |
 
 - CI(`.github/workflows/ci.yml`)는 `bun run check <단계>`를 작업으로 나눠 동시에 돌립니다: static·build·component가 먼저, build 결과(dist·.histoire/dist)를 받아 E2E(2개로 샤딩)·시각 회귀(Playwright 컨테이너)·Lighthouse(데스크톱 주소 3묶음 + 모바일)가 이어서. 마지막 `verify`가 결과를 모읍니다. 문서만 바뀌면 돌지 않습니다.
 - 번들 예산(`.size-limit.json`)과 Lighthouse 기준(`lighthouserc*.json`)은 사용자 결정 없이 바꾸지 않습니다.

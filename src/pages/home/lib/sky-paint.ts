@@ -86,7 +86,9 @@ function paintConstellations(ctx: CanvasRenderingContext2D, scene: SkyScene, vie
     const start = (index / constellations.length) * 0.6
     const local = Math.min(1, Math.max(0, (reveal - start) / 0.4))
     if (local <= 0) return
-    const placed = constellation.paths.map((path) => path.map((point) => ({ point, screen: point.altitude > -8 ? projectToView(point, view) : null })))
+    const placed = constellation.paths.map((path) =>
+      path.map((point) => ({ point, screen: point.altitude > -8 ? projectToView(point, view) : null })),
+    )
 
     ctx.strokeStyle = LINE
     ctx.beginPath()
@@ -119,7 +121,8 @@ function paintConstellations(ctx: CanvasRenderingContext2D, scene: SkyScene, vie
       lowest = Math.max(lowest, screen.y)
       count += 1
     }
-    if (count >= 2 && local === 1) names.push({ text: constellation.name.toUpperCase(), x: sumX / count, y: Math.min(lowest + 20, sumY / count + 70) })
+    if (count >= 2 && local === 1)
+      names.push({ text: constellation.name.toUpperCase(), x: sumX / count, y: Math.min(lowest + 20, sumY / count + 70) })
   })
   return names
 }

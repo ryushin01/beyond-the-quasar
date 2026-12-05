@@ -31,7 +31,10 @@ export function useTrackedUrl(satellites: Ref<Satellite[]>, trackedId: Ref<numbe
     { immediate: true },
   )
   watch(trackedId, writeUrl)
-  watch(() => route.query.sat, () => {
-    if (route.path === path) applyUrl()
-  })
+  watch(
+    () => route.query.sat,
+    () => {
+      if (route.path === path) applyUrl()
+    },
+  )
 }

@@ -17,7 +17,11 @@ export interface GsapContextOptions {
  * 화면에 붙은 뒤(`flush: 'post'`) 만들고, 모션 설정(또는 `watch` 조건)이 바뀌면 되돌린 뒤 다시 만들며, 사라질 때 되돌립니다.
  * 모션이 꺼져 있으면 연출을 만들지 않으므로, 기본 CSS는 연출 없이도 완성된 화면이어야 합니다.
  */
-export function useGsapContext(root: Ref<HTMLElement | undefined>, setup: (context: gsap.Context) => void, options: GsapContextOptions = {}) {
+export function useGsapContext(
+  root: Ref<HTMLElement | undefined>,
+  setup: (context: gsap.Context) => void,
+  options: GsapContextOptions = {},
+) {
   const { enabled } = useMotionPreference()
   let context: gsap.Context | undefined
 

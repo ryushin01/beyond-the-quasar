@@ -151,14 +151,18 @@ test.describe('화면 이동', () => {
       .poll(
         () =>
           page.evaluate(() =>
-            Math.max(...[...document.querySelectorAll('.shutter__col')].map((column) => new DOMMatrix(getComputedStyle(column).transform).d)),
+            Math.max(
+              ...[...document.querySelectorAll('.shutter__col')].map((column) => new DOMMatrix(getComputedStyle(column).transform).d),
+            ),
           ),
         { timeout: 8000 },
       )
       .toBeLessThan(0.01)
     await page.goBack()
     await expect(page).toHaveURL(/catalog/)
-    await expect.poll(async () => Math.abs((await page.evaluate(() => window.scrollY)) - savedTop), { timeout: 8000 }).toBeLessThanOrEqual(5)
+    await expect
+      .poll(async () => Math.abs((await page.evaluate(() => window.scrollY)) - savedTop), { timeout: 8000 })
+      .toBeLessThanOrEqual(5)
   })
 
   test('모바일 메뉴는 대화상자로 열리고 링크로 이동한다', async ({ page, isMobile }) => {
@@ -281,7 +285,9 @@ test.describe('홈 진행 바와 모션', () => {
 
     await nav.getByRole('link', { name: '궤도 자산' }).click()
     await expect(page.locator('#stop-assets')).toBeFocused()
-    await expect.poll(() => page.locator('#stop-assets').evaluate((node) => Math.abs(node.getBoundingClientRect().top)), { timeout: 5000 }).toBeLessThan(5)
+    await expect
+      .poll(() => page.locator('#stop-assets').evaluate((node) => Math.abs(node.getBoundingClientRect().top)), { timeout: 5000 })
+      .toBeLessThan(5)
     await expect(nav.getByRole('link', { name: '궤도 자산' })).toHaveAttribute('aria-current', 'location')
   })
 })
@@ -295,7 +301,11 @@ test.describe('스크롤 연출(모션 켬)', () => {
     // 스크롤 연출만 확인하므로 WebGL을 막아 셰이더 대신 정적 대체 화면으로 돌립니다. GPU가 있는 로컬에서 여러 창이
     // 동시에 무거운 셰이더를 그리면 메인 스레드가 막혀 시간이 초과되므로, GPU가 없는 CI와 같은 조건으로 맞춥니다.
     await page.addInitScript(() => {
-      const getContext = HTMLCanvasElement.prototype.getContext as unknown as (this: HTMLCanvasElement, type: string, ...args: unknown[]) => RenderingContext | null
+      const getContext = HTMLCanvasElement.prototype.getContext as unknown as (
+        this: HTMLCanvasElement,
+        type: string,
+        ...args: unknown[]
+      ) => RenderingContext | null
       Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
         configurable: true,
         value(this: HTMLCanvasElement, type: string, ...args: unknown[]) {
@@ -312,7 +322,11 @@ test.describe('스크롤 연출(모션 켬)', () => {
   test('홈 구역을 지나가면 숨어 있던 내용이 모두 드러난다', async ({ page }) => {
     test.setTimeout(60_000)
     await page.goto('/')
-    const footerShift = () => page.locator('.footer__letter').first().evaluate((node) => new DOMMatrixReadOnly(getComputedStyle(node).transform).m42)
+    const footerShift = () =>
+      page
+        .locator('.footer__letter')
+        .first()
+        .evaluate((node) => new DOMMatrixReadOnly(getComputedStyle(node).transform).m42)
     // 연출이 실제로 걸려 있는지: 스크롤하기 전에는 아래 구역의 내용이 숨어 있습니다.
     await expect.poll(() => opacity(page.locator('.manifesto__word').last()), { timeout: 15_000 }).toBeLessThan(0.5)
     await expect.poll(() => opacity(page.locator('.board__tile').last()), { timeout: 15_000 }).toBeLessThan(0.01)
@@ -373,7 +387,10 @@ test.describe('실시간 별자리', () => {
 
   test('다음 천문 현상에서 이벤트 화면으로 이동한다', async ({ page }) => {
     await page.goto('/')
-    await page.locator('#stop-sky').getByRole('link', { name: /다음 천문 현상/ }).click()
+    await page
+      .locator('#stop-sky')
+      .getByRole('link', { name: /다음 천문 현상/ })
+      .click()
     await expect(page).toHaveURL(/\/event$/)
     await expect(page.getByRole('heading', { level: 1 })).toContainText('사건의 지평선')
   })
@@ -483,7 +500,13 @@ test.describe('우주 위협', () => {
       route.fulfill({
         json: {
           '0': { DateStamp: '2026-11-16', TimeStamp: '02:19:00', R: { Scale: '0' }, S: { Scale: '0' }, G: { Scale: '2' } },
-          '1': { DateStamp: '2026-11-16', TimeStamp: '02:19:00', R: { MinorProb: '25', MajorProb: '5' }, S: { Prob: '5' }, G: { Scale: '2' } },
+          '1': {
+            DateStamp: '2026-11-16',
+            TimeStamp: '02:19:00',
+            R: { MinorProb: '25', MajorProb: '5' },
+            S: { Prob: '5' },
+            G: { Scale: '2' },
+          },
         },
       }),
     )
@@ -497,7 +520,12 @@ test.describe('우주 위협', () => {
     await expect(panel.locator('.hazards__value--alert', { hasText: 'G2' })).toBeVisible()
     await expect(panel.locator('.hazards__value--alert', { hasText: '6.3' })).toBeVisible()
     // 소행성 접근은 저장소의 주간 스냅샷에서 읽습니다(지난 접근은 빠질 수 있어 표 또는 '없음' 안내).
-    await expect(panel.locator('table tbody tr').first().or(panel.getByText(/접근이 없습니다/))).toBeVisible()
+    await expect(
+      panel
+        .locator('table tbody tr')
+        .first()
+        .or(panel.getByText(/접근이 없습니다/)),
+    ).toBeVisible()
   })
 })
 
@@ -550,7 +578,10 @@ test.describe('배포 직후', () => {
     await expect(page).toHaveURL(/\/catalog$/)
     // 새로고침 뒤 앱은 다시 뜨고, 카탈로그 조각을 또 받지 못하면 복구 처리까지 가지만 더 새로고침하지 않습니다(무한 새로고침 방지).
     await expect.poll(() => warnings.some((text) => text.includes('[chunk-reload]')), { timeout: 5000 }).toBe(true)
-    const again = await page.waitForEvent('load', { timeout: 3000 }).then(() => true, () => false)
+    const again = await page.waitForEvent('load', { timeout: 3000 }).then(
+      () => true,
+      () => false,
+    )
     expect(again).toBe(false)
   })
 })

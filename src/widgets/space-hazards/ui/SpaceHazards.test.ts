@@ -6,17 +6,46 @@ import SpaceHazards from './SpaceHazards.vue'
 
 const scales = {
   '0': { DateStamp: '2026-11-16', TimeStamp: '02:19:00', R: { Scale: '0' }, S: { Scale: '0' }, G: { Scale: '2' } },
-  '1': { DateStamp: '2026-11-16', TimeStamp: '02:19:00', R: { Scale: null, MinorProb: '25', MajorProb: '5' }, S: { Scale: null, Prob: '5' }, G: { Scale: '2' } },
-  '2': { DateStamp: '2026-11-17', TimeStamp: '00:00:00', R: { Scale: null, MinorProb: '20', MajorProb: '5' }, S: { Scale: null, Prob: '1' }, G: { Scale: '3' } },
+  '1': {
+    DateStamp: '2026-11-16',
+    TimeStamp: '02:19:00',
+    R: { Scale: null, MinorProb: '25', MajorProb: '5' },
+    S: { Scale: null, Prob: '5' },
+    G: { Scale: '2' },
+  },
+  '2': {
+    DateStamp: '2026-11-17',
+    TimeStamp: '00:00:00',
+    R: { Scale: null, MinorProb: '20', MajorProb: '5' },
+    S: { Scale: null, Prob: '1' },
+    G: { Scale: '3' },
+  },
 }
-const kp = Array.from({ length: 8 }, (_, index) => ({ time_tag: `2026-11-15T${String(index * 3).padStart(2, '0')}:00:00`, Kp: index === 7 ? 6.33 : 2 }))
+const kp = Array.from({ length: 8 }, (_, index) => ({
+  time_tag: `2026-11-15T${String(index * 3).padStart(2, '0')}:00:00`,
+  Kp: index === 7 ? 6.33 : 2,
+}))
 const neo = {
   fetchedAt: '2026-11-16T02:23:10.874Z',
   source: 'NASA/JPL SBDB Close Approach Data API',
   approaches: [
     { designation: 'past', name: '(past)', date: '2026-11-10T00:00:00.000Z', distanceAu: 0.01, velocityKmS: 5, absoluteMagnitude: 27 },
-    { designation: '2026 VJ13', name: '(2026 VJ13)', date: '2026-11-17T05:36:00.000Z', distanceAu: 0.009, velocityKmS: 10.44, absoluteMagnitude: 27.25 },
-    { designation: '2026 XX1', name: '(2026 XX1)', date: '2026-11-20T00:00:00.000Z', distanceAu: 0.0015, velocityKmS: 12, absoluteMagnitude: 22 },
+    {
+      designation: '2026 VJ13',
+      name: '(2026 VJ13)',
+      date: '2026-11-17T05:36:00.000Z',
+      distanceAu: 0.009,
+      velocityKmS: 10.44,
+      absoluteMagnitude: 27.25,
+    },
+    {
+      designation: '2026 XX1',
+      name: '(2026 XX1)',
+      date: '2026-11-20T00:00:00.000Z',
+      distanceAu: 0.0015,
+      velocityKmS: 12,
+      absoluteMagnitude: 22,
+    },
   ],
 }
 
@@ -43,7 +72,10 @@ describe('SpaceHazards', () => {
       class {
         constructor(private callback: IntersectionObserverCallback) {}
         observe(target: Element) {
-          this.callback([{ isIntersecting: true, target, time: 1 } as unknown as IntersectionObserverEntry], this as unknown as IntersectionObserver)
+          this.callback(
+            [{ isIntersecting: true, target, time: 1 } as unknown as IntersectionObserverEntry],
+            this as unknown as IntersectionObserver,
+          )
         }
         unobserve() {}
         disconnect() {}
@@ -53,7 +85,10 @@ describe('SpaceHazards', () => {
   afterEach(() => vi.unstubAllGlobals())
 
   it('우주 기상 등급과 Kp, 앞으로의 소행성 접근을 보여 준다', async () => {
-    vi.stubGlobal('fetch', vi.fn(async (url: string) => respond(url)))
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => respond(url)),
+    )
     const wrapper = mountHazards()
     await flushPromises()
     const text = wrapper.text()
@@ -73,7 +108,10 @@ describe('SpaceHazards', () => {
   })
 
   it('스냅샷의 접근이 모두 지났으면 표를 비우지 않고 가장 최근의 지난 접근을 지난 접근이라고 알리며 보여 준다', async () => {
-    vi.stubGlobal('fetch', vi.fn(async (url: string) => respond(url)))
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => respond(url)),
+    )
     // 주간 갱신이 오래 멈춘 뒤에 받은 저장소를 띄운 상황
     const wrapper = mountHazards(new Date('2027-03-01T00:00:00Z'))
     await flushPromises()
@@ -102,14 +140,20 @@ describe('SpaceHazards', () => {
   })
 
   it('실시간 값을 받으면 오프라인 안내를 보이지 않는다', async () => {
-    vi.stubGlobal('fetch', vi.fn(async (url: string) => respond(url)))
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => respond(url)),
+    )
     const wrapper = mountHazards()
     await flushPromises()
     expect(wrapper.find('.hazards__offline').exists()).toBe(false)
   })
 
   it('우주 기상(실시간·스냅샷 모두)을 받지 못하면 그 영역에만 안내와 다시 시도 버튼을 보이고, 소행성 표는 그대로 둔다', async () => {
-    vi.stubGlobal('fetch', vi.fn(async (url: string) => (url.includes('noaa') ? new Response('', { status: 503 }) : respond(url))))
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => (url.includes('noaa') ? new Response('', { status: 503 }) : respond(url))),
+    )
     const wrapper = mountHazards()
     // 우주 기상은 한 번 다시 시도(1초 뒤)한 뒤에 실패로 봅니다.
     await vi.waitFor(() => expect(wrapper.find('[role="alert"]').exists()).toBe(true), { timeout: 4000 })
@@ -135,7 +179,10 @@ describe('SpaceHazards', () => {
 
   it("예보 값이 없으면 'G0'이 아니라 '—'로 보인다", async () => {
     const noForecast = { ...scales, '1': { ...scales['1'], G: { Scale: null } }, '2': { ...scales['2'], G: { Scale: null } } }
-    vi.stubGlobal('fetch', vi.fn(async (url: string) => (url.includes('noaa-scales') ? new Response(JSON.stringify(noForecast)) : respond(url))))
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => (url.includes('noaa-scales') ? new Response(JSON.stringify(noForecast)) : respond(url))),
+    )
     const wrapper = mountHazards()
     await flushPromises()
     expect(wrapper.text()).toContain('사흘 예보 최대 G—')
@@ -145,7 +192,10 @@ describe('SpaceHazards', () => {
     vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'Date'] })
     vi.setSystemTime(new Date('2026-11-17T05:00:00Z'))
     try {
-      vi.stubGlobal('fetch', vi.fn(async (url: string) => respond(url)))
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async (url: string) => respond(url)),
+      )
       const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
       const wrapper = mount(SpaceHazards, { global: { plugins: [[VueQueryPlugin, { queryClient: client }]] } })
       await vi.waitFor(() => expect(wrapper.findAll('tbody tr')).toHaveLength(2))

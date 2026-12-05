@@ -7,7 +7,15 @@ import { EMPTY_SKY, type SkyScene } from './sky-scene'
 
 const VIEW = { width: 1000, height: 600, heading: 180 }
 const COMPASS = { north: 'N', east: 'E', south: 'S', west: 'W' }
-const options = (extra: Partial<SkyPaintOptions> = {}): SkyPaintOptions => ({ view: VIEW, time: 0, twinkle: false, reveal: 1, reserved: [], compass: COMPASS, ...extra })
+const options = (extra: Partial<SkyPaintOptions> = {}): SkyPaintOptions => ({
+  view: VIEW,
+  time: 0,
+  twinkle: false,
+  reveal: 1,
+  reserved: [],
+  compass: COMPASS,
+  ...extra,
+})
 
 describe('placeLabel', () => {
   it('겹치지 않는 자리는 차지하고, 겹치거나 화면 밖으로 잘리면 거절한다', () => {

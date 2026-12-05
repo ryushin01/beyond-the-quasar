@@ -47,7 +47,8 @@ export function toCloseApproach(raw: unknown): CloseApproach | null {
   const number = (value: unknown) => (typeof value === 'number' && Number.isFinite(value) ? value : null)
   const distanceAu = number(record.distanceAu)
   const velocityKmS = number(record.velocityKmS)
-  if (!date || Number.isNaN(date.getTime()) || distanceAu === null || velocityKmS === null || typeof record.designation !== 'string') return null
+  if (!date || Number.isNaN(date.getTime()) || distanceAu === null || velocityKmS === null || typeof record.designation !== 'string')
+    return null
   return {
     designation: record.designation,
     name: typeof record.name === 'string' && record.name ? record.name : record.designation,

@@ -25,9 +25,19 @@ export function buildProjection(mode: MapMode, size: MapSize, transform: MapTran
   const { width, height } = size
   if (mode === 'globe') {
     const radius = (Math.min(width, height) / 2 - 12) * transform.k
-    return geoOrthographic().translate([width / 2, height / 2]).scale(radius).rotate([rotation.lambda, rotation.phi, 0]).clipAngle(90)
+    return geoOrthographic()
+      .translate([width / 2, height / 2])
+      .scale(radius)
+      .rotate([rotation.lambda, rotation.phi, 0])
+      .clipAngle(90)
   }
-  const base = geoNaturalEarth1().fitExtent([[8, 8], [width - 8, height - 8]], { type: 'Sphere' })
+  const base = geoNaturalEarth1().fitExtent(
+    [
+      [8, 8],
+      [width - 8, height - 8],
+    ],
+    { type: 'Sphere' },
+  )
   const [tx, ty] = base.translate()
   return base.scale(base.scale() * transform.k).translate([tx * transform.k + transform.x, ty * transform.k + transform.y])
 }

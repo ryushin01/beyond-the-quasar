@@ -51,7 +51,10 @@ export function createWarpField(canvas: HTMLCanvasElement, random: () => number 
       const fromX = centerX + (star.x / previousZ) * reach
       const fromY = centerY + (star.y / previousZ) * reach
       const nearness = 1 - star.z
-      context.strokeStyle = star.hue > 0.72 ? `rgb(255 255 255 / ${0.4 + nearness * 0.6})` : `rgb(${90 + star.hue * 90} ${130 + star.hue * 90} 255 / ${0.3 + nearness * 0.7})`
+      context.strokeStyle =
+        star.hue > 0.72
+          ? `rgb(255 255 255 / ${0.4 + nearness * 0.6})`
+          : `rgb(${90 + star.hue * 90} ${130 + star.hue * 90} 255 / ${0.3 + nearness * 0.7})`
       context.lineWidth = 0.5 + nearness * nearness * 3.2
       context.beginPath()
       context.moveTo(fromX, fromY)
@@ -72,4 +75,5 @@ export function createWarpField(canvas: HTMLCanvasElement, random: () => number 
 }
 
 /** 새 탭 열기처럼 브라우저 기본 동작에 맡겨야 하는 클릭인지 판단합니다. */
-export const isPlainClick = (event: MouseEvent): boolean => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
+export const isPlainClick = (event: MouseEvent): boolean =>
+  event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey

@@ -7,7 +7,21 @@ import type { Satellite } from '@/entities/satellite'
 import { useSatelliteFilter } from '../model/filter'
 import SatelliteFilterPanel from './SatelliteFilterPanel.vue'
 
-const base = { line1: '', line2: '', launchSite: null, launchDate: null, opsStatus: '+', periodMin: null, inclinationDeg: null, rcsM2: null, epoch: new Date(), objectId: null, apogeeKm: null, perigeeKm: null, dualUse: false }
+const base = {
+  line1: '',
+  line2: '',
+  launchSite: null,
+  launchDate: null,
+  opsStatus: '+',
+  periodMin: null,
+  inclinationDeg: null,
+  rcsM2: null,
+  epoch: new Date(),
+  objectId: null,
+  apogeeKm: null,
+  perigeeKm: null,
+  dualUse: false,
+}
 const satellites: Satellite[] = [
   { ...base, noradId: 1, name: 'AEHF-1', category: 'military', mission: 'milsatcom', orbit: 'GEO', owner: 'US' },
   { ...base, noradId: 2, name: 'SKYNET 5A', category: 'military', mission: 'milsatcom', orbit: 'GEO', owner: 'UK' },
@@ -32,7 +46,10 @@ describe('SatelliteFilterPanel', () => {
     expect(wrapper.text()).not.toContain('필터 초기화')
     store.toggleOrbit('GEO')
     await wrapper.vm.$nextTick()
-    await wrapper.findAll('button').find((button) => button.text() === '필터 초기화')!.trigger('click')
+    await wrapper
+      .findAll('button')
+      .find((button) => button.text() === '필터 초기화')!
+      .trigger('click')
     expect(store.isActive).toBe(false)
   })
 
@@ -60,7 +77,10 @@ describe('SatelliteFilterPanel', () => {
       const wrapper = mount(SatelliteFilterPanel, { props: { satellites, variant: 'tiles' } })
       expect(wrapper.text()).toContain('조건 선택')
       expect(wrapper.find('.tiles__reset').exists()).toBe(false)
-      await wrapper.findAll('.tiles__tab').find((button) => button.text().startsWith('군사'))!.trigger('click')
+      await wrapper
+        .findAll('.tiles__tab')
+        .find((button) => button.text().startsWith('군사'))!
+        .trigger('click')
       await wrapper.get('.tiles__reset').trigger('click')
       expect(useSatelliteFilter().isActive).toBe(false)
     })

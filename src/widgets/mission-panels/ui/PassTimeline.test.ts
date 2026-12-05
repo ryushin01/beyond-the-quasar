@@ -24,7 +24,10 @@ describe('PassTimeline', () => {
     useWatchlist().toggle(AEHF_FIXTURE.noradId)
     const wrapper = mount(PassTimeline, { props: { satellite: ISS_FIXTURE, satellites: FIXTURES } })
     expect(wrapper.findAll('.schedule__row')).toHaveLength(2)
-    await wrapper.findAll('.schedule__name').find((button) => button.text().includes('AEHF'))!.trigger('click')
+    await wrapper
+      .findAll('.schedule__name')
+      .find((button) => button.text().includes('AEHF'))!
+      .trigger('click')
     expect(useTracking().trackedId).toBe(AEHF_FIXTURE.noradId)
   })
 

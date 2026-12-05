@@ -10,7 +10,9 @@ describe('fetchSpaceWeather', () => {
   afterEach(() => vi.unstubAllGlobals())
 
   it('NOAA가 실패하면 다시 시도하지 않고 바로 스냅샷으로 대신한다', async () => {
-    const fetch = vi.fn(async (url: string) => (url.includes('noaa') ? new Response('', { status: 503 }) : new Response(JSON.stringify(snapshot))))
+    const fetch = vi.fn(async (url: string) =>
+      url.includes('noaa') ? new Response('', { status: 503 }) : new Response(JSON.stringify(snapshot)),
+    )
     vi.stubGlobal('fetch', fetch)
     const result = await fetchSpaceWeather()
     expect(result.snapshotAt?.toISOString()).toBe(snapshot.fetchedAt)

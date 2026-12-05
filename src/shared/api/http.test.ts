@@ -6,7 +6,10 @@ describe('getJson', () => {
   afterEach(() => vi.unstubAllGlobals())
 
   it('JSON 본문을 돌려준다', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ ok: 1 }), { headers: { 'content-type': 'application/json' } })))
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify({ ok: 1 }), { headers: { 'content-type': 'application/json' } })),
+    )
     await expect(getJson('/data/a.json')).resolves.toEqual({ ok: 1 })
   })
 
@@ -27,9 +30,15 @@ describe('getJson', () => {
   })
 
   it('본문이 비었거나 JSON이 아니면 실패한다', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response('')))
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('')),
+    )
     await expect(getJson('/data/a.json')).rejects.toThrow()
-    vi.stubGlobal('fetch', vi.fn(async () => new Response('<html>offline</html>', { headers: { 'content-type': 'text/html' } })))
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('<html>offline</html>', { headers: { 'content-type': 'text/html' } })),
+    )
     await expect(getJson('/data/a.json')).rejects.toThrow()
   })
 
