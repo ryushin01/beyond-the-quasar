@@ -182,8 +182,18 @@ useGsapContext(
           0,
         )
         .fromTo('.axes__globe', { scale: 0.72 }, { scale: 1, duration: 1, ease: 'power2.out' }, 0)
-        .fromTo('.axes__side--start', { xPercent: wide ? -70 : -30, autoAlpha: 0.2 }, { xPercent: 0, autoAlpha: 1, duration: 0.8, ease: 'power3.out' }, 0)
-        .fromTo('.axes__side--end', { xPercent: wide ? 70 : 30, autoAlpha: 0.2 }, { xPercent: 0, autoAlpha: 1, duration: 0.8, ease: 'power3.out' }, 0)
+        .fromTo(
+          '.axes__side--start',
+          { xPercent: wide ? -70 : -30, autoAlpha: 0.2 },
+          { xPercent: 0, autoAlpha: 1, duration: 0.8, ease: 'power3.out' },
+          0,
+        )
+        .fromTo(
+          '.axes__side--end',
+          { xPercent: wide ? 70 : 30, autoAlpha: 0.2 },
+          { xPercent: 0, autoAlpha: 1, duration: 0.8, ease: 'power3.out' },
+          0,
+        )
         // 다 모인 모습을 잠시 보여 줍니다.
         .to({}, { duration: 0.25 })
     })
@@ -249,26 +259,31 @@ onBeforeUnmount(() => {
   background: var(--paper);
   color: var(--ink);
 }
+
 .axes__title {
   margin: 0;
   color: var(--muted);
   font: 500 0.8125rem var(--font-mono);
   text-align: center;
 }
+
 .axes__stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 0;
 }
+
 .axes__globe {
   display: block;
   width: min(46vw, 100svh - var(--chrome-height) - 9rem);
   aspect-ratio: 1;
 }
+
 .axes__side--end {
   text-align: right;
 }
+
 .axes__word {
   margin: 0;
   font-family: var(--font-display);
@@ -278,11 +293,13 @@ onBeforeUnmount(() => {
   letter-spacing: -0.03em;
   text-transform: uppercase;
 }
+
 .axes__sub {
   margin: 0.75rem 0 0;
   color: var(--muted);
   font-size: 0.9375rem;
 }
+
 .axes__legend {
   display: flex;
   flex-wrap: wrap;
@@ -294,35 +311,43 @@ onBeforeUnmount(() => {
   font: 500 0.75rem var(--font-mono);
   list-style: none;
 }
+
 .axes__legend li {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
+
 .axes__mark {
   width: 0.5625rem;
   height: 0.5625rem;
 }
+
 .axes__mark--military {
   background: var(--alert);
   transform: rotate(45deg);
 }
+
 .axes__mark--other {
   background: var(--signal-text);
   border-radius: 50%;
 }
+
 .axes__mark--station {
   border: 1.5px solid #fff;
 }
-@media (max-width: 899px) {
+
+@media (width <= 899px) {
   .axes__stage {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     gap: 0.5rem;
   }
+
   .axes__side {
     width: 100%;
   }
+
   .axes__globe {
     width: min(88vw, 44svh);
   }

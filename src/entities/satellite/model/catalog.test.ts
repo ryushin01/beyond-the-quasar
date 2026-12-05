@@ -49,7 +49,10 @@ describe('useSatelliteCatalog', () => {
   afterEach(() => vi.unstubAllGlobals())
 
   it('처음 받기가 실패하면 오류로 알린다', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 503 })))
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('', { status: 503 })),
+    )
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
     const catalog = mountCatalog(client)
     await flushPromises()

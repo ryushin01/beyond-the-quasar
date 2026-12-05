@@ -2,7 +2,27 @@
 import type { Satellite } from '../model/types'
 import SatelliteTags from './SatelliteTags.vue'
 
-const satellite: Satellite = { line1: '', line2: '', launchSite: null, launchDate: null, opsStatus: '+', periodMin: null, inclinationDeg: null, rcsM2: null, epoch: new Date(), objectId: null, noradId: 31598, name: 'COSMO-SKYMED 1', category: 'military', mission: 'isr', orbit: 'LEO', owner: 'IT', dualUse: true, apogeeKm: null, perigeeKm: null }
+const satellite: Satellite = {
+  line1: '',
+  line2: '',
+  launchSite: null,
+  launchDate: null,
+  opsStatus: '+',
+  periodMin: null,
+  inclinationDeg: null,
+  rcsM2: null,
+  epoch: new Date(),
+  objectId: null,
+  noradId: 31598,
+  name: 'COSMO-SKYMED 1',
+  category: 'military',
+  mission: 'isr',
+  orbit: 'LEO',
+  owner: 'IT',
+  dualUse: true,
+  apogeeKm: null,
+  perigeeKm: null,
+}
 </script>
 
 <template>

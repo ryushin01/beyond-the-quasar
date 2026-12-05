@@ -19,12 +19,30 @@ export default defineConfig({
   },
   use: { trace: 'retain-on-failure', locale: 'ko-KR', timezoneId: 'UTC', reducedMotion: 'reduce' },
   projects: [
-    { name: 'desktop', testMatch: 'screens.visual.ts', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 }, baseURL: `http://localhost:${port}` } },
+    {
+      name: 'desktop',
+      testMatch: 'screens.visual.ts',
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 }, baseURL: `http://localhost:${port}` },
+    },
     { name: 'mobile', testMatch: 'screens.visual.ts', use: { ...devices['Pixel 7'], baseURL: `http://localhost:${port}` } },
-    { name: 'histoire', testMatch: 'stories.visual.ts', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 }, baseURL: `http://localhost:${storyPort}` } },
+    {
+      name: 'histoire',
+      testMatch: 'stories.visual.ts',
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 }, baseURL: `http://localhost:${storyPort}` },
+    },
   ],
   webServer: [
-    { command: `bunx vite preview --port ${port} --strictPort`, url: `http://localhost:${port}`, reuseExistingServer: !process.env.CI, timeout: 180_000 },
-    { command: `bunx vite preview --outDir .histoire/dist --port ${storyPort} --strictPort`, url: `http://localhost:${storyPort}`, reuseExistingServer: !process.env.CI, timeout: 180_000 },
+    {
+      command: `bunx vite preview --port ${port} --strictPort`,
+      url: `http://localhost:${port}`,
+      reuseExistingServer: !process.env.CI,
+      timeout: 180_000,
+    },
+    {
+      command: `bunx vite preview --outDir .histoire/dist --port ${storyPort} --strictPort`,
+      url: `http://localhost:${storyPort}`,
+      reuseExistingServer: !process.env.CI,
+      timeout: 180_000,
+    },
   ],
 })

@@ -11,7 +11,11 @@ describe('toAltAz', () => {
   it('정밀 계산과 1도 안쪽으로 맞는다', () => {
     const date = new Date('2026-11-08T15:00:00Z')
     const lst = localSiderealHours(date, SITE.longitude)
-    for (const [ra, dec] of [[5.919, 7.407], [18.616, 38.784], [12.4853, 2.052]] as const) {
+    for (const [ra, dec] of [
+      [5.919, 7.407],
+      [18.616, 38.784],
+      [12.4853, 2.052],
+    ] as const) {
       const fast = toAltAz(ra, dec, lst, SITE.latitude)
       const exact = equatorialToHorizontal(ra, dec, date, SITE)
       if (exact.altitude < 10) continue

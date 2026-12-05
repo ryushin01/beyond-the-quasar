@@ -49,11 +49,17 @@ const eclipse = computed(() => {
 const eclipseOffset = ref(0)
 watch(eclipse, () => (eclipseOffset.value = 0))
 const skyDate = computed(() =>
-  eclipse.value ? new Date(eclipse.value.peak.getTime() + eclipseOffset.value * 60_000) : new Date(baseTime.value + offsetHours.value * 3_600_000),
+  eclipse.value
+    ? new Date(eclipse.value.peak.getTime() + eclipseOffset.value * 60_000)
+    : new Date(baseTime.value + offsetHours.value * 3_600_000),
 )
 const highlight = computed<SkyBodyName[]>(() => (eclipse.value?.id === 'solarEclipse' ? ['Sun', 'Moon'] : eclipse.value ? ['Moon'] : []))
 const startLabel = computed(() => (pinned.value ? t('observatory.pinnedStart') : t('observatory.now')))
-const offsetLabel = computed(() => (offsetHours.value === 0 ? startLabel.value : t(pinned.value ? 'observatory.pinnedValue' : 'observatory.skyTimeValue', { n: offsetHours.value })))
+const offsetLabel = computed(() =>
+  offsetHours.value === 0
+    ? startLabel.value
+    : t(pinned.value ? 'observatory.pinnedValue' : 'observatory.skyTimeValue', { n: offsetHours.value }),
+)
 
 let context: gsap.Context | undefined
 
@@ -75,7 +81,9 @@ onBeforeUnmount(() => {
 <template>
   <div ref="root" class="observatory">
     <header class="observatory__head">
-      <h1 class="observatory__title"><span>{{ t('observatory.title') }}</span></h1>
+      <h1 class="observatory__title">
+        <span>{{ t('observatory.title') }}</span>
+      </h1>
       <div class="observatory__intro">
         <p>{{ t('observatory.lead') }}</p>
         <SiteSelect :label="t('observatory.site')" />
@@ -97,7 +105,13 @@ onBeforeUnmount(() => {
     <div class="observatory__sky">
       <PanelFrame :title="t('observatory.sky')" code="SKY" class="observatory__panel">
         <div class="observatory__dome">
-          <SkyDome :date="skyDate" :selected-id="selectedId" :highlight="highlight" :satellites="showSatellites ? satellites : []" @select="selectedId = $event" />
+          <SkyDome
+            :date="skyDate"
+            :selected-id="selectedId"
+            :highlight="highlight"
+            :satellites="showSatellites ? satellites : []"
+            @select="selectedId = $event"
+          />
         </div>
         <div class="observatory__controls">
           <div v-if="!eclipse" class="observatory__slider">
@@ -141,6 +155,7 @@ onBeforeUnmount(() => {
 .observatory {
   padding: clamp(2rem, 5vw, 4.5rem) var(--margin) clamp(4rem, 8vw, 7rem);
 }
+
 .observatory__head {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -148,6 +163,7 @@ onBeforeUnmount(() => {
   gap: 1rem var(--gutter);
   margin-bottom: clamp(2rem, 5vw, 4rem);
 }
+
 .observatory__title {
   grid-column: span 8;
   margin: 0;
@@ -158,20 +174,24 @@ onBeforeUnmount(() => {
   line-height: 1.05;
   letter-spacing: -0.03em;
 }
+
 .observatory__title > span {
   display: inline-block;
 }
+
 .observatory__intro {
   grid-column: span 4;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
+
 .observatory__pinned {
   padding: 0.75rem 1rem;
   border: 1px solid var(--signal-text);
   font: 500 0.8125rem/1.6 var(--font-mono);
 }
+
 .observatory__pinned-reset {
   display: inline-flex;
   align-items: center;
@@ -179,10 +199,12 @@ onBeforeUnmount(() => {
   color: var(--signal-text);
   font-weight: 700;
 }
+
 .observatory__intro p {
   margin: 0;
   line-height: 1.5;
 }
+
 .observatory__brief,
 .observatory__eclipse,
 .observatory__sky,
@@ -192,16 +214,19 @@ onBeforeUnmount(() => {
   border: 1px solid var(--line);
   margin-bottom: var(--gutter);
 }
+
 .observatory__sky {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
 }
+
 .observatory__dome {
   padding: 1rem;
   max-width: 44rem;
   width: 100%;
   margin-inline: auto;
 }
+
 .observatory__controls {
   display: flex;
   flex-wrap: wrap;
@@ -210,25 +235,31 @@ onBeforeUnmount(() => {
   padding: 0.75rem 1rem;
   border-top: 1px solid var(--line);
 }
+
 .observatory__slider {
   flex: 1 1 18rem;
   min-width: 0;
 }
+
 .observatory__slider p {
   margin: 0;
 }
+
 .observatory__pad {
   padding: 1rem;
 }
-@media (min-width: 1000px) {
+
+@media (width >= 1000px) {
   .observatory__sky {
     grid-template-columns: minmax(0, 1fr) 24rem;
   }
+
   .observatory__column {
     border-left: 1px solid var(--line);
   }
 }
-@media (max-width: 760px) {
+
+@media (width <= 760px) {
   .observatory__title,
   .observatory__intro {
     grid-column: 1 / -1;

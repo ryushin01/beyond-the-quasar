@@ -35,7 +35,8 @@ async function observe(page: Page): Promise<void> {
     }).observe({ type: 'largest-contentful-paint', buffered: true })
     new PerformanceObserver((list) => {
       for (const entry of list.getEntries()) {
-        if ('hadRecentInput' in entry && 'value' in entry && !entry.hadRecentInput && typeof entry.value === 'number') vitals.cls += entry.value
+        if ('hadRecentInput' in entry && 'value' in entry && !entry.hadRecentInput && typeof entry.value === 'number')
+          vitals.cls += entry.value
       }
     }).observe({ type: 'layout-shift', buffered: true })
     new PerformanceObserver((list) => {
@@ -84,7 +85,14 @@ for (const { name, path, globe } of SCREENS) {
     // GPU 없이 CPU로 그리는 렌더러(SwiftShader·llvmpipe)에서는 전체 화면 셰이더가 몇 fps밖에 나오지 않습니다(실기기와 무관).
     // 그때는 화면이 멈추지 않는지(한 프레임이 1초를 넘지 않음)만 보고, GPU가 있으면 부드러움(20 fps, 95번째 프레임 150ms)까지 봅니다.
     const software = /swiftshader|llvmpipe|software|none/i.test(renderer)
-    const result = { renderer, lcpMs: Math.round(vitals.lcp), cls: Number(vitals.cls.toFixed(3)), longTasks: vitals.longTasks, fps: Math.round(frames.fps), p95FrameMs: Math.round(frames.p95) }
+    const result = {
+      renderer,
+      lcpMs: Math.round(vitals.lcp),
+      cls: Number(vitals.cls.toFixed(3)),
+      longTasks: vitals.longTasks,
+      fps: Math.round(frames.fps),
+      p95FrameMs: Math.round(frames.p95),
+    }
     testInfo.annotations.push({ type: 'performance', description: JSON.stringify(result) })
     console.log(`${name} ${JSON.stringify(result)}`)
     if (!process.env.CI) return

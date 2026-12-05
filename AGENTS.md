@@ -1,6 +1,6 @@
 # Beyond the Quasar — 에이전트 작업 안내
 
-이 저장소의 규칙입니다. 자세한 내용은 `README.md`, `docs/development.md`, `CHANGELOG.md`에 있습니다.
+이 저장소의 규칙입니다. 자세한 내용은 `README.md`, `docs/development.md`, `CHANGELOG.md`에 있고, 구조·연동·배포·운영은 `docs/ARCHITECTURE.md`, `docs/INTEGRATION.md`, `docs/DEPLOYMENT.md`, `docs/RUNBOOK.md`, `docs/DESIGN_SYSTEM.md`, `docs/adr/`, `SECURITY.md`, `ROADMAP.md`에 있습니다.
 
 ## 1. 프로젝트 개요
 
@@ -23,20 +23,20 @@
 
 ## 4. 검사·테스트 명령
 
-| 명령                              | 내용                                                         |
-| --------------------------------- | ------------------------------------------------------------ |
-| `bun run lint`                    | oxlint(`src`, `e2e`) + ESLint(Vue 템플릿 접근성)             |
-| `bun run typecheck`               | vue-tsc(앱, Cypress)                                         |
-| `bun run test`                    | 단위·컴포넌트·그리기 지문(Vitest)                            |
-| `bun run build` / `build:site`    | 타입 검사 후 빌드와 화면별 HTML / Histoire를 `/histoire/`에 합침 |
-| `bun run story:build`             | Histoire 빌드                                                |
-| `bun run test:e2e`                | 프로덕션 빌드 E2E(넘침, 흐름, axe, CSP, 오프라인) (먼저 `build`, 빈 포트는 `E2E_PORT`) |
-| `bun run test:offline`            | 오프라인 E2E만(`e2e/offline.spec.ts`, localhost 밖 요청을 모두 막음, 404·주요 상태·NOAA 장애 포함) |
-| `bun run size` / `lhci` / `lhci:mobile` | 번들 예산(JS 540 kB, CSS 140 kB) / Lighthouse 데스크톱 / 모바일(경고만) |
-| `bun run test:component`          | Cypress 컴포넌트(캔버스·WebGL 실제 브라우저)                 |
-| `bun run test:coverage`           | 단위 테스트 + v8 커버리지(로직 `entities/*/lib`·`shared/api` 80%, 전체는 기준선 아래로 못 내려감) |
-| `bun run test:visual:docker`      | 시각 회귀(화면 데스크톱·모바일 + Histoire 스토리), Linux Docker에서만. 갱신은 `-- --update-snapshots` |
-| `bun run check [단계…]`            | CI와 같은 검사 전체(`static`·`build`·`e2e`·`visual`·`lighthouse`·`component`), CI도 이것을 부름 |
+| 명령                                    | 내용                                                                                                  |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `bun run lint`                          | oxlint(`src`, `e2e`) + ESLint(Vue 템플릿 접근성)                                                      |
+| `bun run typecheck`                     | vue-tsc(앱, Cypress)                                                                                  |
+| `bun run test`                          | 단위·컴포넌트·그리기 지문(Vitest)                                                                     |
+| `bun run build` / `build:site`          | 타입 검사 후 빌드와 화면별 HTML / Histoire를 `/histoire/`에 합침                                      |
+| `bun run story:build`                   | Histoire 빌드                                                                                         |
+| `bun run test:e2e`                      | 프로덕션 빌드 E2E(넘침, 흐름, axe, CSP, 오프라인) (먼저 `build`, 빈 포트는 `E2E_PORT`)                |
+| `bun run test:offline`                  | 오프라인 E2E만(`e2e/offline.spec.ts`, localhost 밖 요청을 모두 막음, 404·주요 상태·NOAA 장애 포함)    |
+| `bun run size` / `lhci` / `lhci:mobile` | 번들 예산(JS 540 kB, CSS 140 kB) / Lighthouse 데스크톱 / 모바일(경고만)                               |
+| `bun run test:component`                | Cypress 컴포넌트(캔버스·WebGL 실제 브라우저)                                                          |
+| `bun run test:coverage`                 | 단위 테스트 + v8 커버리지(로직 `entities/*/lib`·`shared/api` 80%, 전체는 기준선 아래로 못 내려감)     |
+| `bun run test:visual:docker`            | 시각 회귀(화면 데스크톱·모바일 + Histoire 스토리), Linux Docker에서만. 갱신은 `-- --update-snapshots` |
+| `bun run check [단계…]`                 | CI와 같은 검사 전체(`static`·`build`·`e2e`·`visual`·`lighthouse`·`component`), CI도 이것을 부름       |
 
 - CI(`.github/workflows/ci.yml`)는 `bun run check <단계>`를 작업으로 나눠 동시에 돌립니다: static·build·component가 먼저, build 결과(dist·.histoire/dist)를 받아 E2E(2개로 샤딩)·시각 회귀(Playwright 컨테이너)·Lighthouse(데스크톱 주소 3묶음 + 모바일)가 이어서. 마지막 `verify`가 결과를 모읍니다. 문서만 바뀌면 돌지 않습니다.
 - 번들 예산(`.size-limit.json`)과 Lighthouse 기준(`lighthouserc*.json`)은 사용자 결정 없이 바꾸지 않습니다.
@@ -50,7 +50,7 @@
 - `localStorage`는 `readStorage`·`readStorageList`로 읽고, 저장 형식을 바꾸면 검사 함수도 함께 바꿉니다. 주소 상태는 허용 목록으로 걸러 `router.replace`로 씁니다.
 - 접근성 표준은 WCAG 2.2·KWCAG 2.2, 자동 검사는 `eslint-plugin-vuejs-accessibility`(Vue 템플릿)와 axe(E2E)입니다. 다만 **2026-11-10부터 이 프로젝트는 접근성을 기준에서 뺍니다**(사용자 결정, 공통 규칙보다 우선). 참고 디자인과 부딪히는 접근성 보정은 하지 않고, 디자인과 충돌하는 axe 규칙은 끕니다(1.2.0에서 `color-contrast`를 axe·Lighthouse 데스크톱에서 끔). 기존 구현(본문 바로가기, 키보드 대안, 모션 정지, 화면 전환 뒤 `main` 초점, `html[lang]` 등)은 유지하고 남은 axe 검사는 통과시킵니다.
 - TypeScript strict(`tsconfig.json`의 `"strict": true`, `noUncheckedIndexedAccess`)를 유지하고 `any`·`as` 단언·`@ts-ignore`를 피합니다. 외부 입력(주소 값, `localStorage`, 받은 스냅샷)은 허용 목록·검사 함수로 걸러 받습니다.
-- 린트·서식: oxlint + ESLint(`eslint.config.js`)만 있고 Prettier·Biome 설정은 없습니다(표준과 다른 점). 주변 코드 서식을 따릅니다.
+- 린트·서식: oxlint + ESLint(`eslint.config.js`, 끝에 `eslint-config-prettier`) + Stylelint(`.stylelintrc.json`, `stylelint-config-standard`·`recommended-vue`, 클래스 이름은 kebab-case·BEM 허용, 상태 값에서 온 modifier는 camelCase 허용) + Prettier(`.prettierrc.json`: 세미콜론 없음, 작은따옴표, `printWidth` 140, Markdown 포함)입니다. 커밋 때 husky가 lint-staged로 바뀐 파일에만 oxlint·ESLint·Stylelint(`--fix`)와 Prettier를 돌립니다(`prepare`가 설치, CI에서는 실패해도 넘어감).
 
 ## 6. Git·PR
 

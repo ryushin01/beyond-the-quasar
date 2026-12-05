@@ -8,7 +8,8 @@ import { createHash } from 'node:crypto'
 export function createRecordingContext(): { context: CanvasRenderingContext2D; calls: string[] } {
   const calls: string[] = []
   const state: Record<string, unknown> = {}
-  const format = (value: unknown): string => JSON.stringify(value, (_key, item: unknown) => (typeof item === 'number' ? Math.round(item * 1000) / 1000 : item))
+  const format = (value: unknown): string =>
+    JSON.stringify(value, (_key, item: unknown) => (typeof item === 'number' ? Math.round(item * 1000) / 1000 : item))
   const context = new Proxy(state, {
     get(target, key) {
       if (typeof key === 'symbol') return undefined

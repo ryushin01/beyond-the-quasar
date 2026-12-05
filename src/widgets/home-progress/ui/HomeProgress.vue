@@ -44,8 +44,18 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
 <template>
   <nav class="progress scope-dark" :class="{ 'progress--shown': shown }" :aria-label="t('home.progressLabel')">
     <ol class="progress__list">
-      <li v-for="(stop, index) in stops" :key="stop.id" class="progress__item" :class="{ 'progress__item--active': state.active === index }">
-        <a class="progress__link" :href="`#${stop.id}`" :aria-current="state.active === index ? 'location' : undefined" @click.prevent="goToSection(stop.id)">
+      <li
+        v-for="(stop, index) in stops"
+        :key="stop.id"
+        class="progress__item"
+        :class="{ 'progress__item--active': state.active === index }"
+      >
+        <a
+          class="progress__link"
+          :href="`#${stop.id}`"
+          :aria-current="state.active === index ? 'location' : undefined"
+          @click.prevent="goToSection(stop.id)"
+        >
           <span class="progress__num" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span>
           <span class="progress__label">{{ stop.label }}</span>
           <!-- 채워진 부분만 글자색이 뒤집히도록 같은 내용을 잘라서 겹칩니다 -->
@@ -76,6 +86,7 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
     opacity 0.3s ease,
     transform 0.5s var(--ease-out);
 }
+
 /* 첫 화면과 푸터에서는 숨기지만, 키보드로 들어오면 바로 보입니다 */
 .progress--shown,
 .progress:focus-within {
@@ -83,6 +94,7 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
   pointer-events: auto;
   transform: translate(-50%, 0);
 }
+
 .progress__list {
   display: flex;
   gap: 2px;
@@ -90,11 +102,13 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
   padding: 0;
   list-style: none;
 }
+
 .progress__item {
   flex: 1 1 0;
   min-width: 0;
   transition: flex-grow 0.5s var(--ease-out);
 }
+
 .progress__link {
   position: relative;
   display: flex;
@@ -109,9 +123,11 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
   text-decoration: none;
   white-space: nowrap;
 }
+
 .progress__link:hover {
   background: #2a2a30;
 }
+
 .progress__fill {
   position: absolute;
   inset: 0;
@@ -123,23 +139,28 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
   color: var(--on-signal);
   clip-path: inset(0 calc((1 - var(--fill)) * 100%) 0 0);
 }
+
 .progress__num {
   flex: none;
 }
+
 /* 좁은 화면에서는 현재 구역만 이름을 펼칩니다. 다른 구역의 이름은 링크 이름으로 남습니다 */
-@media (max-width: 719px) {
+@media (width <= 719px) {
   .progress__link {
     min-height: 2.25rem;
     justify-content: center;
     padding: 0 0.25rem;
   }
+
   .progress__fill {
     justify-content: center;
     padding: 0 0.25rem;
   }
+
   .progress__item--active {
     flex-grow: 3;
   }
+
   .progress__item:not(.progress__item--active) .progress__label {
     position: absolute;
     width: 1px;

@@ -41,7 +41,9 @@ const isCoordinates: StorageGuard<Coordinates> = (value): value is Coordinates =
 const coarse = (value: number): number => Math.round(value * 100) / 100
 
 export const useObserver = defineStore('observer', () => {
-  const here = ref<Coordinates | null>(readStorage<Coordinates | null>(HERE_KEY, null, (value): value is Coordinates | null => value === null || isCoordinates(value)))
+  const here = ref<Coordinates | null>(
+    readStorage<Coordinates | null>(HERE_KEY, null, (value): value is Coordinates | null => value === null || isCoordinates(value)),
+  )
   // 없어진 관측지 번호가 저장돼 있으면 기본 관측지로 돌아갑니다(이름 번역 키가 없어 화면에 키가 보이지 않게).
   const validIds = [...SITES.map((item) => item.id), ...(here.value ? [HERE_ID] : [])]
   const siteId = ref(readStorage<string>(STORAGE_KEY, 'daejeon', isOneOf(validIds)))

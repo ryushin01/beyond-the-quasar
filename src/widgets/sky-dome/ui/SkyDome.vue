@@ -7,14 +7,16 @@ import { lookAngleAt, toSatrec, type Satellite } from '@/entities/satellite'
 import { bodyPosition, BRIGHT_STARS, equatorialToHorizontal, PLANETS, projectHorizontal, TARGETS, type SkyBodyName } from '@/entities/sky'
 import { formatUtc } from '@/shared/lib'
 
-const props = withDefaults(defineProps<{ date: Date; selectedId: string; satellites: Satellite[]; highlight?: SkyBodyName[] }>(), { highlight: () => [] })
+const props = withDefaults(defineProps<{ date: Date; selectedId: string; satellites: Satellite[]; highlight?: SkyBodyName[] }>(), {
+  highlight: () => [],
+})
 defineEmits<{ select: [id: string] }>()
 
 const { t } = useI18n()
 const observer = useObserver()
 
 const RINGS = [30, 60]
-const ringRadius = (altitude: number): number => Math.tan((((90 - altitude) * Math.PI) / 180) / 2)
+const ringRadius = (altitude: number): number => Math.tan(((90 - altitude) * Math.PI) / 180 / 2)
 
 const stars = computed(() =>
   BRIGHT_STARS.flatMap((star) => {
@@ -94,7 +96,12 @@ const summary = computed(() =>
 
     <g>
       <g v-for="body in bodies" :key="body.name" :transform="`translate(${body.x} ${body.y})`">
-        <circle :r="body.name === 'Sun' || body.name === 'Moon' ? 0.028 : 0.014" :fill="body.name === 'Sun' ? 'var(--alert)' : 'var(--ink)'" stroke="var(--paper)" stroke-width="0.004" />
+        <circle
+          :r="body.name === 'Sun' || body.name === 'Moon' ? 0.028 : 0.014"
+          :fill="body.name === 'Sun' ? 'var(--alert)' : 'var(--ink)'"
+          stroke="var(--paper)"
+          stroke-width="0.004"
+        />
         <text x="0.036" y="0.012" class="dome__body-label">{{ body.name }}</text>
         <template v-if="highlight.includes(body.name)">
           <circle class="dome__mark" r="0.045" />
@@ -115,7 +122,12 @@ const summary = computed(() =>
         @click="$emit('select', target.id)"
       >
         <circle r="0.04" fill="transparent" />
-        <path d="M-0.022 -0.012V-0.022H-0.012M0.012 -0.022H0.022V-0.012M0.022 0.012V0.022H0.012M-0.012 0.022H-0.022V0.012" fill="none" stroke="currentColor" stroke-width="0.005" />
+        <path
+          d="M-0.022 -0.012V-0.022H-0.012M0.012 -0.022H0.022V-0.012M0.022 0.012V0.022H0.012M-0.012 0.022H-0.022V0.012"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="0.005"
+        />
         <circle v-if="target.id === selectedId" class="dome__ping" r="0.03" />
         <text v-if="target.id === selectedId" y="-0.04" class="dome__target-label">{{ target.name }}</text>
         <title>{{ target.name }}</title>
@@ -130,44 +142,54 @@ const summary = computed(() =>
   width: 100%;
   height: auto;
 }
+
 .dome__line {
   fill: none;
   stroke: var(--line);
   stroke-width: 0.003;
 }
+
 .dome__labels text {
   fill: var(--muted);
   font: 500 0.045px var(--font-mono);
   text-anchor: middle;
 }
+
 .dome__star-label {
   fill: var(--muted);
   font: 400 0.028px var(--font-mono);
 }
+
 .dome__body-label {
   fill: var(--ink);
   font: 600 0.034px var(--font-mono);
 }
+
 .dome__target {
   color: var(--signal-text);
   cursor: pointer;
 }
+
 .dome__target--on {
   color: var(--ink);
 }
+
 .dome__target-label {
   fill: var(--ink);
   font: 700 0.038px var(--font-mono);
   text-anchor: middle;
 }
+
 .dome__mark {
   fill: none;
   stroke: var(--alert);
   stroke-width: 0.005;
 }
+
 .dome__ping--body {
   stroke: var(--alert);
 }
+
 .dome__ping {
   fill: none;
   stroke: var(--signal-text);
@@ -176,14 +198,17 @@ const summary = computed(() =>
   transform-origin: center;
   animation: ping 2s var(--ease-out) infinite;
 }
+
 [data-motion='off'] .dome__ping {
   animation: none;
 }
+
 @keyframes ping {
   from {
     transform: scale(0.6);
     opacity: 1;
   }
+
   to {
     transform: scale(2.6);
     opacity: 0;

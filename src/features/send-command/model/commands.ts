@@ -48,7 +48,10 @@ export function acknowledgementDelayMs(rangeKm: number): number {
 }
 
 /** 실제 전송은 없습니다. 거리로 계산한 지연 뒤 응답을 돌려줍니다. */
-export async function simulateUplink(request: CommandRequest, wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))): Promise<CommandResult> {
+export async function simulateUplink(
+  request: CommandRequest,
+  wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms)),
+): Promise<CommandResult> {
   const delay = request.rangeKm === null ? 300 : acknowledgementDelayMs(request.rangeKm)
   await wait(delay)
   return {

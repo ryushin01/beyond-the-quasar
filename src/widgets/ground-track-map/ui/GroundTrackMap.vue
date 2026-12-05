@@ -176,12 +176,15 @@ watch(
     else draw()
   },
 )
-watch(() => props.tracked?.noradId, () => {
-  trackGeometry.clear()
-  userMovedGlobe = false
-  followTracked(true)
-  draw()
-})
+watch(
+  () => props.tracked?.noradId,
+  () => {
+    trackGeometry.clear()
+    userMovedGlobe = false
+    followTracked(true)
+    draw()
+  },
+)
 watch(() => [props.satellites, observer.siteId], draw)
 </script>
 
@@ -204,7 +207,9 @@ watch(() => [props.satellites, observer.siteId], draw)
       <span class="map__core" />
       <span class="map__callout">{{ tracked?.name }}</span>
     </div>
-    <p v-if="hovered" class="map__tip" aria-hidden="true" :style="{ transform: `translate(${hovered.x}px, ${hovered.y}px)` }">{{ hovered.name }}</p>
+    <p v-if="hovered" class="map__tip" aria-hidden="true" :style="{ transform: `translate(${hovered.x}px, ${hovered.y}px)` }">
+      {{ hovered.name }}
+    </p>
 
     <MapTools :mode="mode" @mode="setMode" @zoom="zoomBy" />
     <MapLegend />
@@ -221,6 +226,7 @@ watch(() => [props.satellites, observer.siteId], draw)
   background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: 4rem 4rem;
 }
+
 .map__canvas {
   position: absolute;
   inset: 0;
@@ -228,9 +234,11 @@ watch(() => [props.satellites, observer.siteId], draw)
   height: 100%;
   cursor: grab;
 }
+
 .map__canvas:active {
   cursor: grabbing;
 }
+
 .map__marker {
   position: absolute;
   top: 0;
@@ -238,6 +246,7 @@ watch(() => [props.satellites, observer.siteId], draw)
   pointer-events: none;
   will-change: transform;
 }
+
 .map__core {
   position: absolute;
   top: -5px;
@@ -248,6 +257,7 @@ watch(() => [props.satellites, observer.siteId], draw)
   border: 2px solid var(--ink);
   border-radius: 50%;
 }
+
 .map__pulse {
   position: absolute;
   top: -24px;
@@ -258,22 +268,27 @@ watch(() => [props.satellites, observer.siteId], draw)
   border-radius: 50%;
   animation: pulse 2.4s var(--ease-out) infinite;
 }
+
 .map__pulse--late {
   animation-delay: 1.2s;
 }
+
 [data-motion='off'] .map__pulse {
   display: none;
 }
+
 @keyframes pulse {
   from {
     transform: scale(0.15);
     opacity: 1;
   }
+
   to {
     transform: scale(1.2);
     opacity: 0;
   }
 }
+
 .map__callout {
   position: absolute;
   top: -2rem;
@@ -284,6 +299,7 @@ watch(() => [props.satellites, observer.siteId], draw)
   font: 600 0.6875rem var(--font-mono);
   white-space: nowrap;
 }
+
 .map__tip {
   position: absolute;
   top: 0.75rem;

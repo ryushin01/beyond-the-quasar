@@ -6,6 +6,8 @@ import PassTimeline from './PassTimeline.vue'
 
 <template>
   <Story title="widgets/PassTimeline">
-    <Variant title="기본"><div style="max-width: 23rem"><PassTimeline :satellite="ISS_FIXTURE" :satellites="FIXTURES" /></div></Variant>
+    <Variant title="기본"
+      ><div style="max-width: 23rem"><PassTimeline :satellite="ISS_FIXTURE" :satellites="FIXTURES" /></div
+    ></Variant>
   </Story>
 </template>

@@ -4,7 +4,13 @@ import { describe, expect, it } from 'vitest'
 import EyepieceView from './EyepieceView.vue'
 
 const SOLAR = { tracked: { x: 0, y: 0, radius: 0.27 }, occluder: { x: 0.1, y: 0, radius: 0.26 }, umbra: null, penumbra: null, altitude: 40 }
-const LUNAR = { tracked: { x: 0, y: 0, radius: 0.26 }, occluder: null, umbra: { x: 0.5, y: 0.2, radius: 0.7 }, penumbra: { x: 0.5, y: 0.2, radius: 1.25 }, altitude: -5 }
+const LUNAR = {
+  tracked: { x: 0, y: 0, radius: 0.26 },
+  occluder: null,
+  umbra: { x: 0.5, y: 0.2, radius: 0.7 },
+  penumbra: { x: 0.5, y: 0.2, radius: 1.25 },
+  altitude: -5,
+}
 
 describe('EyepieceView', () => {
   it('일식은 해 위에 달을 겹쳐 그린다', () => {

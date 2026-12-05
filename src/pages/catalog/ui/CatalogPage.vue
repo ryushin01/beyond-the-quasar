@@ -100,7 +100,9 @@ useGsapContext(
         <p class="catalog__eyebrow">{{ t('catalog.eyebrow') }}</p>
         <h1 class="catalog__title">
           <template v-for="(word, index) in titleWords" :key="index">
-            <span class="catalog__title-line"><span>{{ word }}</span></span>{{ ' ' }}
+            <span class="catalog__title-line"
+              ><span>{{ word }}</span></span
+            >{{ ' ' }}
           </template>
         </h1>
         <div class="catalog__lead">
@@ -174,6 +176,7 @@ useGsapContext(
   --catalog-blue: #00a1ff;
   --catalog-gray: #68717d;
   --catalog-silver: #a7b2bf;
+
   position: relative;
   margin-top: calc(-1 * var(--chrome-height));
   padding-bottom: clamp(4rem, 8vw, 7rem);
@@ -189,6 +192,7 @@ useGsapContext(
   padding: calc(var(--chrome-height) + clamp(3rem, 10vh, 7.5rem)) var(--margin) 0;
   overflow: hidden;
 }
+
 /* 화면 아래에 걸친 지구의 가장자리(빛이 번지는 테두리) */
 .catalog__earth {
   position: absolute;
@@ -200,11 +204,12 @@ useGsapContext(
   border-radius: 50%;
   background: radial-gradient(circle at 50% 2%, #222a35 0%, #0c0f14 18%, #030405 42%);
   box-shadow:
-    0 -1px 0 rgb(186 210 255 / 0.45),
-    0 -18px 60px -18px rgb(120 160 230 / 0.45),
-    0 -90px 160px -60px rgb(60 100 200 / 0.3);
+    0 -1px 0 rgb(186 210 255 / 45%),
+    0 -18px 60px -18px rgb(120 160 230 / 45%),
+    0 -90px 160px -60px rgb(60 100 200 / 30%);
   pointer-events: none;
 }
+
 .catalog__sat {
   position: absolute;
   top: calc(var(--chrome-height) + 5rem);
@@ -213,13 +218,15 @@ useGsapContext(
   height: auto;
   color: #2f7bff;
   transform: rotate(-32deg);
-  filter: drop-shadow(0 0 10px rgb(0 120 255 / 0.55));
+  filter: drop-shadow(0 0 10px rgb(0 120 255 / 55%));
   pointer-events: none;
 }
+
 .catalog__intro {
   position: relative;
   max-width: 44rem;
 }
+
 .catalog__eyebrow {
   margin: 0 0 1rem;
   color: var(--catalog-blue);
@@ -227,6 +234,7 @@ useGsapContext(
   letter-spacing: -0.035em;
   text-transform: uppercase;
 }
+
 .catalog__title {
   margin: 0;
   color: #fff;
@@ -234,14 +242,17 @@ useGsapContext(
   letter-spacing: -0.03em;
   text-transform: uppercase;
 }
+
 .catalog__title-line {
   display: block;
   overflow: hidden;
   padding-bottom: 0.06em;
 }
+
 .catalog__title-line > span {
   display: inline-block;
 }
+
 .catalog__lead {
   max-width: 30rem;
   margin-top: 2rem;
@@ -249,15 +260,18 @@ useGsapContext(
   font: 500 1.0625rem/1.45 var(--catalog-sans);
   letter-spacing: -0.01em;
 }
+
 .catalog__lead p {
   margin: 0;
 }
+
 .catalog__stamp {
   margin-top: 0.75rem !important;
   color: var(--catalog-gray);
   font: 600 0.75rem/1 var(--catalog-sans);
   text-transform: uppercase;
 }
+
 .catalog__stale {
   margin-top: 0.75rem;
 }
@@ -271,11 +285,13 @@ useGsapContext(
   gap: 2rem var(--gutter);
   padding: clamp(3rem, 8vw, 6rem) var(--margin);
 }
+
 .catalog__stats-label {
   margin: 0;
   font: 500 1.125rem/1.25 var(--catalog-sans);
   text-transform: uppercase;
 }
+
 .catalog__stats-list {
   display: flex;
   flex-wrap: wrap;
@@ -283,12 +299,14 @@ useGsapContext(
   gap: 1.5rem clamp(2rem, 5vw, 4.5rem);
   margin: 0;
 }
+
 .catalog__stat {
   display: flex;
   flex-direction: column-reverse;
   align-items: flex-start;
   gap: 0.75rem;
 }
+
 .catalog__stat dd {
   margin: 0;
   color: var(--catalog-gray);
@@ -296,19 +314,23 @@ useGsapContext(
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
+
 .catalog__stat--lead dd {
   color: #fff;
   font-size: clamp(3.75rem, 7.5vw, 6.75rem);
   letter-spacing: -0.06em;
 }
+
 .catalog__stat dt {
   color: var(--catalog-gray);
   font: 400 0.875rem/1 var(--catalog-sans);
   text-transform: uppercase;
 }
+
 .catalog__stat--lead dt {
   color: #fff;
 }
+
 .catalog__state {
   padding: 0 var(--margin);
 }
@@ -320,21 +342,25 @@ useGsapContext(
   gap: 2rem var(--gutter);
   padding: 0 var(--margin);
 }
+
 .catalog__step {
   display: grid;
   gap: 0.75rem;
 }
+
 .catalog__step-no {
   color: var(--catalog-gray);
   font: 600 1.1875rem/1 var(--catalog-sans);
   letter-spacing: -0.035em;
 }
+
 .catalog__step-title {
   margin: 0;
   font: 600 clamp(3rem, 6.6vw, 6rem) / 0.8 var(--catalog-sans);
   letter-spacing: -0.03em;
   text-transform: uppercase;
 }
+
 .catalog__step-lead {
   margin: 0;
   color: var(--catalog-gray);
@@ -342,9 +368,10 @@ useGsapContext(
   letter-spacing: -0.035em;
   text-transform: uppercase;
 }
+
 .catalog__side {
   padding: 1.25rem;
-  background: rgb(11 12 14 / 0.92);
+  background: rgb(11 12 14 / 92%);
   border: 1px solid #1d2026;
 }
 
@@ -354,6 +381,7 @@ useGsapContext(
   bottom: 0;
   z-index: 5;
   padding: 2.5rem 0 1.25rem;
+
   /* 아래로 지나가는 타일 글자가 막대·단추와 겹쳐 읽히지 않게 검게 받칩니다 */
   background: linear-gradient(to top, #000 55%, transparent);
   display: flex;
@@ -362,21 +390,24 @@ useGsapContext(
   gap: 1rem;
   pointer-events: none;
 }
+
 .catalog__views {
   display: flex;
   align-items: center;
   gap: 3px;
   padding: 3px;
-  background: rgb(0 0 0 / 0.75);
+  background: rgb(0 0 0 / 75%);
   backdrop-filter: blur(8px);
   pointer-events: auto;
 }
+
 .catalog__views-label {
   padding: 0 0.75rem 0 0.5rem;
   color: #fff;
   font: 600 0.625rem/1 var(--catalog-sans);
   text-transform: uppercase;
 }
+
 .catalog__view {
   position: relative;
   min-width: clamp(6.5rem, 10.5vw, 9.75rem);
@@ -391,6 +422,7 @@ useGsapContext(
   text-transform: uppercase;
   cursor: pointer;
 }
+
 /* 고른 칸은 왼쪽에서 파랗게 차오르고 글자가 검게 바뀝니다 */
 .catalog__view-fill {
   position: absolute;
@@ -400,24 +432,30 @@ useGsapContext(
   transform-origin: left;
   transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
 }
+
 .catalog__view:hover .catalog__view-fill {
   transform: scaleX(0.08);
 }
+
 .catalog__view[aria-pressed='true'] .catalog__view-fill {
   transform: scaleX(1);
 }
+
 .catalog__view-text {
   position: relative;
   transition: color 0.4s ease 0.15s;
 }
+
 .catalog__view[aria-pressed='true'] .catalog__view-text {
   color: #000;
 }
+
 .catalog__view-tick {
   width: 2rem;
   height: 2rem;
   background: #1b1e23;
 }
+
 .catalog__cta {
   display: inline-flex;
   align-items: center;
@@ -431,6 +469,7 @@ useGsapContext(
   pointer-events: auto;
   transition: color 0.3s ease;
 }
+
 .catalog__cta-box {
   display: grid;
   place-items: center;
@@ -440,28 +479,34 @@ useGsapContext(
   color: #000;
   transition: background-color 0.3s ease;
 }
+
 .catalog__cta:hover {
   color: #fff;
 }
+
 .catalog__cta:hover .catalog__cta-box {
   background: var(--catalog-blue);
 }
 
-@media (min-width: 1000px) {
+@media (width >= 1000px) {
   .catalog__body {
     grid-template-columns: minmax(0, 1fr) 19.5rem;
     align-items: start;
   }
+
   .catalog__step {
     grid-column: 1 / -1;
   }
+
   /* 막대와 이동 단추는 위성 목록 칸 아래에 붙어 오른쪽 필터 패널을 가리지 않습니다 */
   .catalog__bar {
     grid-column: 1;
   }
+
   .catalog__cta {
     margin-right: 0;
   }
+
   .catalog__side {
     position: sticky;
     top: calc(var(--chrome-height) + 1rem);
@@ -469,46 +514,57 @@ useGsapContext(
     overflow-y: auto;
   }
 }
-@media (max-width: 999px) {
+
+@media (width <= 999px) {
   .catalog__side {
     order: -1;
   }
+
   .catalog__step {
     order: -2;
   }
 }
-@media (max-width: 760px) {
+
+@media (width <= 760px) {
   /* 좁은 화면은 참고 사이트처럼 큰 위성을 위에 두고 제목을 아래로 내립니다 */
   .catalog__hero {
     padding-top: calc(var(--chrome-height) + 30svh);
   }
+
   .catalog__sat {
     top: calc(var(--chrome-height) + 1.5rem);
     right: -18vw;
     width: 112vw;
   }
+
   .catalog__stats {
     grid-template-columns: minmax(0, 1fr);
   }
+
   .catalog__stats-list {
     justify-content: flex-start;
   }
+
   .catalog__view {
     min-width: 0;
     flex: 1;
     padding: 0 0.5rem;
     font-size: 0.6875rem;
   }
+
   .catalog__views {
     flex: 1;
   }
+
   .catalog__views-label,
   .catalog__view-tick {
     display: none;
   }
+
   .catalog__cta {
     margin-right: 0;
   }
+
   .catalog__cta > span:first-child {
     position: absolute;
     width: 1px;

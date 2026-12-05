@@ -1,10 +1,5 @@
 <script setup lang="ts">
-import {
-  symSharpDarkMode,
-  symSharpLightMode,
-  symSharpPause,
-  symSharpPlayArrow,
-} from '@quasar/extras/material-symbols-sharp'
+import { symSharpDarkMode, symSharpLightMode, symSharpPause, symSharpPlayArrow } from '@quasar/extras/material-symbols-sharp'
 import { useQuasar } from 'quasar'
 import { computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -63,6 +58,7 @@ watch(
   align-items: center;
   gap: 0.25rem;
 }
+
 .prefs__btn {
   display: inline-grid;
   place-items: center;
@@ -74,13 +70,16 @@ watch(
   cursor: pointer;
   transition: border-color 0.18s ease;
 }
-.prefs__btn:hover:not(:disabled) {
-  border-color: var(--line-strong);
-}
+
 .prefs__btn:disabled {
   color: var(--muted);
   cursor: default;
 }
+
+.prefs__btn:hover:not(:disabled) {
+  border-color: var(--line-strong);
+}
+
 .prefs__btn--text {
   font: 600 0.8125rem var(--font-mono);
 }

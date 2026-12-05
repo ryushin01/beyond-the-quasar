@@ -38,7 +38,17 @@ describe('시뮬레이션 명령', () => {
   })
 
   it('저장된 기록이 깨졌거나 이전 형식이면 그 줄만 버리고 화면이 깨지지 않는다', () => {
-    const good: CommandResult = { id: 'a', sentAt: '2026-11-16T00:00:00.000Z', state: 'ack', latencyMs: 710, noradId: 25544, satelliteName: 'ISS', command: 'ping', note: '', rangeKm: 1000 }
+    const good: CommandResult = {
+      id: 'a',
+      sentAt: '2026-11-16T00:00:00.000Z',
+      state: 'ack',
+      latencyMs: 710,
+      noradId: 25544,
+      satelliteName: 'ISS',
+      command: 'ping',
+      note: '',
+      rangeKm: 1000,
+    }
     localStorage.setItem('btq:command-log', JSON.stringify([good, { id: 'b', command: 'self-destruct' }, 'x']))
     const log = useCommandLog()
     expect(log.entries).toEqual([good])

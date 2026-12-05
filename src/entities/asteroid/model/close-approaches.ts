@@ -12,8 +12,13 @@ interface Snapshot {
 }
 
 async function fetchSnapshot({ signal }: { signal?: AbortSignal } = {}): Promise<Snapshot> {
-  const body = await getJson<{ fetchedAt?: unknown; source?: unknown; approaches?: unknown }>(`${import.meta.env.BASE_URL}data/neo-snapshot.json`, { signal })
-  const approaches = Array.isArray(body.approaches) ? body.approaches.map(toCloseApproach).filter((item): item is CloseApproach => item !== null) : []
+  const body = await getJson<{ fetchedAt?: unknown; source?: unknown; approaches?: unknown }>(
+    `${import.meta.env.BASE_URL}data/neo-snapshot.json`,
+    { signal },
+  )
+  const approaches = Array.isArray(body.approaches)
+    ? body.approaches.map(toCloseApproach).filter((item): item is CloseApproach => item !== null)
+    : []
   return { fetchedAt: String(body.fetchedAt ?? ''), source: String(body.source ?? ''), approaches }
 }
 

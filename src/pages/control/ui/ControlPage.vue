@@ -27,7 +27,10 @@ const root = ref<HTMLElement>()
 const filtered = computed(() => filterStore.apply(satellites.value))
 const tracked = computed(() => satellites.value.find((item) => item.noradId === tracking.trackedId) ?? satellites.value[0] ?? null)
 
-useTrackedUrl(satellites, computed(() => tracked.value?.noradId ?? null))
+useTrackedUrl(
+  satellites,
+  computed(() => tracked.value?.noradId ?? null),
+)
 
 onMounted(() => clock.start())
 onBeforeUnmount(() => clock.stop())
@@ -39,7 +42,14 @@ watch(
     if (pending || !enabled.value) return
     requestAnimationFrame(() => {
       if (!root.value) return
-      gsap.from(root.value.querySelectorAll('.console__cell'), { autoAlpha: 0, y: 14, duration: 0.7, ease: EASE.out, stagger: 0.06, clearProps: 'all' })
+      gsap.from(root.value.querySelectorAll('.console__cell'), {
+        autoAlpha: 0,
+        y: 14,
+        duration: 0.7,
+        ease: EASE.out,
+        stagger: 0.06,
+        clearProps: 'all',
+      })
     })
   },
   { immediate: true },
@@ -70,7 +80,9 @@ watch(
 
       <div class="console__side">
         <PanelFrame :title="t('control.telemetry')" code="TLM" class="console__cell">
-          <template #actions><div class="console__site"><SiteSelect :label="t('control.site')" /></div></template>
+          <template #actions
+            ><div class="console__site"><SiteSelect :label="t('control.site')" /></div
+          ></template>
           <TelemetryPanel v-if="tracked" :satellite="tracked" />
         </PanelFrame>
         <MissionPanels v-if="tracked" class="console__cell" :satellite="tracked" :satellites="satellites" />
@@ -84,58 +96,71 @@ watch(
   display: grid;
   grid-template-columns: minmax(0, 1fr);
 }
+
 .console__stale {
   grid-column: 1 / -1;
   margin: 0.75rem var(--margin) 0;
 }
+
 .console__state {
   padding: 3rem var(--margin);
 }
+
 .console__roster,
 .console__map,
 .console__side {
   border-bottom: 1px solid var(--line);
 }
+
 .console__filters {
   padding: 0.75rem 1rem;
   border-bottom: 1px solid var(--line);
 }
+
 .console__roster :deep(.roster__list) {
   max-height: 24rem;
 }
+
 .console__map {
   min-height: 34rem;
 }
+
 .console__time {
   padding: 0.625rem 1rem;
   border-top: 1px solid var(--line);
 }
+
 .console__site {
   min-width: 9rem;
 }
+
 .console__side {
   display: flex;
   flex-direction: column;
 }
 
-@media (min-width: 1100px) {
+@media (width >= 1100px) {
   .console {
     grid-template-columns: 19rem minmax(0, 1fr) 23rem;
     height: calc(100dvh - var(--chrome-height));
     min-height: 40rem;
   }
+
   .console__roster,
   .console__map,
   .console__side {
     min-height: 0;
     border-bottom: 0;
   }
+
   .console__roster {
     border-right: 1px solid var(--line);
   }
+
   .console__roster :deep(.roster__list) {
     max-height: none;
   }
+
   .console__side {
     border-left: 1px solid var(--line);
     overflow-y: auto;

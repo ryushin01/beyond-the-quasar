@@ -13,7 +13,9 @@ const stamp = computed(() => formatUtc(clock.now, true))
 <template>
   <div class="time" role="group" :aria-label="t('time.controls')">
     <p class="time__stamp">
-      <span class="time__state" :class="{ 'time__state--sim': !clock.isLive }">{{ clock.isLive ? t('time.isLive') : t('time.simulated') }}</span>
+      <span class="time__state" :class="{ 'time__state--sim': !clock.isLive }">{{
+        clock.isLive ? t('time.isLive') : t('time.simulated')
+      }}</span>
       <time :datetime="clock.now.toISOString()">{{ stamp }}</time>
     </p>
     <div class="time__buttons">
@@ -42,6 +44,7 @@ const stamp = computed(() => formatUtc(clock.now, true))
   justify-content: space-between;
   gap: 0.5rem 1rem;
 }
+
 .time__stamp {
   display: flex;
   align-items: center;
@@ -50,21 +53,25 @@ const stamp = computed(() => formatUtc(clock.now, true))
   font: 500 0.8125rem var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
+
 .time__state {
   padding: 0 0.375rem;
   background: var(--signal);
   color: var(--on-signal);
   font-size: 0.6875rem;
 }
+
 .time__state--sim {
   background: var(--alert);
   color: #000;
 }
+
 .time__buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
 }
+
 .time__btn {
   min-height: 2.25rem;
   padding: 0 0.625rem;
@@ -74,18 +81,22 @@ const stamp = computed(() => formatUtc(clock.now, true))
   font: 500 0.75rem var(--font-sans);
   cursor: pointer;
 }
+
 .time__btn--rate {
   font-family: var(--font-mono);
 }
-.time__btn:hover:not(:disabled) {
-  border-color: var(--ink);
-}
-.time__btn[aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--paper);
-}
+
 .time__btn:disabled {
   color: var(--muted);
   cursor: default;
+}
+
+.time__btn:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.time__btn[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
 }
 </style>

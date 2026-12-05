@@ -10,7 +10,9 @@ const MAX_RELOADS = 2
 /** 화면 조각(JS·CSS)을 받지 못한 오류인지. 브라우저마다 문구가 달라 알려진 문구를 모두 봅니다. */
 export function isChunkLoadError(error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error ?? '')
-  return /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Unable to preload CSS|Loading chunk|Loading CSS chunk/i.test(message)
+  return /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Unable to preload CSS|Loading chunk|Loading CSS chunk/i.test(
+    message,
+  )
 }
 
 /**
@@ -41,7 +43,9 @@ export function reloadOnce(url: string, now = Date.now(), assign = (to: string) 
     let history: number[] = []
     try {
       const saved: unknown = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? '[]')
-      history = (Array.isArray(saved) ? saved : [saved]).filter((value): value is number => typeof value === 'number' && now - value < BUDGET_WINDOW_MS)
+      history = (Array.isArray(saved) ? saved : [saved]).filter(
+        (value): value is number => typeof value === 'number' && now - value < BUDGET_WINDOW_MS,
+      )
     } catch {
       history = []
     }

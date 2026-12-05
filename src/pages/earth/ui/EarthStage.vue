@@ -47,7 +47,12 @@ function isSoftwareRenderer(context: WebGLRenderingContext): boolean {
 
 function setup(): boolean {
   // GPU 가속이 없으면 잡음 계산이 CPU에서 돌아 화면이 멈추므로 정적 대체 화면을 씁니다.
-  gl = canvas.value?.getContext('webgl', { antialias: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !props.allowSoftware }) ?? null
+  gl =
+    canvas.value?.getContext('webgl', {
+      antialias: false,
+      powerPreference: 'high-performance',
+      failIfMajorPerformanceCaveat: !props.allowSoftware,
+    }) ?? null
   if (!gl) return false
   if (!props.allowSoftware && isSoftwareRenderer(gl)) {
     gl.getExtension('WEBGL_lose_context')?.loseContext()
@@ -204,18 +209,20 @@ onBeforeUnmount(() => {
   overflow: hidden;
   background: #020a18;
 }
+
 .stage__canvas {
   display: block;
   width: 100%;
   height: 100%;
 }
+
 /* WebGL을 쓸 수 없을 때: 수면 위에 뜬 푸른 지구를 그라디언트로 대신합니다 */
 .stage__fallback {
   width: 100%;
   height: 100%;
   background:
-    radial-gradient(circle at 50% 38%, #3f8dff 0 9%, rgb(13 97 255 / 0.55) 9.5%, transparent 15%),
-    radial-gradient(ellipse 70% 22% at 50% 72%, rgb(13 97 255 / 0.35), transparent 70%),
+    radial-gradient(circle at 50% 38%, #3f8dff 0 9%, rgb(13 97 255 / 55%) 9.5%, transparent 15%),
+    radial-gradient(ellipse 70% 22% at 50% 72%, rgb(13 97 255 / 35%), transparent 70%),
     linear-gradient(to bottom, #020a18 0%, #071c52 55%, #020a18 56%, #031033 100%);
 }
 </style>

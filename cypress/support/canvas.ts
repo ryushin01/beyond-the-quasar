@@ -8,7 +8,11 @@ export function canvasPrint(canvas: HTMLCanvasElement): { hash: number; painted:
   for (let index = 0; index < data.length; index += 4) {
     if ((data[index + 3] as number) > 0) painted += 1
     // 모든 화소를 섞으면 느리므로 7번째마다 지문에 넣습니다.
-    if (index % 28 === 0) hash = Math.imul(hash ^ ((data[index] as number) + ((data[index + 1] as number) << 8) + ((data[index + 3] as number) << 16)), 16777619)
+    if (index % 28 === 0)
+      hash = Math.imul(
+        hash ^ ((data[index] as number) + ((data[index + 1] as number) << 8) + ((data[index + 3] as number) << 16)),
+        16777619,
+      )
   }
   return { hash: hash >>> 0, painted }
 }

@@ -35,15 +35,16 @@ function build(): void {
   }
   context.add(() => {
     gsap.set('.hero__char', { yPercent: 115 })
-    gsap.timeline({
-      scrollTrigger: {
-        trigger: root.value,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true,
-        onUpdate: (self) => (progress.value = self.progress),
-      },
-    })
+    gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: root.value,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+          onUpdate: (self) => (progress.value = self.progress),
+        },
+      })
       .to('.hero__line--a', { xPercent: -14, ease: 'none' }, 0)
       .to('.hero__line--b', { xPercent: 30, ease: 'none' }, 0)
       .to('.hero__line--c', { xPercent: 12, ease: 'none' }, 0)
@@ -94,6 +95,7 @@ onBeforeUnmount(() => context?.revert())
   background: #000;
   color: #fff;
 }
+
 .hero__title {
   position: relative;
   margin: 0;
@@ -101,6 +103,7 @@ onBeforeUnmount(() => context?.revert())
   color: #fff;
   will-change: transform;
 }
+
 .hero__line {
   display: block;
   overflow: hidden;
@@ -108,15 +111,18 @@ onBeforeUnmount(() => context?.revert())
   width: fit-content;
   will-change: transform;
 }
+
 .hero__line--b {
   margin-left: 16vw;
   font-stretch: 62%;
   font-weight: 300;
   letter-spacing: 0;
 }
+
 .hero__char {
   display: inline-block;
 }
+
 .hero__meta {
   position: relative;
   display: grid;
@@ -125,6 +131,7 @@ onBeforeUnmount(() => context?.revert())
   gap: 1rem var(--gutter);
   padding-top: 2rem;
 }
+
 .hero__tagline {
   grid-column: span 5;
   margin: 0;
@@ -132,12 +139,14 @@ onBeforeUnmount(() => context?.revert())
   font-weight: 600;
   line-height: 1.3;
 }
+
 .hero__target {
   grid-column: 7 / span 4;
   margin: 0;
   font: 400 0.8125rem/1.5 var(--font-mono);
   color: #cfcfcf;
 }
+
 .hero__scroll {
   grid-column: 11 / span 2;
   display: flex;
@@ -150,13 +159,15 @@ onBeforeUnmount(() => context?.revert())
   text-decoration: none;
   text-align: right;
 }
+
 .hero__scroll-bar {
   position: relative;
   width: 1px;
   height: 3rem;
   overflow: hidden;
-  background: rgb(255 255 255 / 0.3);
+  background: rgb(255 255 255 / 30%);
 }
+
 .hero__scroll-bar::after {
   content: '';
   position: absolute;
@@ -164,22 +175,27 @@ onBeforeUnmount(() => context?.revert())
   background: #fff;
   animation: drip 1.8s var(--ease-out) infinite;
 }
+
 @keyframes drip {
   from {
     transform: translateY(-100%);
   }
+
   to {
     transform: translateY(100%);
   }
 }
+
 [data-motion='off'] .hero__scroll-bar::after {
   animation: none;
 }
-@media (max-width: 720px) {
+
+@media (width <= 720px) {
   .hero__tagline,
   .hero__target {
     grid-column: 1 / -1;
   }
+
   .hero__scroll {
     grid-column: 1 / -1;
     align-items: flex-start;

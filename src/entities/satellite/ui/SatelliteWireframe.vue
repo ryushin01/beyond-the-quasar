@@ -47,12 +47,11 @@ onBeforeUnmount(() => gsap.ticker.remove(spin))
 .wire {
   position: relative;
   margin: 0;
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: 1.5rem 1.5rem;
   border: 1px solid var(--line);
 }
+
 .wire__art {
   display: block;
   width: 100%;
@@ -61,12 +60,15 @@ onBeforeUnmount(() => gsap.ticker.remove(spin))
   stroke: var(--signal-text);
   stroke-width: 1;
 }
+
 .wire__art path {
   vector-effect: non-scaling-stroke;
 }
+
 .wire--military .wire__art {
   stroke: var(--alert);
 }
+
 .wire__caption {
   padding: 0.25rem 0.5rem;
   background: var(--raised);

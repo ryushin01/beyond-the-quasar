@@ -26,7 +26,15 @@ export interface MapPalette {
 export function readPalette(element: Element): MapPalette {
   const style = getComputedStyle(element)
   const read = (name: string): string => style.getPropertyValue(name).trim()
-  return { ink: read('--ink'), line: read('--line'), lineStrong: read('--line-strong'), signal: read('--signal'), alert: read('--alert'), raised: read('--raised'), night: read('--night') }
+  return {
+    ink: read('--ink'),
+    line: read('--line'),
+    lineStrong: read('--line-strong'),
+    signal: read('--signal'),
+    alert: read('--alert'),
+    raised: read('--raised'),
+    night: read('--night'),
+  }
 }
 
 export interface MapScene {
@@ -80,7 +88,11 @@ export function paintMap(context: CanvasRenderingContext2D, scene: MapScene): Ma
 
   // 밤 지역: 태양 반대쪽을 중심으로 한 원
   context.beginPath()
-  path(geoCircle().center([scene.sun.longitude + 180, -scene.sun.latitude]).radius(90)())
+  path(
+    geoCircle()
+      .center([scene.sun.longitude + 180, -scene.sun.latitude])
+      .radius(90)(),
+  )
   context.fillStyle = palette.night
   context.fill()
 
@@ -138,7 +150,12 @@ export function paintMap(context: CanvasRenderingContext2D, scene: MapScene): Ma
 }
 
 /** 지난 궤적은 흐린 실선, 앞으로의 궤적은 점선, 가시 범위는 옅게 칠한 원 */
-function paintTrack(context: CanvasRenderingContext2D, path: ReturnType<typeof geoPath>, track: NonNullable<MapScene['track']>, palette: MapPalette): void {
+function paintTrack(
+  context: CanvasRenderingContext2D,
+  path: ReturnType<typeof geoPath>,
+  track: NonNullable<MapScene['track']>,
+  palette: MapPalette,
+): void {
   context.beginPath()
   path(track.past)
   context.strokeStyle = palette.ink

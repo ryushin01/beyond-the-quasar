@@ -18,7 +18,12 @@ describe('EventPage', () => {
     const wrapper = render()
     await flushPromises()
     expect(wrapper.get('nav').attributes('aria-label')).toBe('이벤트 구역')
-    expect(wrapper.findAll('nav ol > li > a').map((link) => link.attributes('href'))).toEqual(['#event-signal', '#event-calendar', '#event-horizon', '#event-return'])
+    expect(wrapper.findAll('nav ol > li > a').map((link) => link.attributes('href'))).toEqual([
+      '#event-signal',
+      '#event-calendar',
+      '#event-horizon',
+      '#event-return',
+    ])
     wrapper.unmount()
   })
 

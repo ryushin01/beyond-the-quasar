@@ -27,7 +27,8 @@ test.beforeEach(async ({ page }) => {
   })
 })
 
-const violations = (page: import('@playwright/test').Page) => page.evaluate(() => (window as unknown as { __cspViolations: string[] }).__cspViolations)
+const violations = (page: import('@playwright/test').Page) =>
+  page.evaluate(() => (window as unknown as { __cspViolations: string[] }).__cspViolations)
 
 test('운영 CSP에서 화면과 주요 조작이 위반 없이 동작한다', async ({ page }) => {
   test.setTimeout(90_000)

@@ -117,7 +117,8 @@ describe('reloadOnChunkError', () => {
   const chunkError = () => new TypeError('Failed to fetch dynamically imported module: /assets/index-abc.js')
   const Blank = { render: () => null }
   const stops: (() => void)[] = []
-  const watchChunks = (router: Parameters<typeof reloadOnChunkError>[0], assign: (to: string) => void) => stops.push(reloadOnChunkError(router, assign))
+  const watchChunks = (router: Parameters<typeof reloadOnChunkError>[0], assign: (to: string) => void) =>
+    stops.push(reloadOnChunkError(router, assign))
   beforeEach(() => {
     sessionStorage.clear()
     vi.spyOn(console, 'warn').mockImplementation(() => {})
@@ -129,7 +130,13 @@ describe('reloadOnChunkError', () => {
   })
 
   it('화면 조각을 받지 못하면 가려던 주소로 새로고침한다', async () => {
-    const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/', component: Blank }, { path: '/catalog', component: () => Promise.reject(chunkError()) }] })
+    const router = createRouter({
+      history: createMemoryHistory(),
+      routes: [
+        { path: '/', component: Blank },
+        { path: '/catalog', component: () => Promise.reject(chunkError()) },
+      ],
+    })
     const assign = vi.fn()
     watchChunks(router, assign)
     await router.push('/')
@@ -203,7 +210,10 @@ describe('reloadOnChunkError', () => {
   it('조각 문제가 아닌 오류로 끝난 이동은 진행 중 표시를 지워, 나중의 미리 받기 실패로 그 화면을 새로고침하지 않는다', async () => {
     const router = createRouter({
       history: createMemoryHistory(),
-      routes: [{ path: '/', component: Blank }, { path: '/catalog', component: () => Promise.reject(new Error('render failed')) }],
+      routes: [
+        { path: '/', component: Blank },
+        { path: '/catalog', component: () => Promise.reject(new Error('render failed')) },
+      ],
     })
     const assign = vi.fn()
     watchChunks(router, assign)

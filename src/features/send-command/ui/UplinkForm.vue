@@ -43,7 +43,10 @@ function send(): void {
       onSuccess: (result) => {
         note.value = ''
         $q.notify({
-          message: result.state === 'ack' ? t('uplink.sent', { name, command: t(`commands.${type}`), ms: result.latencyMs ?? 0 }) : t('uplink.queued', { name }),
+          message:
+            result.state === 'ack'
+              ? t('uplink.sent', { name, command: t(`commands.${type}`), ms: result.latencyMs ?? 0 })
+              : t('uplink.queued', { name }),
           color: result.state === 'ack' ? 'primary' : 'warning',
           textColor: result.state === 'ack' ? 'white' : 'black',
           position: 'bottom-right',
@@ -67,10 +70,32 @@ function onSubmit(): void {
   <div class="uplink">
     <p class="uplink__notice">{{ t('uplink.notice') }}</p>
     <q-form class="uplink__form" @submit.prevent="onSubmit">
-      <p class="uplink__target"><span class="label-mono">{{ t('uplink.target') }}</span> <strong>{{ satelliteName }}</strong></p>
-      <q-select v-model="command" :options="options" :label="t('uplink.command')" :dropdown-icon="symSharpArrowDropDown" emit-value map-options dense outlined square />
+      <p class="uplink__target">
+        <span class="label-mono">{{ t('uplink.target') }}</span> <strong>{{ satelliteName }}</strong>
+      </p>
+      <q-select
+        v-model="command"
+        :options="options"
+        :label="t('uplink.command')"
+        :dropdown-icon="symSharpArrowDropDown"
+        emit-value
+        map-options
+        dense
+        outlined
+        square
+      />
       <q-input v-model="note" :label="t('uplink.note')" :hint="t('uplink.noteHint')" maxlength="80" dense outlined square />
-      <q-btn type="submit" color="primary" unelevated square no-caps class="uplink__send" :loading="isPending" :disable="isPending" :label="t('uplink.send')" />
+      <q-btn
+        type="submit"
+        color="primary"
+        unelevated
+        square
+        no-caps
+        class="uplink__send"
+        :loading="isPending"
+        :disable="isPending"
+        :label="t('uplink.send')"
+      />
     </q-form>
 
     <div class="uplink__log">
@@ -82,7 +107,10 @@ function onSubmit(): void {
       <ol v-else class="uplink__list">
         <li v-for="entry in log.entries" :key="entry.id" class="uplink__entry">
           <span class="uplink__time">{{ formatUtc(new Date(entry.sentAt)) }}</span>
-          <span class="uplink__body">{{ entry.satelliteName }} · {{ t(`commands.${entry.command}`) }}<template v-if="entry.note"> · {{ entry.note }}</template></span>
+          <span class="uplink__body"
+            >{{ entry.satelliteName }} · {{ t(`commands.${entry.command}`)
+            }}<template v-if="entry.note"> · {{ entry.note }}</template></span
+          >
           <span class="uplink__state" :class="{ 'uplink__state--queued': entry.state === 'queued' }">
             {{ entry.state === 'ack' ? `${t('uplink.stateAck')} ${entry.latencyMs}ms` : t('uplink.stateQueued') }}
           </span>
@@ -112,6 +140,7 @@ function onSubmit(): void {
   gap: 0.875rem;
   padding: 1rem;
 }
+
 .uplink__notice {
   margin: 0;
   padding: 0.5rem 0.625rem;
@@ -119,11 +148,13 @@ function onSubmit(): void {
   font-size: 0.8125rem;
   line-height: 1.4;
 }
+
 .uplink__form {
   display: flex;
   flex-direction: column;
   gap: 0.625rem;
 }
+
 .uplink__target {
   display: flex;
   justify-content: space-between;
@@ -131,27 +162,33 @@ function onSubmit(): void {
   margin: 0;
   font-size: 0.875rem;
 }
+
 .uplink__send {
   min-height: 2.75rem;
 }
+
 .uplink__log-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 0.375rem;
 }
+
 .uplink__h {
   margin: 0;
   font: 600 0.8125rem var(--font-sans);
   letter-spacing: 0;
 }
+
 .uplink__h--big {
   font-size: 1.125rem;
   line-height: 1.4;
 }
+
 .uplink__confirm {
   margin: 0.5rem 0 0;
 }
+
 .uplink__clear {
   min-height: 2rem;
   background: none;
@@ -161,11 +198,13 @@ function onSubmit(): void {
   text-decoration: underline;
   cursor: pointer;
 }
+
 .uplink__empty {
   margin: 0;
   color: var(--muted);
   font-size: 0.8125rem;
 }
+
 .uplink__list {
   margin: 0;
   padding: 0;
@@ -173,6 +212,7 @@ function onSubmit(): void {
   max-height: 14rem;
   overflow-y: auto;
 }
+
 .uplink__entry {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -182,18 +222,22 @@ function onSubmit(): void {
   font-size: 0.75rem;
   line-height: 1.4;
 }
+
 .uplink__time {
   font-family: var(--font-mono);
   color: var(--muted);
 }
+
 .uplink__state {
   grid-column: 2;
   font-family: var(--font-mono);
   color: var(--signal-text);
 }
+
 .uplink__state--queued {
   color: var(--alert);
 }
+
 .uplink__dialog {
   width: min(26rem, 92vw);
 }

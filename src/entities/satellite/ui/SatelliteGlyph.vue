@@ -54,10 +54,11 @@ onBeforeUnmount(stop)
 .glyph {
   display: block;
   fill: none;
-  stroke: currentColor;
+  stroke: currentcolor;
   stroke-width: 1.4;
   overflow: visible;
 }
+
 .glyph path {
   vector-effect: non-scaling-stroke;
 }

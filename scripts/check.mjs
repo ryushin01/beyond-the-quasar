@@ -1,7 +1,7 @@
 // CI와 같은 검사를 한 명령으로 돌립니다. CI(.github/workflows/ci.yml)도 단계 이름을 넘겨 이 스크립트를 부릅니다.
 // 사용: bun run check                 # 모든 단계를 차례로(로컬)
 //       bun run check static build    # 고른 단계만
-// 단계: static(린트·타입·단위 테스트와 커버리지) → build(빌드·Histoire·번들 예산) → e2e → visual → lighthouse → component
+// 단계: static(서식·린트·CSS 린트·타입·단위 테스트와 커버리지) → build(빌드·Histoire·번들 예산) → e2e → visual → lighthouse → component
 // 환경 변수: E2E_SHARD=1/2(E2E 나누어 돌리기), LHCI_PROFILE=desktop|mobile, LHCI_URLS=/,/catalog(데스크톱 주소 나누기),
 //            E2E_PORT(로컬에서 4173이 쓰이고 있을 때 E2E 포트)
 import { spawnSync } from 'node:child_process'
@@ -28,13 +28,16 @@ function lighthouse(config) {
   if (config) args.push(`--config=${config}`)
   if (!CI) args.push('--upload.target=filesystem', '--upload.outputDir=.lighthouseci/reports')
   // 데스크톱 주소를 CI 작업 여러 개로 나눌 때 그 작업이 맡은 주소만 잽니다(주소별 기준은 assertMatrix가 그대로 적용).
-  if (!config && process.env.LHCI_URLS) for (const path of process.env.LHCI_URLS.split(',')) args.push(`--collect.url=http://localhost:4173${path}`)
+  if (!config && process.env.LHCI_URLS)
+    for (const path of process.env.LHCI_URLS.split(',')) args.push(`--collect.url=http://localhost:4173${path}`)
   run('bunx', args)
 }
 
 const STAGES = {
   static() {
+    bun('format:check')
     bun('lint')
+    bun('lint:css')
     bun('typecheck')
     bun('test:coverage')
     const summary = coverageMarkdown()

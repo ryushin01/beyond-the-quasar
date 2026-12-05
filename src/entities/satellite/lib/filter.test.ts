@@ -3,7 +3,21 @@ import { describe, expect, it } from 'vitest'
 import type { Satellite } from '../model/types'
 import { countBy, EMPTY_FILTER, filterSatellites } from './filter'
 
-const base = { line1: '', line2: '', objectId: null, launchDate: null, launchSite: null, opsStatus: '+', apogeeKm: null, perigeeKm: null, periodMin: null, inclinationDeg: null, rcsM2: null, epoch: new Date(), dualUse: false }
+const base = {
+  line1: '',
+  line2: '',
+  objectId: null,
+  launchDate: null,
+  launchSite: null,
+  opsStatus: '+',
+  apogeeKm: null,
+  perigeeKm: null,
+  periodMin: null,
+  inclinationDeg: null,
+  rcsM2: null,
+  epoch: new Date(),
+  dualUse: false,
+}
 const list: Satellite[] = [
   { ...base, noradId: 1, name: 'AEHF-1', category: 'military', mission: 'milsatcom', orbit: 'GEO', owner: 'US' },
   { ...base, noradId: 2, name: 'COSMO-SKYMED 1', category: 'military', mission: 'isr', orbit: 'LEO', owner: 'IT', dualUse: true },

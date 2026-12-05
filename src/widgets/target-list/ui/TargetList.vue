@@ -51,11 +51,13 @@ const rows = computed(() =>
   padding: 0.75rem 1rem;
   border-bottom: 1px solid var(--line);
 }
+
 .targets__list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
+
 .targets__item {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -68,34 +70,43 @@ const rows = computed(() =>
   color: var(--ink);
   text-align: left;
   cursor: pointer;
-  transition: padding-left 0.3s var(--ease-out), background-color 0.15s ease;
+  transition:
+    padding-left 0.3s var(--ease-out),
+    background-color 0.15s ease;
 }
+
 .targets__item:hover {
   padding-left: 1.375rem;
 }
+
 .targets__item:focus-visible {
   outline-offset: -3px;
 }
+
 .targets__item[aria-pressed='true'] {
   background: var(--raised);
   box-shadow: inset 4px 0 0 var(--signal);
   padding-left: 1.375rem;
 }
+
 .targets__name {
   font-weight: 700;
   font-size: 0.9375rem;
 }
+
 .targets__kind {
   grid-column: 1;
   color: var(--muted);
   font-size: 0.75rem;
 }
+
 .targets__alt {
   grid-column: 2;
   grid-row: 1 / span 2;
   align-self: center;
   font: 500 0.75rem var(--font-mono);
 }
+
 .targets__alt--below {
   color: var(--muted);
 }

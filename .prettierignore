@@ -1,0 +1,16 @@
+node_modules
+dist
+.histoire
+coverage
+playwright-report
+test-results
+.lighthouseci
+.vercel
+bun.lock
+# 생성 파일
+public/data
+src/app/styles/fonts
+public/fonts
+**/__snapshots__
+e2e/**/*-snapshots
+e2e/visual/fixtures

@@ -39,7 +39,10 @@ describe('OrbitScatter', () => {
     const wrapper = mount(OrbitScatter, { props: { satellites: [ISS_FIXTURE] }, attachTo: document.body })
     const svg = wrapper.get('svg').element
     svg.getBoundingClientRect = () => ({ left: 0, top: 0, width: 900, height: 480 }) as DOMRect
-    const mark = wrapper.get('.scatter__mark').attributes('transform')!.match(/translate\((.+) (.+)\)/)!
+    const mark = wrapper
+      .get('.scatter__mark')
+      .attributes('transform')!
+      .match(/translate\((.+) (.+)\)/)!
     await wrapper.get('svg').trigger('click', { clientX: Number(mark[1]) + 5, clientY: Number(mark[2]) })
     expect(wrapper.emitted('open')?.[0]).toEqual([ISS_FIXTURE])
     await wrapper.get('svg').trigger('click', { clientX: 5, clientY: 5 })

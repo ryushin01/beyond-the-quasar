@@ -32,7 +32,12 @@ const moon = computed(() => moonInfo(clock.now))
 
 const tiles = computed(() => [
   { key: 'boardTracked', value: formatNumber(props.satellites.length), unit: '' },
-  { key: 'boardMilitary', value: formatNumber(props.satellites.filter((item) => item.category === 'military').length), unit: '', alert: true },
+  {
+    key: 'boardMilitary',
+    value: formatNumber(props.satellites.filter((item) => item.category === 'military').length),
+    unit: '',
+    alert: true,
+  },
   { key: 'boardAbove', value: formatNumber(above.value), unit: '' },
   { key: 'boardIssAlt', value: formatNumber(iss.value?.altitudeKm, 1), unit: 'km' },
   { key: 'boardIssSpeed', value: formatNumber(iss.value?.speedKmS, 2), unit: 'km/s' },
@@ -77,14 +82,17 @@ onBeforeUnmount(() => clock.stop())
   padding: clamp(4rem, 10vw, 9rem) var(--margin);
   background: var(--paper);
 }
+
 .board__head {
   margin-bottom: 2.5rem;
 }
+
 .board__eyebrow {
   margin: 0 0 0.5rem;
   color: var(--muted);
   font: 500 0.8125rem var(--font-mono);
 }
+
 .board__title {
   margin: 0;
   font-size: clamp(2rem, 5vw, 4.75rem);
@@ -92,6 +100,7 @@ onBeforeUnmount(() => clock.stop())
   line-height: 1.05;
   letter-spacing: -0.02em;
 }
+
 .board__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -99,16 +108,19 @@ onBeforeUnmount(() => clock.stop())
   border-top: 1px solid var(--line-strong);
   border-left: 1px solid var(--line-strong);
 }
-@media (max-width: 900px) {
+
+@media (width <= 900px) {
   .board__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 520px) {
+
+@media (width <= 520px) {
   .board__grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
 .board__tile {
   display: flex;
   flex-direction: column;
@@ -118,28 +130,36 @@ onBeforeUnmount(() => clock.stop())
   padding: 1.25rem;
   border-right: 1px solid var(--line-strong);
   border-bottom: 1px solid var(--line-strong);
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
+
 .board__tile:hover {
   background: var(--ink);
   color: var(--paper);
 }
+
 .board__label {
   font-size: 0.9375rem;
   font-weight: 600;
 }
+
 .board__value {
   margin: 0;
   font: 500 clamp(2.75rem, 6vw, 5.5rem) / 1 var(--font-mono);
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
+
 .board__value--alert {
   color: var(--alert);
 }
+
 .board__tile:hover .board__value--alert {
   color: inherit;
 }
+
 .board__unit {
   margin-left: 0.375rem;
   font-size: 0.25em;

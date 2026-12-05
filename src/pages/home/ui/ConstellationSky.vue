@@ -110,7 +110,7 @@ function setInitialHeading(): void {
 const { onPointerDown, onPointerMove, onPointerEnd } = createHeadingDrag({
   target: canvas,
   heading,
-  degreesPerPixel: () => (180 / Math.PI) / viewScale(width, height) / 2,
+  degreesPerPixel: () => 180 / Math.PI / viewScale(width, height) / 2,
   onTurn: () => draw(performance.now()),
 })
 
@@ -185,6 +185,7 @@ onBeforeUnmount(() => {
   background: #000;
   color: #fff;
 }
+
 .sky__canvas {
   position: absolute;
   inset: 0;
@@ -195,6 +196,7 @@ onBeforeUnmount(() => {
   touch-action: pan-y;
   user-select: none;
 }
+
 .sky__canvas:active {
   cursor: grabbing;
 }

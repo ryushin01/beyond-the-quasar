@@ -39,7 +39,23 @@ describe('paintMap', () => {
 
   it('추적 위성은 점 대신 표식 자리로 돌려주고, 궤적·가시 범위를 그린다', () => {
     const { context, calls } = createRecordingContext()
-    const track = { state: ISS, past: { type: 'LineString' as const, coordinates: [[0, 0], [10, 10]] }, future: { type: 'LineString' as const, coordinates: [[10, 10], [20, 0]] } }
+    const track = {
+      state: ISS,
+      past: {
+        type: 'LineString' as const,
+        coordinates: [
+          [0, 0],
+          [10, 10],
+        ],
+      },
+      future: {
+        type: 'LineString' as const,
+        coordinates: [
+          [10, 10],
+          [20, 0],
+        ],
+      },
+    }
     const result = paintMap(context, scene({ trackedId: ISS_FIXTURE.noradId, track }))
     expect(dots(calls)).toBe(0)
     expect(calls).toContain('setLineDash([6,4])')

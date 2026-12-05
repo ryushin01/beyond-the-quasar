@@ -1,6 +1,18 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { isBoolean, isDateString, isFiniteNumber, isInteger, isOneOf, isRecordOf, isString, orNull, readStorage, readStorageList, writeStorage } from './storage'
+import {
+  isBoolean,
+  isDateString,
+  isFiniteNumber,
+  isInteger,
+  isOneOf,
+  isRecordOf,
+  isString,
+  orNull,
+  readStorage,
+  readStorageList,
+  writeStorage,
+} from './storage'
 
 beforeEach(() => localStorage.clear())
 

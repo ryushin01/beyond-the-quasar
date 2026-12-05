@@ -7,16 +7,16 @@
  * 'BTQ Coding'으로 이름을 바꿨고, 그 밖의 글자(사용자가 입력한 글자 등)는 원본 그대로인 fontsource 조각이 맡습니다.
  * 첫 화면을 막지 않게 main.ts가 화면을 그린 뒤 따로 받고, 그 사이에는 global.css의 대체 글꼴로 보입니다.
  */
-@import '@fontsource-variable/oswald/index.css';
-@import '@fontsource/gothic-a1/latin-400.css';
-@import '@fontsource/gothic-a1/latin-700.css';
-@import './fonts/a2z.css';
-@import './fonts/a2z-rest.css';
-@import '@fontsource-variable/roboto-mono/index.css';
-@import './fonts/btq-coding.css';
-@import '@fontsource/nanum-gothic-coding/400.css';
-@import '@fontsource/nanum-gothic-coding/700.css';
-@import '@fontsource/hanken-grotesk/latin-300.css';
-@import '@fontsource/hanken-grotesk/latin-400.css';
-@import '@fontsource/hanken-grotesk/latin-700.css';
-@import '@fontsource/commit-mono/latin-400.css';
+@import url('@fontsource-variable/oswald/index.css');
+@import url('@fontsource/gothic-a1/latin-400.css');
+@import url('@fontsource/gothic-a1/latin-700.css');
+@import url('./fonts/a2z.css');
+@import url('./fonts/a2z-rest.css');
+@import url('@fontsource-variable/roboto-mono/index.css');
+@import url('./fonts/btq-coding.css');
+@import url('@fontsource/nanum-gothic-coding/400.css');
+@import url('@fontsource/nanum-gothic-coding/700.css');
+@import url('@fontsource/hanken-grotesk/latin-300.css');
+@import url('@fontsource/hanken-grotesk/latin-400.css');
+@import url('@fontsource/hanken-grotesk/latin-700.css');
+@import url('@fontsource/commit-mono/latin-400.css');

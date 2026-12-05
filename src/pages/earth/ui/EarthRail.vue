@@ -37,6 +37,7 @@ const { t } = useI18n()
   height: 0;
   margin-left: calc(var(--frame) - 3px);
 }
+
 .rail__list {
   display: grid;
   margin: 0;
@@ -44,34 +45,39 @@ const { t } = useI18n()
   list-style: none;
   transform: translateY(-50%);
 }
+
 .rail__link {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: calc(10 * var(--u) + 1px);
   min-height: calc(34.8 * var(--u));
-  color: rgb(213 224 255 / 0.32);
+  color: rgb(213 224 255 / 32%);
   font: 400 calc(12 * var(--u)) / 0.9 var(--earth-sans);
   letter-spacing: 0.24em;
   text-decoration: none;
   text-transform: uppercase;
   transition: color 0.33s linear;
 }
+
 .rail__link:hover,
 .rail__link--active {
   color: var(--earth-ink);
 }
+
 .rail__mark {
   width: 6px;
   height: 6px;
-  background: currentColor;
+  background: currentcolor;
   opacity: 0;
   transition: opacity 0.33s linear;
 }
+
 .rail__link--active .rail__mark {
   opacity: 1;
 }
-@media (max-width: 767px) {
+
+@media (width <= 767px) {
   .rail {
     display: none;
   }

@@ -40,15 +40,29 @@ function buildTimeline(origin: { x: number; y: number }): gsap.core.Timeline {
     .fromTo(overlay.value!, { clipPath: circle('0vmax') }, { clipPath: circle('160vmax'), duration: 0.7, ease: EASE.inOut }, 0)
     .fromTo(launcher.value!, { scale: 1 }, { scale: 0.6, duration: 0.3, ease: EASE.soft }, 0)
     .to(state, { speed: 0.075, duration: 1.45, ease: 'power3.in' }, 0)
-    .fromTo(q('.warp__char'), { yPercent: 120, fontStretch: '62%' }, { yPercent: 0, fontStretch: '125%', duration: 0.75, ease: EASE.out, stagger: 0.035 }, 0.28)
+    .fromTo(
+      q('.warp__char'),
+      { yPercent: 120, fontStretch: '62%' },
+      { yPercent: 0, fontStretch: '125%', duration: 0.75, ease: EASE.out, stagger: 0.035 },
+      0.28,
+    )
     .fromTo(q('.warp__line'), { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: EASE.inOut }, 0.32)
     .fromTo(q('.warp__meta'), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: EASE.soft }, 0.5)
-    .to(counter, { value: 100, duration: 1.05, ease: 'power2.in', onUpdate: () => (count.value = String(Math.round(counter.value)).padStart(3, '0')) }, 0.45)
+    .to(
+      counter,
+      { value: 100, duration: 1.05, ease: 'power2.in', onUpdate: () => (count.value = String(Math.round(counter.value)).padStart(3, '0')) },
+      0.45,
+    )
     .to(q('.warp__title'), { scale: 1.45, duration: 1.1, ease: 'power2.in' }, 0.55)
     .to(state, { glow: 1, duration: 0.55, ease: 'power2.in' }, 1.15)
     .to(q('.warp__title'), { scale: 3.2, autoAlpha: 0, duration: 0.3, ease: 'power3.in' }, 1.42)
     .to(q('.warp__meta, .warp__line'), { autoAlpha: 0, duration: 0.2 }, 1.42)
-    .fromTo(q('.warp__shutter'), { scaleY: 0 }, { scaleY: 1, duration: 0.42, ease: EASE.inOut, stagger: { each: 0.028, from: 'center' } }, 1.5)
+    .fromTo(
+      q('.warp__shutter'),
+      { scaleY: 0 },
+      { scaleY: 1, duration: 0.42, ease: EASE.inOut, stagger: { each: 0.028, from: 'center' } },
+      1.5,
+    )
 }
 
 async function onClick(event: MouseEvent): Promise<void> {
@@ -89,7 +103,14 @@ onBeforeUnmount(() => timeline?.kill())
 
 <template>
   <nav :aria-label="t('histoire.landmark')">
-    <a ref="launcher" class="launcher scope-dark" :class="{ 'launcher--beside-panel': besidePanel }" :href="href" :aria-label="t('histoire.open')" @click="onClick">
+    <a
+      ref="launcher"
+      class="launcher scope-dark"
+      :class="{ 'launcher--beside-panel': besidePanel }"
+      :href="href"
+      :aria-label="t('histoire.open')"
+      @click="onClick"
+    >
       <span class="launcher__orbit" aria-hidden="true"><span class="launcher__moon" /></span>
       <span class="launcher__core" aria-hidden="true">H</span>
       <span class="launcher__label" aria-hidden="true">{{ t('histoire.label') }}</span>
@@ -101,7 +122,9 @@ onBeforeUnmount(() => timeline?.kill())
     <div class="warp__center">
       <p class="warp__meta">COMPONENT ARCHIVE</p>
       <p class="warp__title">
-        <span v-for="(char, index) in WORD" :key="index" class="warp__clip"><span class="warp__char">{{ char }}</span></span>
+        <span v-for="(char, index) in WORD" :key="index" class="warp__clip"
+          ><span class="warp__char">{{ char }}</span></span
+        >
       </p>
       <span class="warp__line" />
       <p class="warp__meta">JUMP {{ count }}%</p>
@@ -115,6 +138,7 @@ onBeforeUnmount(() => timeline?.kill())
 <style scoped>
 .launcher {
   position: fixed;
+
   /* 홈 진행 바와 이벤트 화면의 아래 띠를 피해 그 위에 둡니다 */
   right: var(--margin);
   bottom: max(4.25rem, calc(env(safe-area-inset-bottom) + 3.5rem));
@@ -129,13 +153,17 @@ onBeforeUnmount(() => timeline?.kill())
   color: #fff;
   text-decoration: none;
   box-shadow: 0 0 1.75rem color-mix(in srgb, var(--signal) 40%, transparent);
-  transition: box-shadow 0.4s ease, border-color 0.25s ease;
+  transition:
+    box-shadow 0.4s ease,
+    border-color 0.25s ease;
 }
+
 .launcher:hover,
 .launcher:focus-visible {
   border-color: var(--signal-text);
   box-shadow: 0 0 2.75rem color-mix(in srgb, var(--signal) 75%, transparent);
 }
+
 .launcher__orbit {
   position: absolute;
   left: 0.3125rem;
@@ -145,6 +173,7 @@ onBeforeUnmount(() => timeline?.kill())
   border-radius: 50%;
   animation: launcher-spin 5s linear infinite;
 }
+
 .launcher__moon {
   position: absolute;
   top: -0.1875rem;
@@ -154,6 +183,7 @@ onBeforeUnmount(() => timeline?.kill())
   border-radius: 50%;
   background: #fff;
 }
+
 .launcher__core {
   display: grid;
   flex: none;
@@ -162,25 +192,31 @@ onBeforeUnmount(() => timeline?.kill())
   font: 800 1.125rem var(--font-display);
   font-stretch: 125%;
 }
+
 .launcher__label {
   max-width: 0;
   overflow: hidden;
   font: 600 0.8125rem var(--font-mono);
   white-space: nowrap;
-  transition: max-width 0.5s var(--ease-out), padding 0.5s var(--ease-out);
+  transition:
+    max-width 0.5s var(--ease-out),
+    padding 0.5s var(--ease-out);
 }
+
 .launcher:hover .launcher__label,
 .launcher:focus-visible .launcher__label {
   max-width: 7rem;
   padding-right: 1.25rem;
 }
+
 /* 관제 화면의 오른쪽 패널에는 탭이 있어 지도 구역 안쪽으로 옮깁니다 */
-@media (min-width: 1100px) {
+@media (width >= 1100px) {
   .launcher--beside-panel {
     right: 24rem;
     bottom: 5.5rem;
   }
 }
+
 @keyframes launcher-spin {
   to {
     transform: rotate(360deg);
@@ -195,12 +231,14 @@ onBeforeUnmount(() => timeline?.kill())
   color: #fff;
   overflow: hidden;
 }
+
 .warp__canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
+
 .warp__center {
   position: absolute;
   inset: 0;
@@ -211,6 +249,7 @@ onBeforeUnmount(() => timeline?.kill())
   gap: 0.75rem;
   text-align: center;
 }
+
 .warp__title {
   display: flex;
   margin: 0;
@@ -218,37 +257,44 @@ onBeforeUnmount(() => timeline?.kill())
   font-stretch: 125%;
   will-change: transform;
 }
+
 .warp__clip {
   display: block;
   overflow: hidden;
   padding-block: 0.04em;
 }
+
 .warp__char {
   display: block;
 }
+
 .warp__line {
   display: block;
   width: min(36rem, 76vw);
   height: 1px;
   background: var(--signal-text);
 }
+
 .warp__meta {
   margin: 0;
   font: 500 0.875rem var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
+
 .warp__shutters {
   position: absolute;
   inset: 0;
   display: grid;
   grid-template-columns: repeat(8, 1fr);
 }
+
 .warp__shutter {
   margin-right: -1px;
   background: var(--signal);
   transform: scaleY(0);
   transform-origin: bottom;
 }
+
 .warp__shutter:nth-child(even) {
   background: #00020c;
 }

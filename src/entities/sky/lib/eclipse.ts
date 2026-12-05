@@ -1,4 +1,14 @@
-import { Body, Equator, EquatorFromVector, GeoVector, Horizon, Observer, SearchGlobalSolarEclipse, SearchLocalSolarEclipse, SearchLunarEclipse } from 'astronomy-engine'
+import {
+  Body,
+  Equator,
+  EquatorFromVector,
+  GeoVector,
+  Horizon,
+  Observer,
+  SearchGlobalSolarEclipse,
+  SearchLocalSolarEclipse,
+  SearchLunarEclipse,
+} from 'astronomy-engine'
 
 import type { SiteLike } from './sky'
 
@@ -30,7 +40,8 @@ const SHADOW_ENLARGEMENT = 1.02
 const DEG = 180 / Math.PI
 
 const ECLIPSE_IDS: readonly EclipseId[] = ['lunarEclipse', 'solarEclipse']
-export const isEclipseId = (value: unknown): value is EclipseId => typeof value === 'string' && (ECLIPSE_IDS as readonly string[]).includes(value)
+export const isEclipseId = (value: unknown): value is EclipseId =>
+  typeof value === 'string' && (ECLIPSE_IDS as readonly string[]).includes(value)
 
 const toObserver = (site: SiteLike): Observer => new Observer(site.latitude, site.longitude, site.elevationM)
 

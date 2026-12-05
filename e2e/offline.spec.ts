@@ -16,10 +16,13 @@ let pageErrors: string[]
 test.beforeEach(async ({ context, page }) => {
   blocked = []
   pageErrors = []
-  await context.route((url) => !isLocal(url), (route) => {
-    blocked.push(route.request().url())
-    return route.abort('internetdisconnected')
-  })
+  await context.route(
+    (url) => !isLocal(url),
+    (route) => {
+      blocked.push(route.request().url())
+      return route.abort('internetdisconnected')
+    },
+  )
   page.on('pageerror', (error) => pageErrors.push(error.message))
 })
 
@@ -130,7 +133,10 @@ test('오프라인 관측: 우주 기상은 NOAA 대신 스냅샷으로 보이�
   await expect(hazards.getByRole('alert')).toHaveCount(0)
   // 소행성 접근은 저장소 스냅샷이라 표나 '접근 없음' 안내가 보입니다.
   await expect(hazards.locator('.hazards__neo table, .hazards__neo .hazards__state')).not.toHaveCount(0)
-  expect(blocked.some((url) => url.includes('services.swpc.noaa.gov')), 'NOAA 요청을 실제로 막았는지').toBe(true)
+  expect(
+    blocked.some((url) => url.includes('services.swpc.noaa.gov')),
+    'NOAA 요청을 실제로 막았는지',
+  ).toBe(true)
   expect(await violations(page)).toEqual([])
 })
 
@@ -149,15 +155,25 @@ test('오프라인 관측: 스냅샷의 소행성 접근이 모두 지난 뒤에
 test.describe('NOAA 장애', () => {
   const FAILURES = [
     { name: '503을 돌려줌', handle: (route: Route) => route.fulfill({ status: 503, body: 'Service Unavailable' }) },
-    { name: 'JSON이 아닌 본문', handle: (route: Route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<html>maintenance</html>' }) },
-    { name: '형식이 바뀐 JSON', handle: (route: Route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"0":{"G":{}}}' }) },
+    {
+      name: 'JSON이 아닌 본문',
+      handle: (route: Route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<html>maintenance</html>' }),
+    },
+    {
+      name: '형식이 바뀐 JSON',
+      handle: (route: Route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"0":{"G":{}}}' }),
+    },
   ]
 
   for (const { name, handle } of FAILURES) {
     test(`${name}: 우주 기상을 스냅샷으로 보여 준다`, async ({ page }) => {
       await page.unrouteAll({ behavior: 'ignoreErrors' })
       await page.context().unrouteAll({ behavior: 'ignoreErrors' })
-      await page.context().route((url) => !isLocal(url), (route) => (new URL(route.request().url()).hostname === 'services.swpc.noaa.gov' ? handle(route) : route.abort('internetdisconnected')))
+      await page.context().route(
+        (url) => !isLocal(url),
+        (route) =>
+          new URL(route.request().url()).hostname === 'services.swpc.noaa.gov' ? handle(route) : route.abort('internetdisconnected'),
+      )
       await page.goto('/observatory')
       const hazards = page.locator('.observatory__hazards')
       await hazards.scrollIntoViewIfNeeded()
@@ -171,7 +187,13 @@ test.describe('NOAA 장애', () => {
     test.skip(isMobile, '시간 제한 동작은 화면 크기와 관계없으므로 한 번만 봅니다')
     await page.context().unrouteAll({ behavior: 'ignoreErrors' })
     // 응답하지 않는 요청(차단된 방화벽처럼 끝없이 기다림)
-    await page.context().route((url) => !isLocal(url), (route) => (new URL(route.request().url()).hostname === 'services.swpc.noaa.gov' ? new Promise<void>(() => {}) : route.abort('internetdisconnected')))
+    await page.context().route(
+      (url) => !isLocal(url),
+      (route) =>
+        new URL(route.request().url()).hostname === 'services.swpc.noaa.gov'
+          ? new Promise<void>(() => {})
+          : route.abort('internetdisconnected'),
+    )
     await page.goto('/observatory')
     const hazards = page.locator('.observatory__hazards')
     await hazards.scrollIntoViewIfNeeded()

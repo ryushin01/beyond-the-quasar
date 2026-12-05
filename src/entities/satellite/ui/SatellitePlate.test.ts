@@ -4,7 +4,27 @@ import { describe, expect, it } from 'vitest'
 import type { Satellite } from '../model/types'
 import SatellitePlate from './SatellitePlate.vue'
 
-const satellite: Satellite = { line1: '', line2: '', launchSite: null, launchDate: null, opsStatus: '+', periodMin: null, inclinationDeg: null, rcsM2: null, epoch: new Date(), objectId: null, noradId: 36868, name: 'AEHF-1', category: 'military', mission: 'milsatcom', orbit: 'GEO', owner: 'US', dualUse: true, apogeeKm: 35800, perigeeKm: 35780 }
+const satellite: Satellite = {
+  line1: '',
+  line2: '',
+  launchSite: null,
+  launchDate: null,
+  opsStatus: '+',
+  periodMin: null,
+  inclinationDeg: null,
+  rcsM2: null,
+  epoch: new Date(),
+  objectId: null,
+  noradId: 36868,
+  name: 'AEHF-1',
+  category: 'military',
+  mission: 'milsatcom',
+  orbit: 'GEO',
+  owner: 'US',
+  dualUse: true,
+  apogeeKm: 35800,
+  perigeeKm: 35780,
+}
 
 describe('SatellitePlate', () => {
   it('제목 안의 버튼 하나로 상세를 연다', async () => {

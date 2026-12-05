@@ -28,7 +28,10 @@ useGsapContext(
 <template>
   <section id="manifesto" ref="root" class="manifesto">
     <p class="manifesto__text">
-      <template v-for="(word, index) in words" :key="index"><span class="manifesto__word">{{ word }}</span>{{ ' ' }}</template>
+      <template v-for="(word, index) in words" :key="index"
+        ><span class="manifesto__word">{{ word }}</span
+        >{{ ' ' }}</template
+      >
     </p>
     <span class="manifesto__dot" aria-hidden="true" />
   </section>
@@ -44,6 +47,7 @@ useGsapContext(
   overflow: hidden;
   background: var(--paper);
 }
+
 .manifesto__text {
   position: relative;
   max-width: 62rem;
@@ -53,6 +57,7 @@ useGsapContext(
   line-height: 1.18;
   letter-spacing: -0.02em;
 }
+
 .manifesto__dot {
   position: absolute;
   top: 50%;
@@ -65,6 +70,7 @@ useGsapContext(
   transform: scale(0);
   pointer-events: none;
 }
+
 [data-motion='off'] .manifesto__dot {
   display: none;
 }

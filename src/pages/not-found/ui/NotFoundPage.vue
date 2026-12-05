@@ -22,16 +22,19 @@ const { t } = useI18n()
   gap: 1.5rem;
   padding: clamp(3rem, 8vw, 7rem) var(--margin);
 }
+
 .missing__code {
   margin: 0;
   font-size: clamp(6rem, 28vw, 24rem);
 }
+
 .missing__title {
   margin: 0;
   font-size: clamp(1.5rem, 3vw, 2.5rem);
   font-weight: 800;
   line-height: 1.2;
 }
+
 .missing__link {
   min-height: 2.75rem;
   display: inline-flex;

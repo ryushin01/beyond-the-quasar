@@ -47,12 +47,14 @@ defineExpose({ cover, reveal })
   grid-template-columns: repeat(8, 1fr);
   pointer-events: none;
 }
+
 .shutter__col {
   display: block;
   margin-right: -1px;
   background: var(--signal);
   transform: scaleY(0);
 }
+
 .shutter__col:nth-child(even) {
   background: var(--ink);
 }

@@ -1,5 +1,6 @@
 // 코드 검사는 oxlint가 맡고, ESLint는 oxlint가 보지 못하는 Vue 템플릿의 접근성만 검사합니다.
 import tsParser from '@typescript-eslint/parser'
+import prettier from 'eslint-config-prettier'
 import pluginVue from 'eslint-plugin-vue'
 import vueA11y from 'eslint-plugin-vuejs-accessibility'
 
@@ -18,4 +19,6 @@ export default [
       'vuejs-accessibility/anchor-has-content': ['error', { accessibleChildren: ['ScrambleText'] }],
     },
   },
+  // 서식은 Prettier가 맡으므로 충돌하는 ESLint 규칙을 끕니다(맨 뒤에 둠).
+  prettier,
 ]

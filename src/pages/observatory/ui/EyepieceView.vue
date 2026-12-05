@@ -20,7 +20,9 @@ const penumbra = computed(() => (props.scene.penumbra ? place(props.scene.penumb
 const belowHorizon = computed(() => props.scene.altitude < 0)
 const ticks = computed(() => {
   const count = Math.floor(props.fov / 2 / TICK_STEP)
-  return Array.from({ length: count * 2 + 1 }, (_, index) => (index - count) * TICK_STEP * scale.value).filter((value) => Math.abs(value) > 0.01)
+  return Array.from({ length: count * 2 + 1 }, (_, index) => (index - count) * TICK_STEP * scale.value).filter(
+    (value) => Math.abs(value) > 0.01,
+  )
 })
 const label = computed(() => t(props.id === 'solarEclipse' ? 'observatory.eclipse.eyepieceSolar' : 'observatory.eclipse.eyepieceLunar'))
 </script>
@@ -60,7 +62,13 @@ const label = computed(() => t(props.id === 'solarEclipse' ? 'observatory.eclips
             <circle v-if="umbra" :cx="umbra.cx" :cy="umbra.cy" :r="umbra.r" fill="rgb(92 24 10 / 0.88)" />
           </g>
           <circle v-if="umbra" :cx="umbra.cx" :cy="umbra.cy" :r="umbra.r" class="eyepiece__shadow-edge" />
-          <circle v-if="penumbra" :cx="penumbra.cx" :cy="penumbra.cy" :r="penumbra.r" class="eyepiece__shadow-edge eyepiece__shadow-edge--soft" />
+          <circle
+            v-if="penumbra"
+            :cx="penumbra.cx"
+            :cy="penumbra.cy"
+            :r="penumbra.r"
+            class="eyepiece__shadow-edge eyepiece__shadow-edge--soft"
+          />
         </template>
 
         <g class="eyepiece__reticle">
@@ -91,44 +99,53 @@ const label = computed(() => t(props.id === 'solarEclipse' ? 'observatory.eclips
 .eyepiece {
   margin: 0;
 }
+
 .eyepiece__view {
   display: block;
   width: 100%;
   max-width: 26rem;
   margin-inline: auto;
 }
+
 .eyepiece__reticle line {
-  stroke: rgb(255 80 60 / 0.75);
+  stroke: rgb(255 80 60 / 75%);
   stroke-width: 0.006;
 }
+
 .eyepiece__shadow-edge {
   fill: none;
-  stroke: rgb(255 120 90 / 0.5);
+  stroke: rgb(255 120 90 / 50%);
   stroke-width: 0.006;
   stroke-dasharray: 0.02 0.02;
 }
+
 .eyepiece__shadow-edge--soft {
-  stroke: rgb(255 255 255 / 0.25);
+  stroke: rgb(255 255 255 / 25%);
 }
+
 .eyepiece__rim {
   fill: none;
   stroke: #2a2a30;
   stroke-width: 0.02;
 }
+
 .eyepiece__rim--outer {
   stroke: #111114;
   stroke-width: 0.06;
 }
+
 .eyepiece__mark {
-  fill: rgb(255 80 60 / 0.85);
+  fill: rgb(255 80 60 / 85%);
   font: 600 0.06px var(--font-mono);
   text-anchor: middle;
 }
+
 .eyepiece__notice {
   fill: #fff;
   font: 600 0.08px var(--font-sans);
   text-anchor: middle;
 }
+
 .eyepiece__caption {
   display: flex;
   justify-content: space-between;

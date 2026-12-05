@@ -1,7 +1,16 @@
 import { defineStore } from 'pinia'
 import { computed, reactive } from 'vue'
 
-import { EMPTY_FILTER, filterSatellites, useWatchlist, type Category, type Mission, type OrbitClass, type Satellite, type SatelliteFilter } from '@/entities/satellite'
+import {
+  EMPTY_FILTER,
+  filterSatellites,
+  useWatchlist,
+  type Category,
+  type Mission,
+  type OrbitClass,
+  type Satellite,
+  type SatelliteFilter,
+} from '@/entities/satellite'
 
 function toggled<T>(list: T[], value: T): T[] {
   return list.includes(value) ? list.filter((item) => item !== value) : [...list, value]

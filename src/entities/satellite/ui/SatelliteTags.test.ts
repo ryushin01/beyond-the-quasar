@@ -4,7 +4,27 @@ import { describe, expect, it } from 'vitest'
 import type { Satellite } from '../model/types'
 import SatelliteTags from './SatelliteTags.vue'
 
-const satellite: Satellite = { line1: '', line2: '', launchSite: null, launchDate: null, opsStatus: '+', periodMin: null, inclinationDeg: null, rcsM2: null, epoch: new Date(), objectId: null, noradId: 1, name: 'X', category: 'military', mission: 'isr', orbit: 'LEO', owner: 'ZZZ', dualUse: false, apogeeKm: null, perigeeKm: null }
+const satellite: Satellite = {
+  line1: '',
+  line2: '',
+  launchSite: null,
+  launchDate: null,
+  opsStatus: '+',
+  periodMin: null,
+  inclinationDeg: null,
+  rcsM2: null,
+  epoch: new Date(),
+  objectId: null,
+  noradId: 1,
+  name: 'X',
+  category: 'military',
+  mission: 'isr',
+  orbit: 'LEO',
+  owner: 'ZZZ',
+  dualUse: false,
+  apogeeKm: null,
+  perigeeKm: null,
+}
 
 describe('SatelliteTags', () => {
   it('번역이 없는 운영 주체는 코드를 그대로 보여 준다', () => {

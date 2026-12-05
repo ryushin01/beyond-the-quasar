@@ -5,16 +5,21 @@
    * 좌표·시각은 고정폭(맥 SF Mono·Menlo, 윈도 Consolas, 설치돼 있으면 D2Coding)입니다.
    */
   --font-display:
-    'Oswald Variable', 'A2Z', 'Avenir Next Condensed', 'Arial Narrow', 'Apple SD Gothic Neo', 'Malgun Gothic',
-    'Noto Sans CJK KR', sans-serif;
+    'Oswald Variable', 'A2Z', 'Avenir Next Condensed', 'Arial Narrow', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR',
+    sans-serif;
   --font-sans: 'Gothic A1', 'A2Z', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', system-ui, sans-serif;
-  --font-mono:
-    'Roboto Mono Variable', 'BTQ Coding', 'Nanum Gothic Coding', ui-monospace, 'SF Mono', Menlo, Consolas, 'D2Coding', monospace;
+  --font-mono: 'Roboto Mono Variable', 'BTQ Coding', 'Nanum Gothic Coding', ui-monospace, 'SF Mono', menlo, consolas, 'D2Coding', monospace;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --header-height: 4.75rem;
   --banner-height: 1.625rem;
+
   /* 위 띠와 헤더, 각 테두리 1px */
   --chrome-height: calc(var(--header-height) + var(--banner-height) + 2px);
+  --q-primary: #1a3fe0;
+  --q-dark: #0b0b0d;
+  --q-dark-page: #000;
+  --gutter: 1rem;
+  --margin: 1rem;
 }
 
 /* 어두운 화면이 기본입니다 */
@@ -25,13 +30,14 @@
   --paper: #000;
   --raised: #0b0b0d;
   --muted: #a3a3a3;
-  --line: rgb(255 255 255 / 0.14);
-  --line-strong: rgb(255 255 255 / 0.32);
+  --line: rgb(255 255 255 / 14%);
+  --line-strong: rgb(255 255 255 / 32%);
   --signal: #1a3fe0;
   --signal-text: #1a3fe0;
   --on-signal: #fff;
   --alert: #ffb224;
-  --night: rgb(0 0 0 / 0.45);
+  --night: rgb(0 0 0 / 45%);
+
   color-scheme: dark;
 }
 
@@ -41,13 +47,14 @@
   --paper: #fff;
   --raised: #f4f4f2;
   --muted: #5a5a5a;
-  --line: rgb(0 0 0 / 0.14);
-  --line-strong: rgb(0 0 0 / 0.4);
+  --line: rgb(0 0 0 / 14%);
+  --line-strong: rgb(0 0 0 / 40%);
   --signal: #1a3fe0;
   --signal-text: #1a3fe0;
   --on-signal: #fff;
   --alert: #8a5200;
-  --night: rgb(0 0 0 / 0.22);
+  --night: rgb(0 0 0 / 22%);
+
   color-scheme: light;
 }
 
@@ -57,38 +64,35 @@
   --paper: #fff;
   --raised: #f4f4f2;
   --muted: #5a5a5a;
-  --line: rgb(0 0 0 / 0.14);
-  --line-strong: rgb(0 0 0 / 0.4);
+  --line: rgb(0 0 0 / 14%);
+  --line-strong: rgb(0 0 0 / 40%);
   --signal: #1a3fe0;
   --signal-text: #1a3fe0;
   --on-signal: #fff;
   --alert: #8a5200;
 }
+
 [data-theme='light'] .scope-invert {
   --ink: #fff;
   --paper: #000;
   --raised: #0b0b0d;
   --muted: #a3a3a3;
-  --line: rgb(255 255 255 / 0.14);
-  --line-strong: rgb(255 255 255 / 0.32);
+  --line: rgb(255 255 255 / 14%);
+  --line-strong: rgb(255 255 255 / 32%);
   --signal: #1a3fe0;
   --signal-text: #1a3fe0;
   --on-signal: #fff;
   --alert: #ffb224;
 }
 
-:root {
-  --q-primary: #1a3fe0;
-  --q-dark: #0b0b0d;
-  --q-dark-page: #000;
-}
-
 html {
   /* 몇 픽셀의 넘침이 가로 스크롤바로 드러나지 않게 합니다. E2E는 scrollWidth로 실제 넘침을 계속 검사합니다 */
   overflow-x: clip;
   background: var(--paper);
+
   /* 키보드 초점이 고정 헤더에 가리지 않게 합니다 */
   scroll-padding-top: 5rem;
+
   /* 홈 하단의 진행 바에도 가리지 않게 합니다 */
   scroll-padding-bottom: 4rem;
 }
@@ -126,6 +130,7 @@ a {
   background: var(--signal);
   color: var(--on-signal);
 }
+
 .q-btn.bg-primary {
   box-shadow: 0 0 0 1px var(--signal-text);
 }
@@ -139,6 +144,7 @@ a {
 .q-select .q-select__dropdown-icon {
   margin-right: calc(-7em / 24);
 }
+
 .q-field__label,
 .q-field__bottom {
   color: var(--muted);
@@ -164,11 +170,7 @@ a {
   column-gap: var(--gutter);
 }
 
-:root {
-  --gutter: 1rem;
-  --margin: 1rem;
-}
-@media (min-width: 900px) {
+@media (width >= 900px) {
   :root {
     --gutter: 1.5rem;
     --margin: 2rem;
@@ -181,12 +183,14 @@ a {
   border-collapse: collapse;
   font-size: 0.8125rem;
 }
+
 .table caption {
   padding: 0.625rem 1rem;
   color: var(--muted);
   font-size: 0.75rem;
   text-align: left;
 }
+
 .table th,
 .table td {
   padding: 0.4375rem 1rem;
@@ -194,19 +198,23 @@ a {
   text-align: left;
   font-weight: 400;
 }
+
 .table thead th {
   color: var(--muted);
   font: 500 0.6875rem var(--font-mono);
 }
+
 .table tbody td {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 0.75rem;
   white-space: nowrap;
 }
+
 .table tbody th {
   font-weight: 600;
 }
+
 .table__mil,
 .table__alert {
   color: var(--alert);

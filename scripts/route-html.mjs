@@ -36,7 +36,12 @@ export function routeHtml(html, { title, description, url, noindex = false, uses
   out = replaceOnce(out, /<title>[^<]*<\/title>/, `<title>${t}</title>`, '<title>')
   out = replaceOnce(out, /<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${d}" />`, 'description')
   out = replaceOnce(out, /<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${t}" />`, 'og:title')
-  out = replaceOnce(out, /<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${d}" />`, 'og:description')
+  out = replaceOnce(
+    out,
+    /<meta property="og:description" content="[^"]*" \/>/,
+    `<meta property="og:description" content="${d}" />`,
+    'og:description',
+  )
   out = replaceOnce(out, /<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${escapeHtml(url)}" />`, 'og:url')
   if (noindex) out = out.replace('</head>', '    <meta name="robots" content="noindex" />\n  </head>')
   // 궤도 스냅샷을 쓰지 않는 화면에서 미리 받으면 내려받기만 낭비하고 콘솔 경고가 남습니다.
@@ -51,14 +56,25 @@ async function main() {
   const ko = JSON.parse(await readFile(path.join(root, 'src/shared/i18n/locales/ko.json'), 'utf8'))
 
   for (const page of PAGES) {
-    const out = routeHtml(html, { title: ko.titles[page.key], description: ko.descriptions[page.key], url: `${SITE_URL}${page.path}`, usesSnapshot: page.usesSnapshot })
+    const out = routeHtml(html, {
+      title: ko.titles[page.key],
+      description: ko.descriptions[page.key],
+      url: `${SITE_URL}${page.path}`,
+      usesSnapshot: page.usesSnapshot,
+    })
     await mkdir(path.join(dist, page.path), { recursive: true })
     await writeFile(path.join(dist, page.path, 'index.html'), out)
   }
   // 없는 주소는 Vercel이 404.html을 404 상태로 돌려줍니다. 앱은 그대로 떠서 '페이지를 찾을 수 없음' 화면을 그립니다.
   await writeFile(
     path.join(dist, '404.html'),
-    routeHtml(html, { title: ko.titles.notFound, description: ko.descriptions.notFound, url: SITE_URL, noindex: true, usesSnapshot: false }),
+    routeHtml(html, {
+      title: ko.titles.notFound,
+      description: ko.descriptions.notFound,
+      url: SITE_URL,
+      noindex: true,
+      usesSnapshot: false,
+    }),
   )
   console.log(`화면별 HTML ${PAGES.length}개와 404.html을 만들었습니다.`)
 }

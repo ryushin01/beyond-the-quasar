@@ -35,7 +35,10 @@ export function toApproaches(response) {
         designation: String(row[index.des]),
         name: index.fullname === undefined ? String(row[index.des]) : String(row[index.fullname]).trim(),
         // TDB → UTC로 바꾸고, 율리우스일을 바꿀 때 생기는 부동소수점 오차(1ms 안팎)는 초 단위 반올림으로 없앱니다.
-        date: jd === null ? null : new Date(Math.round(((jd - JD_UNIX_EPOCH) * 86_400_000 - TT_MINUS_UTC_S * 1000) / 1000) * 1000).toISOString(),
+        date:
+          jd === null
+            ? null
+            : new Date(Math.round(((jd - JD_UNIX_EPOCH) * 86_400_000 - TT_MINUS_UTC_S * 1000) / 1000) * 1000).toISOString(),
         distanceAu: number(row[index.dist]),
         velocityKmS: number(row[index.v_rel]),
         absoluteMagnitude: number(row[index.h]),
@@ -47,7 +50,10 @@ export function toApproaches(response) {
 /** 저장하면 안 되는 이유. 문제가 없으면 null(앞으로 60일에 가까이 오는 천체가 없을 수도 있어 0건은 허용) */
 export function findNeoProblem(response, approaches) {
   if (!response?.signature?.source?.includes('Close Approach')) return '서명이 다릅니다'
-  const count = typeof response.count === 'number' || (typeof response.count === 'string' && response.count.trim() !== '') ? Number(response.count) : Number.NaN
+  const count =
+    typeof response.count === 'number' || (typeof response.count === 'string' && response.count.trim() !== '')
+      ? Number(response.count)
+      : Number.NaN
   if (count !== approaches.length) return `건수가 맞지 않습니다: ${response.count} / ${approaches.length}`
   return null
 }

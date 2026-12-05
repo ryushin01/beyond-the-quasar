@@ -20,9 +20,12 @@ describe('CONSTELLATIONS', () => {
     }
   })
 
-  it.each(['Betelgeuse', 'Rigel', 'Vega', 'Altair', 'Deneb', 'Antares', 'Regulus', 'Sirius', 'Spica', 'Castor', 'Pollux'])('%s가 별자리선 위에 있다', (name) => {
-    const star = BRIGHT_STARS.find((item) => item.name === name)!
-    const nearest = Math.min(...points.map(([ra, dec]) => Math.hypot((ra - star.ra) * 15, dec - star.dec)))
-    expect(nearest).toBeLessThan(0.1)
-  })
+  it.each(['Betelgeuse', 'Rigel', 'Vega', 'Altair', 'Deneb', 'Antares', 'Regulus', 'Sirius', 'Spica', 'Castor', 'Pollux'])(
+    '%s가 별자리선 위에 있다',
+    (name) => {
+      const star = BRIGHT_STARS.find((item) => item.name === name)!
+      const nearest = Math.min(...points.map(([ra, dec]) => Math.hypot((ra - star.ra) * 15, dec - star.dec)))
+      expect(nearest).toBeLessThan(0.1)
+    },
+  )
 })

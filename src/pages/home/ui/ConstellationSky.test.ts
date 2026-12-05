@@ -34,7 +34,6 @@ describe('ConstellationSky', () => {
     wrapper.unmount()
   })
 
-
   it('다음 천문 현상을 이벤트 화면으로 연결한다', async () => {
     const wrapper = render()
     await flushPromises()

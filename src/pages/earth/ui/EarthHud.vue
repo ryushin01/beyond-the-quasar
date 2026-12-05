@@ -55,6 +55,7 @@ const progress = computed(() => `${(props.active / (CHAPTERS.length - 1)) * 100}
   margin-bottom: -100svh;
   pointer-events: none;
 }
+
 /* 모서리를 깎은 테두리(참고 사이트의 1px 선, 흰 푸른빛 10%) */
 .hud__frame {
   position: absolute;
@@ -83,6 +84,7 @@ const progress = computed(() => `${(props.active / (CHAPTERS.length - 1)) * 100}
     var(--bevel) 1px
   );
 }
+
 .hud__bar {
   position: absolute;
   left: var(--frame);
@@ -98,6 +100,7 @@ const progress = computed(() => `${(props.active / (CHAPTERS.length - 1)) * 100}
   text-transform: uppercase;
   pointer-events: auto;
 }
+
 .hud__cell {
   display: inline-flex;
   align-items: center;
@@ -113,20 +116,24 @@ const progress = computed(() => `${(props.active / (CHAPTERS.length - 1)) * 100}
   text-decoration: none;
   cursor: pointer;
 }
+
 .hud__cell--start {
   padding-left: calc(var(--bevel) + 10 * var(--u));
   border-right: 1px solid var(--earth-line);
 }
+
 .hud__cell--end {
   padding-right: calc(var(--bevel) + 10 * var(--u));
   border-left: 1px solid var(--earth-line);
 }
+
 .hud__site {
   font-family: var(--earth-sans);
   font-weight: 700;
   letter-spacing: 0.12em;
   cursor: default;
 }
+
 .hud__center {
   position: relative;
   display: flex;
@@ -134,25 +141,29 @@ const progress = computed(() => `${(props.active / (CHAPTERS.length - 1)) * 100}
   justify-content: center;
   overflow: hidden;
 }
+
 .hud__progress {
   position: absolute;
   inset: 0 auto 0 0;
-  background: rgb(213 224 255 / 0.05);
+  background: rgb(213 224 255 / 5%);
   transition: width 1s cubic-bezier(0, 0, 0.2, 1);
 }
+
 .hud__scroll {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: calc(12 * var(--u));
 }
+
 /* 아래를 가리키는 두 겹 꺾쇠 */
 .hud__chevrons {
   width: 6px;
   height: 8px;
-  background: currentColor;
+  background: currentcolor;
   clip-path: polygon(0 0, 50% 30%, 100% 0, 100% 20%, 50% 50%, 0 20%, 0 50%, 50% 80%, 100% 50%, 100% 70%, 50% 100%, 0 70%);
 }
+
 /* 넓은 화면에서는 스크롤 안내만, 좁은 화면에서는 '다음' 단추를 보여 줍니다(참고 사이트와 같음) */
 .hud__next {
   display: none;
@@ -169,20 +180,23 @@ const progress = computed(() => `${(props.active / (CHAPTERS.length - 1)) * 100}
   text-transform: uppercase;
   cursor: pointer;
 }
+
 .hud__next-mark {
   width: 9px;
   height: 7px;
-  background: currentColor;
+  background: currentcolor;
   clip-path: polygon(0 0, 45% 50%, 0 100%, 0 0, 55% 0, 100% 50%, 55% 100%, 55% 0);
 }
+
 .hud__next-mark--back {
   transform: scaleX(-1);
 }
 
-@media (max-width: 767px) {
+@media (width <= 767px) {
   .hud__scroll {
     display: none;
   }
+
   /* 좁은 화면은 아이콘만 보이게 하고, 단추 이름은 읽기 도구에 남깁니다 */
   .hud__label {
     position: absolute;
@@ -192,12 +206,15 @@ const progress = computed(() => `${(props.active / (CHAPTERS.length - 1)) * 100}
     clip-path: inset(50%);
     white-space: nowrap;
   }
+
   .hud__next {
     display: inline-flex;
   }
+
   .hud__cell {
     padding: 0 calc(26 * var(--u));
   }
+
   .hud__site {
     display: none;
   }

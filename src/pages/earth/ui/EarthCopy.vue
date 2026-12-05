@@ -99,7 +99,9 @@ onBeforeUnmount(stop)
     <component :is="first ? 'h1' : 'h2'" :id="headingId" class="copy__title" :aria-label="title">
       <span v-for="(words, index) in lines" :key="index" class="copy__line" aria-hidden="true">
         <template v-for="(word, wordIndex) in words" :key="wordIndex">
-          <span class="copy__word"><span v-for="(letter, letterIndex) in word" :key="letterIndex" class="copy__letter">{{ letter }}</span></span>{{ ' ' }}
+          <span class="copy__word"
+            ><span v-for="(letter, letterIndex) in word" :key="letterIndex" class="copy__letter">{{ letter }}</span></span
+          >{{ ' ' }}
         </template>
       </span>
     </component>
@@ -125,13 +127,16 @@ onBeforeUnmount(stop)
   visibility: hidden;
   pointer-events: none;
 }
+
 .copy--active,
 .copy--leaving {
   visibility: visible;
 }
+
 .copy--active {
   pointer-events: auto;
 }
+
 /* 넓은 화면에서는 왼쪽 목차가 이름을 대신하므로 머리표는 좁은 화면에서만 보입니다 */
 .copy__eyebrow {
   display: none;
@@ -142,11 +147,13 @@ onBeforeUnmount(stop)
   letter-spacing: 0.24em;
   text-transform: uppercase;
 }
+
 .copy__mark {
   width: 6px;
   height: 6px;
-  background: currentColor;
+  background: currentcolor;
 }
+
 .copy__title {
   margin: 0 0 calc(24 * var(--u));
   color: var(--earth-ink);
@@ -155,17 +162,21 @@ onBeforeUnmount(stop)
   text-transform: uppercase;
   word-break: keep-all;
 }
+
 .copy__line {
   display: block;
 }
+
 .copy__word {
   display: inline-block;
   white-space: nowrap;
 }
+
 .copy__letter {
   position: relative;
   display: inline-block;
 }
+
 .copy__body {
   max-width: calc(582 * var(--u));
   margin: 0 0 calc(28 * var(--u));
@@ -175,9 +186,11 @@ onBeforeUnmount(stop)
   letter-spacing: -0.02em;
   word-break: keep-all;
 }
+
 /* 오른쪽 위·왼쪽 아래 모서리를 깎은 단추. 테두리는 장식 층(::before)이 그립니다 */
 .copy__cta {
   --bevel: calc(14 * var(--u));
+
   position: relative;
   isolation: isolate;
   display: inline-flex;
@@ -190,6 +203,7 @@ onBeforeUnmount(stop)
   text-decoration: none;
   text-transform: uppercase;
 }
+
 .copy__cta::before,
 .copy__cta::after {
   content: '';
@@ -198,74 +212,91 @@ onBeforeUnmount(stop)
   clip-path: polygon(0 0, calc(100% - var(--bevel)) 0, 100% var(--bevel), 100% 100%, var(--bevel) 100%, 0 calc(100% - var(--bevel)));
   transition: background-color 0.35s ease;
 }
+
 .copy__cta::before {
   inset: 0;
-  background: rgb(213 224 255 / 0.16);
+  background: rgb(213 224 255 / 16%);
 }
+
 .copy__cta::after {
   inset: 1px;
-  background: rgb(13 26 54 / 0.72);
+  background: rgb(13 26 54 / 72%);
   backdrop-filter: blur(6px);
 }
+
 .copy__cta:hover::before {
-  background: rgb(213 224 255 / 0.4);
+  background: rgb(213 224 255 / 40%);
 }
+
 .copy__cta:hover::after {
-  background: rgb(36 56 102 / 0.78);
+  background: rgb(36 56 102 / 78%);
 }
+
 /* 작은 네모 여섯 칸 중 세 칸이 ▸ 모양을 만들고, 호버하면 한 칸씩 밀려 움직입니다 */
 .copy__icon {
   position: relative;
   width: 8px;
   height: 12px;
 }
+
 .copy__icon i {
   position: absolute;
   width: 4px;
   height: 4px;
-  background: currentColor;
-  transition: transform 0.3s var(--ease-out), opacity 0.2s ease;
+  background: currentcolor;
+  transition:
+    transform 0.3s var(--ease-out),
+    opacity 0.2s ease;
 }
+
 .copy__icon i:nth-child(1) {
   top: 0;
   left: 0;
 }
+
 .copy__icon i:nth-child(2) {
   top: 0;
   right: 0;
   opacity: 0;
 }
+
 .copy__icon i:nth-child(3) {
   top: 4px;
   left: 0;
   opacity: 0;
 }
+
 .copy__icon i:nth-child(4) {
   top: 4px;
   right: 0;
 }
+
 .copy__icon i:nth-child(5) {
   bottom: 0;
   left: 0;
 }
+
 .copy__icon i:nth-child(6) {
   bottom: 0;
   right: 0;
   opacity: 0;
 }
+
 .copy__cta:hover .copy__icon i:nth-child(1),
 .copy__cta:hover .copy__icon i:nth-child(5) {
   transform: translateX(4px);
 }
+
 .copy__cta:hover .copy__icon i:nth-child(4) {
   transform: translateX(4px);
   opacity: 0;
 }
+
 .copy__cta:hover .copy__icon i:nth-child(3) {
   opacity: 1;
 }
 
-@media (max-width: 767px) {
+@media (width <= 767px) {
   .copy {
     left: calc(36 * var(--u));
     right: calc(36 * var(--u));
@@ -274,16 +305,20 @@ onBeforeUnmount(stop)
     align-items: flex-start;
     text-align: left;
   }
+
   .copy__eyebrow {
     display: inline-flex;
   }
+
   .copy__title {
     margin-bottom: calc(14 * var(--u));
     font-size: calc(32 * var(--u));
   }
+
   .copy__body {
     font-size: calc(14 * var(--u));
   }
+
   .copy__cta {
     font-size: calc(11 * var(--u));
   }

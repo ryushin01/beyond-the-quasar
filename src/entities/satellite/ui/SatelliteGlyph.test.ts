@@ -11,8 +11,12 @@ describe('SatelliteGlyph', () => {
   })
 
   it('임무가 다르면 다른 형상을 그린다', () => {
-    const dish = mount(SatelliteGlyph, { props: { mission: 'milsatcom' } }).get('path').attributes('d')
-    const station = mount(SatelliteGlyph, { props: { mission: 'crewed' } }).get('path').attributes('d')
+    const dish = mount(SatelliteGlyph, { props: { mission: 'milsatcom' } })
+      .get('path')
+      .attributes('d')
+    const station = mount(SatelliteGlyph, { props: { mission: 'crewed' } })
+      .get('path')
+      .attributes('d')
     expect(dish).not.toBe(station)
   })
 })

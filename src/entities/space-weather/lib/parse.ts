@@ -74,7 +74,13 @@ export function parseScales(raw: unknown): Pick<SpaceWeather, 'observedAt' | 'no
     const r = isObject(day.R) ? day.R : {}
     const s = isObject(day.S) ? day.S : {}
     const g = isObject(day.G) ? day.G : {}
-    forecast.push({ date: String(day.DateStamp ?? ''), g: level(g.Scale), rMinor: percent(r.MinorProb), rMajor: percent(r.MajorProb), s: percent(s.Prob) })
+    forecast.push({
+      date: String(day.DateStamp ?? ''),
+      g: level(g.Scale),
+      rMinor: percent(r.MinorProb),
+      rMajor: percent(r.MajorProb),
+      s: percent(s.Prob),
+    })
   }
   return { observedAt: Number.isNaN(observed) ? null : new Date(observed), now, past: scaleOf(raw['-1']), forecast }
 }
@@ -83,7 +89,9 @@ export function parseScales(raw: unknown): Pick<SpaceWeather, 'observedAt' | 'no
 export function parseKp(raw: unknown): KpSample[] {
   if (!Array.isArray(raw)) throw new Error('Kp 응답 형식이 다릅니다')
   const toTime = (value: unknown): number => {
-    const text = String(value ?? '').trim().replace(' ', 'T')
+    const text = String(value ?? '')
+      .trim()
+      .replace(' ', 'T')
     return Date.parse(/[zZ]|[+-]\d\d:?\d\d$/.test(text) ? text : `${text}Z`)
   }
   const samples: KpSample[] = []

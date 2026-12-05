@@ -31,7 +31,10 @@ export function toAltAz(ra: number, dec: number, siderealHours: number, latitude
   const declination = dec * RAD
   const phi = latitude * RAD
   const altitude = Math.asin(Math.sin(phi) * Math.sin(declination) + Math.cos(phi) * Math.cos(declination) * Math.cos(hourAngle))
-  const azimuth = Math.atan2(-Math.sin(hourAngle) * Math.cos(declination), Math.cos(phi) * Math.sin(declination) - Math.sin(phi) * Math.cos(declination) * Math.cos(hourAngle))
+  const azimuth = Math.atan2(
+    -Math.sin(hourAngle) * Math.cos(declination),
+    Math.cos(phi) * Math.sin(declination) - Math.sin(phi) * Math.cos(declination) * Math.cos(hourAngle),
+  )
   return { altitude: altitude * DEG, azimuth: normalizeAzimuth(azimuth * DEG) }
 }
 
@@ -53,7 +56,9 @@ export function projectToView(position: AltAz, frame: ViewFrame): { x: number; y
   const scale = viewScale(frame.width, frame.height)
   return {
     x: frame.width / 2 + scale * k * Math.cos(altitude) * Math.sin(delta),
-    y: frame.height * CENTER_Y_RATIO - scale * k * (Math.cos(center) * Math.sin(altitude) - Math.sin(center) * Math.cos(altitude) * Math.cos(delta)),
+    y:
+      frame.height * CENTER_Y_RATIO -
+      scale * k * (Math.cos(center) * Math.sin(altitude) - Math.sin(center) * Math.cos(altitude) * Math.cos(delta)),
   }
 }
 

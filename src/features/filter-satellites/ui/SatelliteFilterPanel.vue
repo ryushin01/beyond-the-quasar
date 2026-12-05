@@ -70,7 +70,8 @@ const ownerLabel = (code: string): string => (te(`owners.${code}`) ? t(`owners.$
           @click="store.toggleMission(mission)"
         >
           <SatelliteGlyph class="tiles__glyph" :mission="mission" />
-          <span class="tiles__label">{{ t(`missions.${mission}`) }}</span> <span class="tiles__count">{{ missionCounts.get(mission) ?? 0 }}</span>
+          <span class="tiles__label">{{ t(`missions.${mission}`) }}</span>
+          <span class="tiles__count">{{ missionCounts.get(mission) ?? 0 }}</span>
         </button>
       </div>
     </fieldset>
@@ -108,10 +109,20 @@ const ownerLabel = (code: string): string => (te(`owners.${code}`) ? t(`owners.$
     </fieldset>
 
     <div class="tiles__tabs">
-      <button type="button" class="tiles__tab" :aria-pressed="store.filter.watchedOnly" @click="store.filter.watchedOnly = !store.filter.watchedOnly">
+      <button
+        type="button"
+        class="tiles__tab"
+        :aria-pressed="store.filter.watchedOnly"
+        @click="store.filter.watchedOnly = !store.filter.watchedOnly"
+      >
         <span>{{ t('filter.watched') }}</span> <span class="tiles__count">{{ watchlist.ids.length }}</span>
       </button>
-      <button type="button" class="tiles__tab" :aria-pressed="store.filter.dualUseOnly" @click="store.filter.dualUseOnly = !store.filter.dualUseOnly">
+      <button
+        type="button"
+        class="tiles__tab"
+        :aria-pressed="store.filter.dualUseOnly"
+        @click="store.filter.dualUseOnly = !store.filter.dualUseOnly"
+      >
         <span>{{ t('filter.dualUse') }}</span>
       </button>
       <button v-if="store.isActive" type="button" class="tiles__reset" @click="store.reset()">{{ t('filter.reset') }}</button>
@@ -192,8 +203,17 @@ const ownerLabel = (code: string): string => (te(`owners.${code}`) ? t(`owners.$
     </fieldset>
 
     <div class="foot">
-      <ToggleChip :label="t('filter.watched')" :count="watchlist.ids.length" :pressed="store.filter.watchedOnly" @toggle="store.filter.watchedOnly = !store.filter.watchedOnly" />
-      <ToggleChip :label="t('filter.dualUse')" :pressed="store.filter.dualUseOnly" @toggle="store.filter.dualUseOnly = !store.filter.dualUseOnly" />
+      <ToggleChip
+        :label="t('filter.watched')"
+        :count="watchlist.ids.length"
+        :pressed="store.filter.watchedOnly"
+        @toggle="store.filter.watchedOnly = !store.filter.watchedOnly"
+      />
+      <ToggleChip
+        :label="t('filter.dualUse')"
+        :pressed="store.filter.dualUseOnly"
+        @toggle="store.filter.dualUseOnly = !store.filter.dualUseOnly"
+      />
       <button v-if="store.isActive" type="button" class="reset" @click="store.reset()">{{ t('filter.reset') }}</button>
     </div>
   </div>
@@ -208,22 +228,26 @@ const ownerLabel = (code: string): string => (te(`owners.${code}`) ? t(`owners.$
   color: #fff;
   font-family: var(--catalog-sans, var(--font-sans));
 }
+
 .tiles__title {
   margin: 0;
   font: 600 1.0625rem/1 var(--catalog-sans, var(--font-sans));
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
+
 .tiles__search {
   padding: 0 0.75rem;
   background: #15181d;
 }
+
 .tiles__group {
   min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
 }
+
 .tiles__legend {
   margin-bottom: 0.625rem;
   padding: 0;
@@ -232,11 +256,13 @@ const ownerLabel = (code: string): string => (te(`owners.${code}`) ? t(`owners.$
   letter-spacing: -0.02em;
   text-transform: uppercase;
 }
+
 .tiles__tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
 }
+
 /* 눌린 탭은 검은 바탕·흰 글자, 나머지는 회색 바탕(참고 사이트의 REMOTE SENSING / CONNECTIVITY 탭) */
 .tiles__tab {
   display: inline-flex;
@@ -251,31 +277,40 @@ const ownerLabel = (code: string): string => (te(`owners.${code}`) ? t(`owners.$
   letter-spacing: 0.07em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
 }
+
 .tiles__tab:hover {
   background: #353b43;
   color: #fff;
 }
+
 .tiles__tab[aria-pressed='true'] {
   border-color: #3a4048;
   background: #0b0c0e;
   color: #fff;
 }
+
 .tiles__tab--alert[aria-pressed='true'] {
   border-color: #fc6a18;
   color: #fc6a18;
 }
+
 .tiles__count {
   color: #68717d;
   font-weight: 500;
 }
+
 .tiles__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 6.5rem), 1fr));
   gap: 1px;
   background: #22262c;
 }
+
 .tiles__tile {
   position: relative;
   display: flex;
@@ -294,33 +329,42 @@ const ownerLabel = (code: string): string => (te(`owners.${code}`) ? t(`owners.$
   cursor: pointer;
   transition: background-color 0.3s ease;
 }
+
 .tiles__tile:hover {
   background: #1c2026;
 }
+
 .tiles__tile[aria-pressed='true'] {
   background: #0e1d2e;
   box-shadow: inset 0 0 0 1px #00a1ff;
 }
+
 .tiles__glyph {
   flex: 1;
   width: 72%;
   min-height: 0;
   color: #2f7bff;
-  filter: drop-shadow(0 0 5px rgb(0 161 255 / 0.35));
-  transition: color 0.3s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: drop-shadow(0 0 5px rgb(0 161 255 / 35%));
+  transition:
+    color 0.3s ease,
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 .tiles__tile:hover .tiles__glyph,
 .tiles__tile[aria-pressed='true'] .tiles__glyph {
   color: #00a1ff;
   transform: scale(1.08);
 }
+
 .tiles__label {
   color: #a7b2bf;
   text-align: center;
 }
+
 .tiles__tile[aria-pressed='true'] .tiles__label {
   color: #fff;
 }
+
 .tiles__reset {
   min-height: 2rem;
   padding: 0 0.5rem;
@@ -339,42 +383,51 @@ const ownerLabel = (code: string): string => (te(`owners.${code}`) ? t(`owners.$
   flex-direction: column;
   gap: 1rem;
 }
+
 .filters--dense {
   gap: 0.5rem;
 }
+
+.group legend {
+  padding: 0;
+  margin-bottom: 0.5rem;
+}
+
 .filters--dense .group legend {
   margin-bottom: 0.25rem;
 }
+
 .filters--dense :deep(.chip) {
   min-height: 1.75rem;
   padding: 0.125rem 0.5rem;
   gap: 0.25rem;
   font-size: 0.75rem;
 }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
 .filters--dense .chips {
   gap: 0.25rem;
 }
+
 .group {
   margin: 0;
   padding: 0;
   border: 0;
   min-width: 0;
 }
-.group legend {
-  padding: 0;
-  margin-bottom: 0.5rem;
-}
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-}
+
 .foot {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.75rem;
 }
+
 .reset {
   min-height: 2.25rem;
   background: none;

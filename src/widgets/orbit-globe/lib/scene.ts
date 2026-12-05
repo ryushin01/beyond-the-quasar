@@ -63,7 +63,8 @@ function graticule(): BufferGeometry {
     for (let i = 0; i < SEGMENTS; i++) points.push(...at(lat, (i / SEGMENTS) * 360), ...at(lat, ((i + 1) / SEGMENTS) * 360))
   }
   for (let lon = 0; lon < 360; lon += GRATICULE_STEP) {
-    for (let i = 0; i < SEGMENTS / 2; i++) points.push(...at(-90 + (i / (SEGMENTS / 2)) * 180, lon), ...at(-90 + ((i + 1) / (SEGMENTS / 2)) * 180, lon))
+    for (let i = 0; i < SEGMENTS / 2; i++)
+      points.push(...at(-90 + (i / (SEGMENTS / 2)) * 180, lon), ...at(-90 + ((i + 1) / (SEGMENTS / 2)) * 180, lon))
   }
   return new BufferGeometry().setAttribute('position', new Float32BufferAttribute(points, 3))
 }
@@ -101,10 +102,7 @@ function buildScene(renderer: WebGLRenderer, canvas: HTMLCanvasElement, colors: 
 
   // 지구는 바탕색 구로 뒤쪽 궤도를 가리고, 그 위에 눈금선을 그립니다.
   const earth = new Group()
-  const occluder = new Mesh(
-    new SphereGeometry(0.995, 64, 32),
-    new MeshBasicMaterial({ color: colors.paper }),
-  )
+  const occluder = new Mesh(new SphereGeometry(0.995, 64, 32), new MeshBasicMaterial({ color: colors.paper }))
   const gridMaterial = new LineBasicMaterial({ color: colors.line, transparent: true, opacity: 0.9 })
   const grid = new LineSegments(graticule(), gridMaterial)
   earth.add(occluder, grid)
@@ -230,7 +228,8 @@ function buildScene(renderer: WebGLRenderer, canvas: HTMLCanvasElement, colors: 
       occluder.geometry.dispose()
       markerGeometry.dispose()
       militaryGeometry.dispose()
-      for (const material of [gridMaterial, orbitMaterial, militaryOrbitMaterial, markerMaterial, militaryMarkerMaterial]) material.dispose()
+      for (const material of [gridMaterial, orbitMaterial, militaryOrbitMaterial, markerMaterial, militaryMarkerMaterial])
+        material.dispose()
       ;(occluder.material as Material).dispose()
       renderer.dispose()
       // dispose()만으로는 브라우저가 WebGL 맥락을 GC 때까지 쥐고 있어, 보기를 여닫을 때마다 쌓이지 않게 바로 돌려줍니다.

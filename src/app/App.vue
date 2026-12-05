@@ -89,9 +89,11 @@ function skipToContent(): void {
   font-weight: 600;
   transform: translateY(-200%);
 }
+
 .skip-link:focus {
   transform: translateY(0);
 }
+
 .main {
   /* 화면 코드를 받는 동안 푸터가 위로 올라왔다 밀려나지 않게 합니다 */
   min-height: 100svh;

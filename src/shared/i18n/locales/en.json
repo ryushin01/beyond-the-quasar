@@ -1,11 +1,53 @@
 {
   "brand": { "name": "Beyond the Quasar", "short": "BTQ" },
-  "a11y": { "skip": "Skip to content", "mapSummary": "{name} at {lat}, {lon}, altitude {alt} km. Showing {count} satellites. Choose satellites from the list on the left.", "skySummary": "Sky map for {site} at {time}. {sats} satellites and {targets} targets are above the horizon. The same information is in the target list.", "chartSummary": "Altitude of {name}. Peak {max} degrees at {time}." },
-  "banner": { "classification": "UNCLASSIFIED // OPEN SOURCE", "notice": "Simulation on public orbital data · Not connected to any satellite" },
-  "nav": { "main": "Main menu", "home": "Home", "control": "Control", "catalog": "Catalog", "observatory": "Observatory", "earth": "Earth from space", "event": "Event", "open": "Open menu", "close": "Close menu" },
-  "prefs": { "language": "Language", "toEnglish": "EN, Switch to English", "toKorean": "KO, 한국어로 전환", "themeLight": "Switch to light theme", "themeDark": "Switch to dark theme", "motionPause": "Pause motion", "motionPlay": "Play motion" },
-  "titles": { "home": "Beyond the Quasar — Satellite control and sky observation", "control": "Control · Beyond the Quasar", "catalog": "Catalog · Beyond the Quasar", "observatory": "Observatory · Beyond the Quasar", "earth": "Earth from Space · Beyond the Quasar", "event": "Event Horizon · Beyond the Quasar", "notFound": "Page not found · Beyond the Quasar" },
-  "descriptions": { "home": "Track and command satellites and observe tonight's sky with Beyond the Quasar", "control": "A simulated control console with ground tracks, telemetry and pass predictions from public orbital data", "catalog": "A catalog of military, navigation, weather and communications satellites filtered by mission, orbit and operator", "observatory": "Sunset, twilight, moon phase and tonight's target altitudes for your observing site", "earth": "Follow the gaze of Earth-observation satellites through six WebGL shader scenes", "event": "Upcoming full moons, solar terms and eclipses, and a black hole rendered in WebGL", "notFound": "The page you requested could not be found." },
+  "a11y": {
+    "skip": "Skip to content",
+    "mapSummary": "{name} at {lat}, {lon}, altitude {alt} km. Showing {count} satellites. Choose satellites from the list on the left.",
+    "skySummary": "Sky map for {site} at {time}. {sats} satellites and {targets} targets are above the horizon. The same information is in the target list.",
+    "chartSummary": "Altitude of {name}. Peak {max} degrees at {time}."
+  },
+  "banner": {
+    "classification": "UNCLASSIFIED // OPEN SOURCE",
+    "notice": "Simulation on public orbital data · Not connected to any satellite"
+  },
+  "nav": {
+    "main": "Main menu",
+    "home": "Home",
+    "control": "Control",
+    "catalog": "Catalog",
+    "observatory": "Observatory",
+    "earth": "Earth from space",
+    "event": "Event",
+    "open": "Open menu",
+    "close": "Close menu"
+  },
+  "prefs": {
+    "language": "Language",
+    "toEnglish": "EN, Switch to English",
+    "toKorean": "KO, 한국어로 전환",
+    "themeLight": "Switch to light theme",
+    "themeDark": "Switch to dark theme",
+    "motionPause": "Pause motion",
+    "motionPlay": "Play motion"
+  },
+  "titles": {
+    "home": "Beyond the Quasar — Satellite control and sky observation",
+    "control": "Control · Beyond the Quasar",
+    "catalog": "Catalog · Beyond the Quasar",
+    "observatory": "Observatory · Beyond the Quasar",
+    "earth": "Earth from Space · Beyond the Quasar",
+    "event": "Event Horizon · Beyond the Quasar",
+    "notFound": "Page not found · Beyond the Quasar"
+  },
+  "descriptions": {
+    "home": "Track and command satellites and observe tonight's sky with Beyond the Quasar",
+    "control": "A simulated control console with ground tracks, telemetry and pass predictions from public orbital data",
+    "catalog": "A catalog of military, navigation, weather and communications satellites filtered by mission, orbit and operator",
+    "observatory": "Sunset, twilight, moon phase and tonight's target altitudes for your observing site",
+    "earth": "Follow the gaze of Earth-observation satellites through six WebGL shader scenes",
+    "event": "Upcoming full moons, solar terms and eclipses, and a black hole rendered in WebGL",
+    "notFound": "The page you requested could not be found."
+  },
   "home": {
     "tagline": "Command the assets in orbit. Observe the light beyond them.",
     "scroll": "Scroll down",
@@ -54,20 +96,129 @@
     "axesStation": "Daejeon station",
     "axesNote": "Sub-satellite points from public TLEs"
   },
-  "categories": { "military": "Military", "navigation": "Navigation", "earth-observation": "Earth observation", "weather": "Weather", "communications": "Communications", "science": "Science", "crewed": "Crewed" },
-  "categoryCodes": { "military": "MIL", "navigation": "NAV", "earth-observation": "EO", "weather": "WX", "communications": "COM", "science": "SCI", "crewed": "CRW" },
-  "missions": { "milsatcom": "Military satcom", "missile-warning": "Missile warning", "isr": "Reconnaissance (per public sources)", "ssa": "Space situational awareness", "pnt": "Positioning, navigation, timing", "weather": "Weather observation", "imaging": "Earth imaging", "satcom": "Commercial comms", "science": "Science", "crewed": "Crewed station", "unspecified": "Undisclosed or unclassified mission" },
-  "missionCodes": { "milsatcom": "SATCOM", "missile-warning": "OPIR", "isr": "ISR", "ssa": "SSA", "pnt": "PNT", "weather": "METOC", "imaging": "IMINT", "satcom": "COMMS", "science": "SCI", "crewed": "HSF", "unspecified": "N/A" },
+  "categories": {
+    "military": "Military",
+    "navigation": "Navigation",
+    "earth-observation": "Earth observation",
+    "weather": "Weather",
+    "communications": "Communications",
+    "science": "Science",
+    "crewed": "Crewed"
+  },
+  "categoryCodes": {
+    "military": "MIL",
+    "navigation": "NAV",
+    "earth-observation": "EO",
+    "weather": "WX",
+    "communications": "COM",
+    "science": "SCI",
+    "crewed": "CRW"
+  },
+  "missions": {
+    "milsatcom": "Military satcom",
+    "missile-warning": "Missile warning",
+    "isr": "Reconnaissance (per public sources)",
+    "ssa": "Space situational awareness",
+    "pnt": "Positioning, navigation, timing",
+    "weather": "Weather observation",
+    "imaging": "Earth imaging",
+    "satcom": "Commercial comms",
+    "science": "Science",
+    "crewed": "Crewed station",
+    "unspecified": "Undisclosed or unclassified mission"
+  },
+  "missionCodes": {
+    "milsatcom": "SATCOM",
+    "missile-warning": "OPIR",
+    "isr": "ISR",
+    "ssa": "SSA",
+    "pnt": "PNT",
+    "weather": "METOC",
+    "imaging": "IMINT",
+    "satcom": "COMMS",
+    "science": "SCI",
+    "crewed": "HSF",
+    "unspecified": "N/A"
+  },
   "orbits": { "LEO": "Low Earth", "MEO": "Medium Earth", "GEO": "Geostationary", "HEO": "Highly elliptical" },
-  "owners": { "US": "United States", "ISS": "ISS partners", "FR": "France", "UK": "United Kingdom", "IT": "Italy", "GER": "Germany", "SKOR": "South Korea", "CA": "Canada", "IND": "India", "PRC": "China", "ITSO": "ITSO", "ESA": "ESA", "CIS": "Russia/CIS", "EUME": "EUMETSAT" },
-  "status": { "+": "Operational", "P": "Partially operational", "B": "Backup", "S": "Standby", "X": "Extended mission", "?": "Unknown", "unknown": "Unknown" },
+  "owners": {
+    "US": "United States",
+    "ISS": "ISS partners",
+    "FR": "France",
+    "UK": "United Kingdom",
+    "IT": "Italy",
+    "GER": "Germany",
+    "SKOR": "South Korea",
+    "CA": "Canada",
+    "IND": "India",
+    "PRC": "China",
+    "ITSO": "ITSO",
+    "ESA": "ESA",
+    "CIS": "Russia/CIS",
+    "EUME": "EUMETSAT"
+  },
+  "status": {
+    "+": "Operational",
+    "P": "Partially operational",
+    "B": "Backup",
+    "S": "Standby",
+    "X": "Extended mission",
+    "?": "Unknown",
+    "unknown": "Unknown"
+  },
   "watch": { "toggle": "Watch {name}" },
   "share": { "copy": "Copy link", "copied": "Link copied", "failed": "Could not copy. Please copy the address bar URL." },
-  "palette": { "open": "Search", "label": "Search satellites and screens", "placeholder": "Satellite name, NORAD ID, screen, site", "results": "Search results", "count": "{n} results · Up/Down to move, Enter to run", "empty": "No results.", "siteChanged": "Ground site changed to {site}", "kind": { "page": "Screen", "site": "Site" }},
-  "orbitMap": { "summary": "Orbit distribution chart. Showing {n} satellites; by orbit: {list}.", "axisInclination": "Inclination", "axisAltitude": "Mean altitude (km, log scale)", "geoBelt": "Geostationary 35,786 km", "leoLimit": "LEO limit 2,000 km", "hint": "Select a point to open details. With a keyboard, the plate view offers the same information." },
-  "orbitGlobe": { "summary": "3D orbits. {n} satellites shown ({mil} military), by orbit {list}. Each orbit is drawn once around in inertial coordinates with Earth radius 1.", "unsupported": "This browser cannot draw the 3D view. The orbit map view shows the same satellites.", "tools": "3D orbit controls", "rotateLeft": "Rotate left", "rotateRight": "Rotate right", "zoomIn": "Zoom in", "zoomOut": "Zoom out", "hint": "Drag to rotate, scroll or pinch to zoom. The buttons do the same; open satellite details from the plates view." },
-  "schedule": { "caption": "24-hour passes over {site} (min elevation 10°)", "next": "Next {time}", "inProgress": "Passing now", "none": "No passes", "count": "{n} passes", "hint": "Starred satellites appear here together." },
-  "filter": { "panelTitle": "Select your filters", "search": "Search satellites", "searchHint": "Name, NORAD ID, international designator", "category": "Class", "mission": "Mission", "orbit": "Orbit", "owner": "Operator", "dualUse": "Dual-use only", "dualUseTag": "Dual-use", "watched": "Watchlist only", "reset": "Reset filters", "result": "{n} shown", "empty": "No satellites match. Try fewer filters." },
+  "palette": {
+    "open": "Search",
+    "label": "Search satellites and screens",
+    "placeholder": "Satellite name, NORAD ID, screen, site",
+    "results": "Search results",
+    "count": "{n} results · Up/Down to move, Enter to run",
+    "empty": "No results.",
+    "siteChanged": "Ground site changed to {site}",
+    "kind": { "page": "Screen", "site": "Site" }
+  },
+  "orbitMap": {
+    "summary": "Orbit distribution chart. Showing {n} satellites; by orbit: {list}.",
+    "axisInclination": "Inclination",
+    "axisAltitude": "Mean altitude (km, log scale)",
+    "geoBelt": "Geostationary 35,786 km",
+    "leoLimit": "LEO limit 2,000 km",
+    "hint": "Select a point to open details. With a keyboard, the plate view offers the same information."
+  },
+  "orbitGlobe": {
+    "summary": "3D orbits. {n} satellites shown ({mil} military), by orbit {list}. Each orbit is drawn once around in inertial coordinates with Earth radius 1.",
+    "unsupported": "This browser cannot draw the 3D view. The orbit map view shows the same satellites.",
+    "tools": "3D orbit controls",
+    "rotateLeft": "Rotate left",
+    "rotateRight": "Rotate right",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "hint": "Drag to rotate, scroll or pinch to zoom. The buttons do the same; open satellite details from the plates view."
+  },
+  "schedule": {
+    "caption": "24-hour passes over {site} (min elevation 10°)",
+    "next": "Next {time}",
+    "inProgress": "Passing now",
+    "none": "No passes",
+    "count": "{n} passes",
+    "hint": "Starred satellites appear here together."
+  },
+  "filter": {
+    "panelTitle": "Select your filters",
+    "search": "Search satellites",
+    "searchHint": "Name, NORAD ID, international designator",
+    "category": "Class",
+    "mission": "Mission",
+    "orbit": "Orbit",
+    "owner": "Operator",
+    "dualUse": "Dual-use only",
+    "dualUseTag": "Dual-use",
+    "watched": "Watchlist only",
+    "reset": "Reset filters",
+    "result": "{n} shown",
+    "empty": "No satellites match. Try fewer filters."
+  },
   "control": {
     "title": "Satellite control",
     "roster": "Satellite list",
@@ -111,10 +262,39 @@
     "retry": "Try again",
     "loading": "Loading satellite data."
   },
-  "time": { "controls": "Mission clock", "rate": "Rate", "pause": "Pause clock", "play": "Run clock", "live": "Return to live", "isLive": "Live", "simulated": "Simulated" },
-  "passes": { "caption": "Passes within 24 hours from {site} (min. elevation 10°)", "aos": "Start", "los": "End", "duration": "Length", "max": "Peak elevation", "none": "No pass over this site within 24 hours.", "geostationary": "A geostationary satellite stays almost fixed in the sky from a ground site.", "visible": "naked eye", "visibleNote": "Naked eye: the satellite is sunlit and the sky is dark at its highest point" },
-  "overflight": { "caption": "Satellites above 5° elevation over {site}", "total": "{n} overhead", "military": "{n} military", "name": "Satellite", "azel": "Az / El", "none": "No satellites overhead right now." },
-  "proximity": { "caption": "Closest satellites to {name} (straight-line distance now)", "distance": "Distance", "note": "Reference value from public TLEs. Not suitable for collision assessment." },
+  "time": {
+    "controls": "Mission clock",
+    "rate": "Rate",
+    "pause": "Pause clock",
+    "play": "Run clock",
+    "live": "Return to live",
+    "isLive": "Live",
+    "simulated": "Simulated"
+  },
+  "passes": {
+    "caption": "Passes within 24 hours from {site} (min. elevation 10°)",
+    "aos": "Start",
+    "los": "End",
+    "duration": "Length",
+    "max": "Peak elevation",
+    "none": "No pass over this site within 24 hours.",
+    "geostationary": "A geostationary satellite stays almost fixed in the sky from a ground site.",
+    "visible": "naked eye",
+    "visibleNote": "Naked eye: the satellite is sunlit and the sky is dark at its highest point"
+  },
+  "overflight": {
+    "caption": "Satellites above 5° elevation over {site}",
+    "total": "{n} overhead",
+    "military": "{n} military",
+    "name": "Satellite",
+    "azel": "Az / El",
+    "none": "No satellites overhead right now."
+  },
+  "proximity": {
+    "caption": "Closest satellites to {name} (straight-line distance now)",
+    "distance": "Distance",
+    "note": "Reference value from public TLEs. Not suitable for collision assessment."
+  },
   "uplink": {
     "title": "Simulated commanding",
     "notice": "Training simulation. Nothing is transmitted to a real satellite.",
@@ -192,7 +372,33 @@
     "sky": "Sky map",
     "skyTime": "Observing time",
     "skyTimeValue": "{n} h from now",
-    "now": "Now", "pinnedStart": "Chosen time", "pinnedValue": "{n} h after the chosen time", "pinnedNotice": "Showing the sky at {time}.", "pinnedReset": "Back to the sky now", "eclipse": {"title": "Eclipse", "eyepieceSolar": "Telescope view: the Moon crossing the Sun", "eyepieceLunar": "Telescope view: Earth's shadow on the Moon", "fov": "Field {n}°", "altitude": "Altitude", "belowHorizon": "Below the horizon", "visibility": {"visible": "Visible from this site", "partlyVisible": "Partly visible from this site", "notVisible": "Not visible from this site"}, "start": "Begins", "peak": "Peak", "end": "Ends", "peakAltitude": "Altitude at peak", "obscuration": "Obscuration", "slider": "Time around peak", "atPeak": "Peak", "beforePeak": "{span} before peak", "afterPeak": "{span} after peak"},
+    "now": "Now",
+    "pinnedStart": "Chosen time",
+    "pinnedValue": "{n} h after the chosen time",
+    "pinnedNotice": "Showing the sky at {time}.",
+    "pinnedReset": "Back to the sky now",
+    "eclipse": {
+      "title": "Eclipse",
+      "eyepieceSolar": "Telescope view: the Moon crossing the Sun",
+      "eyepieceLunar": "Telescope view: Earth's shadow on the Moon",
+      "fov": "Field {n}°",
+      "altitude": "Altitude",
+      "belowHorizon": "Below the horizon",
+      "visibility": {
+        "visible": "Visible from this site",
+        "partlyVisible": "Partly visible from this site",
+        "notVisible": "Not visible from this site"
+      },
+      "start": "Begins",
+      "peak": "Peak",
+      "end": "Ends",
+      "peakAltitude": "Altitude at peak",
+      "obscuration": "Obscuration",
+      "slider": "Time around peak",
+      "atPeak": "Peak",
+      "beforePeak": "{span} before peak",
+      "afterPeak": "{span} after peak"
+    },
     "targets": "Targets",
     "kindAll": "All",
     "altitudeNow": "Altitude now {n}°",
@@ -206,7 +412,16 @@
     "showSatellites": "Show satellites"
   },
   "kinds": { "quasar": "Quasar", "galaxy": "Galaxy", "nebula": "Nebula", "cluster": "Cluster" },
-  "moonPhases": { "new": "New moon", "waxingCrescent": "Waxing crescent", "firstQuarter": "First quarter", "waxingGibbous": "Waxing gibbous", "full": "Full moon", "waningGibbous": "Waning gibbous", "lastQuarter": "Last quarter", "waningCrescent": "Waning crescent" },
+  "moonPhases": {
+    "new": "New moon",
+    "waxingCrescent": "Waxing crescent",
+    "firstQuarter": "First quarter",
+    "waxingGibbous": "Waxing gibbous",
+    "full": "Full moon",
+    "waningGibbous": "Waning gibbous",
+    "lastQuarter": "Last quarter",
+    "waningCrescent": "Waning crescent"
+  },
   "log": {
     "title": "Observing log",
     "target": "Target",
@@ -218,14 +433,182 @@
     "remove": "Delete entry for {name}",
     "saved": "Entry saved.",
     "exportCsv": "Export CSV",
-    "csv": {"time": "Logged at (UTC)", "target": "Target", "site": "Site", "seeing": "Seeing (1–5)", "note": "Note"}
+    "csv": { "time": "Logged at (UTC)", "target": "Target", "site": "Site", "seeing": "Seeing (1–5)", "note": "Note" }
   },
-  "sites": { "daejeon": "Daejeon", "seoul": "Seoul", "bohyeonsan": "Bohyeonsan", "svalbard": "Svalbard", "maunakea": "Maunakea", "atacama": "Atacama", "here": "My location", "hereError": "Could not get your location, so the previous site is kept. Check the browser's location permission.", "hereUnsupported": "This browser does not share location; pick a ground station instead." },
+  "sites": {
+    "daejeon": "Daejeon",
+    "seoul": "Seoul",
+    "bohyeonsan": "Bohyeonsan",
+    "svalbard": "Svalbard",
+    "maunakea": "Maunakea",
+    "atacama": "Atacama",
+    "here": "My location",
+    "hereError": "Could not get your location, so the previous site is kept. Check the browser's location permission.",
+    "hereUnsupported": "This browser does not share location; pick a ground station instead."
+  },
   "notFound": { "code": "404", "title": "This page has left its orbit", "back": "Back to home" },
-  "sky": {"eyebrow": "Live constellations", "title": "The sky above, right now", "hint": "Drag left or right to look around.", "summary": "Constellation map above {site}. At {time}, {count} constellations are above the horizon: {names}.", "explain": "What am I seeing?", "panelBody": "This is the sky computed for the selected ground site at this moment, shown even in daytime. Constellation lines, named stars, the Moon and planets are calculated; the faint background stars are decorative.", "panelCount": "{count} constellations above the horizon", "nextEvent": "Next sky event"},
-  "earth": {"chaptersLabel": "Earth view sections", "chapters": {"orbit": "Orbit", "observe": "Observe", "network": "Network", "precision": "Precision", "purpose": "Purpose", "legacy": "Legacy"}, "orbit": {"titleA": "We look down", "titleB": "on Earth from space", "body": "From the International Space Station at 400 km to weather satellites in geostationary orbit at 36,000 km, countless orbits watch the same planet from different heights.", "cta": "Open satellite control"}, "observe": {"titleA": "Reading rivers and clouds", "titleB": "every single day", "body": "Observation satellites pass over the same ground on a fixed cycle. Overlay yesterday's image on today's and rivers, coastlines and forests reveal how they change.", "cta": "Browse the catalog"}, "network": {"titleA": "Thousands of eyes", "titleB": "watching together", "body": "Communication, navigation and weather satellites exchange signals from different orbits. Where one satellite misses, the next one picks up."}, "precision": {"titleA": "To see what", "titleB": "was never visible", "body": "Infrared reads the heat of the night and radar sees the ground beneath the clouds. Each sensor measures the same Earth more precisely in its own light.", "cta": "Open the observatory"}, "purpose": {"titleA": "Recording a planet", "titleB": "that keeps changing", "body": "Sea-ice extent, wildfire smoke, city lights. Decades of observations made to the same standard become evidence of a changing climate."}, "legacy": {"titleA": "And draw", "titleB": "tomorrow's map", "body": "Data gathered in orbit becomes the next generation's map. The scenes on this page are calculated renderings, not photographs.", "cta": "Back to satellite control"}, "bar": {"motionOn": "Motion on", "motionOff": "Motion off", "scroll": "Scroll to explore", "next": "Next", "prev": "Prev.", "connect": "Open control", "site": "beyond-the-quasar-ryushin01.vercel.app"}},
-  "event": {"chaptersLabel": "Event sections", "chapters": {"signal": "Signal", "calendar": "Calendar", "horizon": "Horizon", "return": "Return"}, "signal": {"eyebrow": "Event 01 — Event Horizon", "titleA": "A night at the", "titleB": "event horizon", "body": "Mark the sky's next events by calculation, then descend to the edge light cannot return from.", "cta": "See the calendar"}, "calendar": {"eyebrow": "Calendar", "titleA": "The next four", "titleB": "skies", "note": "These are astronomical phenomena calculated with astronomy-engine, not organised events. Times are UTC at peak; eclipses may not be visible from your location.", "today": "Today", "viewSky": "See that night's sky"}, "names": {"fullMoon": "Full Moon", "season": "Season", "lunarEclipse": "Lunar eclipse", "solarEclipse": "Solar eclipse"}, "kinds": {"fullMoon": "Next full moon", "marchEquinox": "March equinox", "juneSolstice": "June solstice", "septemberEquinox": "September equinox", "decemberSolstice": "December solstice", "penumbral": "Penumbral", "partial": "Partial", "total": "Total", "annular": "Annular"}, "horizon": {"eyebrow": "Horizon", "kicker": "Where escape velocity reaches light speed", "titleA": "Where light", "titleB": "stops returning", "factsLabel": "Known black holes", "facts": [{"name": "Sagittarius A*", "value": "About 4 million solar masses", "detail": "Centre of our galaxy, about 27,000 light-years away"}, {"name": "M87*", "value": "About 6.5 billion solar masses", "detail": "First shadow released by the Event Horizon Telescope in 2019, about 55 million light-years away"}, {"name": "Gaia BH1", "value": "About 10 solar masses", "detail": "Among the nearest confirmed black holes, about 1,560 light-years away"}], "render": "This image approximates light paths around a Schwarzschild black hole in real time. The disc's colour and texture are artistic."}, "return": {"eyebrow": "Return", "titleA": "Follow the light", "titleB": "back to orbit", "toObservatory": "To the observatory", "toControl": "To satellite control"}, "scroll": "Scroll down", "simulation": "Calculated simulation"},
-  "histoire": {"landmark": "Developer docs", "open": "Open the Histoire component docs", "label": "Histoire"},
-  "hazards": {"title": "Space hazards", "lead": "Space weather that affects satellites and observing, and asteroids passing close to Earth. Public data shown as is; this is not an alert service.", "weather": "Space weather", "loading": "Loading data.", "offline": "Showing offline data · NOAA snapshot from {date}", "loadError": "Could not load space weather.", "neoLoadError": "Could not load close approach data.", "retry": "Retry", "scales": {"g": "Geomagnetic storm", "s": "Solar radiation storm", "r": "Radio blackout"}, "levels": {"0": "none", "1": "minor", "2": "moderate", "3": "strong", "4": "severe", "5": "extreme"}, "forecastG": "3-day forecast peak G{n}", "forecastS": "S1+ today {n}%", "forecastR": "R1–2 today {minor}% · R3+ {major}%", "kp": "Kp index", "kpNote": "As of {time} · past 24 h", "neo": "Near-Earth asteroid approaches", "neoCaption": "Asteroids passing within 0.05 AU (about 19 lunar distances) of Earth in the next 60 days · data of {date}", "neoPastCaption": "Past approaches · the data of {date} has no upcoming approaches, so the most recent ones are shown", "neoNone": "No upcoming approaches within 0.05 AU (data of {date}).", "table": "Near-Earth asteroid approach table", "date": "Date (UTC)", "name": "Name", "distance": "Distance", "velocity": "Relative speed", "size": "Estimated size", "ld": "{n} LD", "closer": "closer than the Moon"},
-  "exportPasses": {"button": "Download calendar (.ics) · {n} passes", "title": "{name} pass · max {max}°", "description": "Rises at {aos}° · highest at {peak} · sets at {los}°. Reference values computed from public TLEs."}
+  "sky": {
+    "eyebrow": "Live constellations",
+    "title": "The sky above, right now",
+    "hint": "Drag left or right to look around.",
+    "summary": "Constellation map above {site}. At {time}, {count} constellations are above the horizon: {names}.",
+    "explain": "What am I seeing?",
+    "panelBody": "This is the sky computed for the selected ground site at this moment, shown even in daytime. Constellation lines, named stars, the Moon and planets are calculated; the faint background stars are decorative.",
+    "panelCount": "{count} constellations above the horizon",
+    "nextEvent": "Next sky event"
+  },
+  "earth": {
+    "chaptersLabel": "Earth view sections",
+    "chapters": {
+      "orbit": "Orbit",
+      "observe": "Observe",
+      "network": "Network",
+      "precision": "Precision",
+      "purpose": "Purpose",
+      "legacy": "Legacy"
+    },
+    "orbit": {
+      "titleA": "We look down",
+      "titleB": "on Earth from space",
+      "body": "From the International Space Station at 400 km to weather satellites in geostationary orbit at 36,000 km, countless orbits watch the same planet from different heights.",
+      "cta": "Open satellite control"
+    },
+    "observe": {
+      "titleA": "Reading rivers and clouds",
+      "titleB": "every single day",
+      "body": "Observation satellites pass over the same ground on a fixed cycle. Overlay yesterday's image on today's and rivers, coastlines and forests reveal how they change.",
+      "cta": "Browse the catalog"
+    },
+    "network": {
+      "titleA": "Thousands of eyes",
+      "titleB": "watching together",
+      "body": "Communication, navigation and weather satellites exchange signals from different orbits. Where one satellite misses, the next one picks up."
+    },
+    "precision": {
+      "titleA": "To see what",
+      "titleB": "was never visible",
+      "body": "Infrared reads the heat of the night and radar sees the ground beneath the clouds. Each sensor measures the same Earth more precisely in its own light.",
+      "cta": "Open the observatory"
+    },
+    "purpose": {
+      "titleA": "Recording a planet",
+      "titleB": "that keeps changing",
+      "body": "Sea-ice extent, wildfire smoke, city lights. Decades of observations made to the same standard become evidence of a changing climate."
+    },
+    "legacy": {
+      "titleA": "And draw",
+      "titleB": "tomorrow's map",
+      "body": "Data gathered in orbit becomes the next generation's map. The scenes on this page are calculated renderings, not photographs.",
+      "cta": "Back to satellite control"
+    },
+    "bar": {
+      "motionOn": "Motion on",
+      "motionOff": "Motion off",
+      "scroll": "Scroll to explore",
+      "next": "Next",
+      "prev": "Prev.",
+      "connect": "Open control",
+      "site": "beyond-the-quasar-ryushin01.vercel.app"
+    }
+  },
+  "event": {
+    "chaptersLabel": "Event sections",
+    "chapters": { "signal": "Signal", "calendar": "Calendar", "horizon": "Horizon", "return": "Return" },
+    "signal": {
+      "eyebrow": "Event 01 — Event Horizon",
+      "titleA": "A night at the",
+      "titleB": "event horizon",
+      "body": "Mark the sky's next events by calculation, then descend to the edge light cannot return from.",
+      "cta": "See the calendar"
+    },
+    "calendar": {
+      "eyebrow": "Calendar",
+      "titleA": "The next four",
+      "titleB": "skies",
+      "note": "These are astronomical phenomena calculated with astronomy-engine, not organised events. Times are UTC at peak; eclipses may not be visible from your location.",
+      "today": "Today",
+      "viewSky": "See that night's sky"
+    },
+    "names": { "fullMoon": "Full Moon", "season": "Season", "lunarEclipse": "Lunar eclipse", "solarEclipse": "Solar eclipse" },
+    "kinds": {
+      "fullMoon": "Next full moon",
+      "marchEquinox": "March equinox",
+      "juneSolstice": "June solstice",
+      "septemberEquinox": "September equinox",
+      "decemberSolstice": "December solstice",
+      "penumbral": "Penumbral",
+      "partial": "Partial",
+      "total": "Total",
+      "annular": "Annular"
+    },
+    "horizon": {
+      "eyebrow": "Horizon",
+      "kicker": "Where escape velocity reaches light speed",
+      "titleA": "Where light",
+      "titleB": "stops returning",
+      "factsLabel": "Known black holes",
+      "facts": [
+        {
+          "name": "Sagittarius A*",
+          "value": "About 4 million solar masses",
+          "detail": "Centre of our galaxy, about 27,000 light-years away"
+        },
+        {
+          "name": "M87*",
+          "value": "About 6.5 billion solar masses",
+          "detail": "First shadow released by the Event Horizon Telescope in 2019, about 55 million light-years away"
+        },
+        {
+          "name": "Gaia BH1",
+          "value": "About 10 solar masses",
+          "detail": "Among the nearest confirmed black holes, about 1,560 light-years away"
+        }
+      ],
+      "render": "This image approximates light paths around a Schwarzschild black hole in real time. The disc's colour and texture are artistic."
+    },
+    "return": {
+      "eyebrow": "Return",
+      "titleA": "Follow the light",
+      "titleB": "back to orbit",
+      "toObservatory": "To the observatory",
+      "toControl": "To satellite control"
+    },
+    "scroll": "Scroll down",
+    "simulation": "Calculated simulation"
+  },
+  "histoire": { "landmark": "Developer docs", "open": "Open the Histoire component docs", "label": "Histoire" },
+  "hazards": {
+    "title": "Space hazards",
+    "lead": "Space weather that affects satellites and observing, and asteroids passing close to Earth. Public data shown as is; this is not an alert service.",
+    "weather": "Space weather",
+    "loading": "Loading data.",
+    "offline": "Showing offline data · NOAA snapshot from {date}",
+    "loadError": "Could not load space weather.",
+    "neoLoadError": "Could not load close approach data.",
+    "retry": "Retry",
+    "scales": { "g": "Geomagnetic storm", "s": "Solar radiation storm", "r": "Radio blackout" },
+    "levels": { "0": "none", "1": "minor", "2": "moderate", "3": "strong", "4": "severe", "5": "extreme" },
+    "forecastG": "3-day forecast peak G{n}",
+    "forecastS": "S1+ today {n}%",
+    "forecastR": "R1–2 today {minor}% · R3+ {major}%",
+    "kp": "Kp index",
+    "kpNote": "As of {time} · past 24 h",
+    "neo": "Near-Earth asteroid approaches",
+    "neoCaption": "Asteroids passing within 0.05 AU (about 19 lunar distances) of Earth in the next 60 days · data of {date}",
+    "neoPastCaption": "Past approaches · the data of {date} has no upcoming approaches, so the most recent ones are shown",
+    "neoNone": "No upcoming approaches within 0.05 AU (data of {date}).",
+    "table": "Near-Earth asteroid approach table",
+    "date": "Date (UTC)",
+    "name": "Name",
+    "distance": "Distance",
+    "velocity": "Relative speed",
+    "size": "Estimated size",
+    "ld": "{n} LD",
+    "closer": "closer than the Moon"
+  },
+  "exportPasses": {
+    "button": "Download calendar (.ics) · {n} passes",
+    "title": "{name} pass · max {max}°",
+    "description": "Rises at {aos}° · highest at {peak} · sets at {los}°. Reference values computed from public TLEs."
+  }
 }

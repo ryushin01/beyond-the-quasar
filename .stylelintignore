@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.histoire/
+coverage/
+playwright-report/
+test-results/
+.lighthouseci/
+.vercel/
+# 글꼴 조각 생성기(bun run fonts)가 만드는 파일
+src/app/styles/fonts/
+public/fonts/
