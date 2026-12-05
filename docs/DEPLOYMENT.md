@@ -4,22 +4,22 @@
 
 ## 환경
 
-| 환경     | 주소                                                                               | 배포 방식                                                                                |
-| -------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| 운영     | https://beyond-the-quasar-ryushin01.vercel.app/ (Histoire: `/histoire/index.html`) | Vercel 프로젝트 `beyond-the-quasar`, `main` 병합마다 `bun run build:site`(`vercel.json`) |
-| 미리보기 | 없음                                                                               | PR 미리보기는 끔(`vercel.json`의 `git.deploymentEnabled`: `main`만 true)                 |
-| 로컬     | http://localhost:5173(`bun run dev`), http://localhost:4173(`bun run preview`)     | -                                                                                        |
+| 환경     | 주소                                                                              | 배포 방식                                                                                                                              |
+| -------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| 운영     | https://beyond-the-quasar-ryushin01.pages.dev/ (Histoire: `/histoire/index.html`) | Cloudflare Pages 프로젝트 `beyond-the-quasar-ryushin01`, `main` 병합마다 `deploy.yml`이 `bun run build:site` → `wrangler pages deploy` |
+| 미리보기 | 없음                                                                              | PR 미리보기는 없음(배포 워크플로가 `main`에서만 돎)                                                                                    |
+| 로컬     | http://localhost:5173(`bun run dev`), http://localhost:4173(`bun run preview`)    | -                                                                                                                                      |
 
 - 설치는 `bun install --frozen-lockfile`, 결과 폴더는 `dist`입니다.
 - 환경 변수는 `VITE_SENTRY_DSN`(선택, 공개돼도 되는 값), `VITE_HISTOIRE_URL`(선택), 빌드용 `HISTOIRE_BASE`뿐입니다. 비밀값은 없습니다.
 - 주간 스냅샷 커밋(`refresh-tle.yml`, 월요일)도 `main`에 올라가 같은 경로로 배포됩니다([INTEGRATION.md](INTEGRATION.md)).
-- Vercel Hobby는 계정 전체 하루 100회 배포 한도가 있어 푸시를 모읍니다.
+- 2026-12-06 Vercel(Hobby) 팀이 무료 사용량 초과로 멈춰 Cloudflare Pages로 옮겼습니다. 응답 헤더는 `public/_headers`, 시크릿은 `CLOUDFLARE_API_TOKEN`(Pages 편집 권한만)·`CLOUDFLARE_ACCOUNT_ID`입니다. 시크릿이 없거나 Actions가 막히면 이 Mac에서 `bun run build:site && bunx wrangler pages deploy dist --project-name beyond-the-quasar-ryushin01 --branch main`으로 올립니다.
 
 ## 배포 전 점검
 
 - [ ] `bun run check`를 통과했습니다(CI도 같은 단계로 돌고 PR이 통과해야 병합).
-- [ ] 새 화면은 `scripts/route-html.mjs`의 `PAGES`와 `vercel.json` rewrite에 넣었습니다.
-- [ ] 외부 주소를 더했다면 `vercel.json`의 CSP에도 넣었습니다(E2E `security.spec.ts`가 확인).
+- [ ] 새 화면은 `scripts/route-html.mjs`의 `PAGES`에 넣었습니다.
+- [ ] 외부 주소를 더했다면 `public/_headers`의 CSP에도 넣었습니다(E2E `security.spec.ts`가 확인).
 - [ ] 번들 예산(JS 540 kB, CSS 140 kB)과 Lighthouse 기준을 바꾸지 않았습니다.
 - [ ] 버전·`CHANGELOG.md`·README 배지가 맞습니다.
 
@@ -30,6 +30,6 @@
 
 ## 되돌리기
 
-1. Vercel 대시보드에서 직전 정상 배포를 프로덕션으로 되돌립니다.
+1. Cloudflare 대시보드(Workers & Pages → `beyond-the-quasar-ryushin01` → Deployments)에서 직전 정상 배포를 Rollback으로 되돌립니다.
 2. 코드로 되돌릴 때는 문제 커밋을 `git revert`한 PR을 만들어 병합합니다. 새 병합이 새 배포를 만듭니다.
 3. 스냅샷 갱신 커밋이 문제라면 `public/data/`의 세 파일을 직전 커밋으로 되돌립니다.

@@ -1,16 +1,16 @@
 # 운영 런북
 
-운영은 Vercel의 정적 사이트(https://beyond-the-quasar-ryushin01.vercel.app/)입니다. 서버·DB가 없어 운영 문제는 배포 실패, 스냅샷 갱신 실패, 배포 직후 옛 화면, 외부 자료(NOAA) 장애로 한정됩니다.
+운영은 Cloudflare Pages의 정적 사이트(https://beyond-the-quasar-ryushin01.pages.dev/)입니다. 서버·DB가 없어 운영 문제는 배포 실패, 스냅샷 갱신 실패, 배포 직후 옛 화면, 외부 자료(NOAA) 장애로 한정됩니다.
 
 ## 확인할 곳
 
-| 무엇                  | 어디서                                                                   |
-| --------------------- | ------------------------------------------------------------------------ |
-| 배포 상태             | Vercel 프로젝트 `beyond-the-quasar`의 배포 목록(병합 커밋 기준 READY)    |
-| 운영 응답             | `curl -I https://beyond-the-quasar-ryushin01.vercel.app/`와 각 화면 주소 |
-| CI·스냅샷 워크플로    | `gh run list`(CI, **Refresh TLE**), `gh pr checks`                       |
-| 스냅샷 갱신 실패 알림 | 저장소 이슈(`refresh-tle.yml`이 같은 제목의 열린 이슈에 댓글로 알림)     |
-| 브라우저 오류         | Sentry(`VITE_SENTRY_DSN`을 빌드에 넣었을 때만)                           |
+| 무엇                  | 어디서                                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------------------ |
+| 배포 상태             | `gh run list -w deploy.yml`과 Cloudflare Pages `beyond-the-quasar-ryushin01` 배포 목록(병합 커밋 기준) |
+| 운영 응답             | `curl -I https://beyond-the-quasar-ryushin01.pages.dev/`와 각 화면 주소                                |
+| CI·스냅샷 워크플로    | `gh run list`(CI, **Refresh TLE**), `gh pr checks`                                                     |
+| 스냅샷 갱신 실패 알림 | 저장소 이슈(`refresh-tle.yml`이 같은 제목의 열린 이슈에 댓글로 알림)                                   |
+| 브라우저 오류         | Sentry(`VITE_SENTRY_DSN`을 빌드에 넣었을 때만)                                                         |
 
 ## 심각도
 
@@ -41,7 +41,7 @@
 
 ### 새 외부 주소가 CSP에 막힘
 
-- 콘솔에 CSP 위반이 보이면 `vercel.json`의 `connect-src` 등에 그 주소를 넣고 E2E `security.spec.ts`를 통과시킵니다.
+- 콘솔에 CSP 위반이 보이면 `public/_headers`의 `connect-src` 등에 그 주소를 넣고 E2E `security.spec.ts`를 통과시킵니다.
 
 ### 시각 회귀 테스트가 CI에서만 실패
 

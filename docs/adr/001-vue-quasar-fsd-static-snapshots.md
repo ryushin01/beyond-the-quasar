@@ -14,7 +14,7 @@
 
 ## 3. 결정
 
-- Vue 3.5 + Quasar 2 + Vite 7 정적 앱(Vercel 배포), 상태는 Pinia·TanStack Query, 스타일은 UnoCSS, 3D는 three.js, 궤도 계산은 satellite.js·Astronomy Engine.
+- Vue 3.5 + Quasar 2 + Vite 7 정적 앱(Vercel 배포, 2026-12-06부터 Cloudflare Pages), 상태는 Pinia·TanStack Query, 스타일은 UnoCSS, 3D는 three.js, 궤도 계산은 satellite.js·Astronomy Engine.
 - 궤도(TLE)·근지구 소행성은 `public/data/`의 스냅샷만 읽고, `refresh-tle.yml`이 매주 월요일 받아 검사한 뒤 커밋합니다. 실행 중 외부 요청은 우주 기상(NOAA SWPC)뿐이며 실패하면 스냅샷으로 대신합니다.
 - Feature-Sliced Design(`app → pages → widgets → features → entities → shared`)으로 나눕니다.
 - 코드 검사는 oxlint, Vue 템플릿 접근성은 ESLint(`eslint-plugin-vuejs-accessibility`)가 맡습니다.

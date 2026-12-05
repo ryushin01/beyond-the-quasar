@@ -3,13 +3,16 @@ import { join } from 'node:path'
 
 import { expect, test } from '@playwright/test'
 
-// 운영(Vercel)과 같은 보안 헤더를 로컬 미리보기 응답에 입혀, 화면을 돌며 CSP 위반이 없는지 확인합니다.
-// 헤더는 vercel.json에서 읽으므로 규칙을 바꾸면 이 테스트가 바로 그 규칙으로 검사합니다.
-const vercel = JSON.parse(readFileSync(join(process.cwd(), 'vercel.json'), 'utf8')) as {
-  headers: { source: string; headers: { key: string; value: string }[] }[]
-}
-const appHeaders = vercel.headers.find((rule) => rule.headers.some((header) => header.key === 'Content-Security-Policy'))!
-const csp = appHeaders.headers.find((header) => header.key === 'Content-Security-Policy')!.value
+// 운영(Cloudflare Pages)과 같은 보안 헤더를 로컬 미리보기 응답에 입혀, 화면을 돌며 CSP 위반이 없는지 확인합니다.
+// 헤더는 public/_headers의 `/*` 규칙에서 읽으므로 규칙을 바꾸면 이 테스트가 바로 그 규칙으로 검사합니다.
+const headersFile = readFileSync(join(process.cwd(), 'public/_headers'), 'utf8')
+const allPaths = headersFile.split(/\n(?=\S)/).find((block) => block.startsWith('/*'))!
+const csp = allPaths
+  .split('\n')
+  .map((line) => line.trim())
+  .find((line) => line.startsWith('Content-Security-Policy:'))!
+  .slice('Content-Security-Policy:'.length)
+  .trim()
 
 test.use({ locale: 'ko-KR' })
 
@@ -61,8 +64,16 @@ test('운영 CSP에서 화면과 주요 조작이 위반 없이 동작한다', a
 })
 
 test('보안 헤더 규칙: 앱에는 CSP·Permissions-Policy, Histoire 문서는 제외', () => {
-  expect(appHeaders.source).toBe('/((?!histoire/).*)')
+  const block = (path: string) =>
+    headersFile
+      .split(/\n(?=\S)/)
+      .find((b) => b.startsWith(`${path}\n`))!
+      .split('\n')
+      .slice(1)
+      .map((line) => line.trim())
+      .filter(Boolean)
   expect(csp).toContain("script-src 'self'")
   expect(csp).toContain("frame-ancestors 'none'")
-  expect(appHeaders.headers.find((header) => header.key === 'Permissions-Policy')?.value).toContain('geolocation=(self)')
+  expect(allPaths).toContain('Permissions-Policy: camera=(), microphone=(), geolocation=(self)')
+  expect(block('/histoire/*')).toEqual(['! Content-Security-Policy', '! Permissions-Policy', '! Cross-Origin-Opener-Policy'])
 })

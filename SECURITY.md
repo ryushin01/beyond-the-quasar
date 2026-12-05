@@ -23,7 +23,7 @@ Beyond the Quasar는 로그인·서버·사용자 데이터가 없는 공개 데
 
 ## 보안 헤더와 CSP
 
-`vercel.json`이 설정합니다(E2E `security.spec.ts`가 CSP 위반이 없는지 확인).
+`public/_headers`(Cloudflare Pages)가 설정합니다(E2E `security.spec.ts`가 CSP 위반이 없는지 확인).
 
 - 모든 응답: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`.
 - 앱 화면(Histoire 문서 제외): `Content-Security-Policy`(`default-src 'self'`, 스크립트는 같은 출처만, `connect-src`는 NOAA SWPC와 Sentry 수집 주소만, `object-src 'none'`, `frame-ancestors 'none'` 등), `Permissions-Policy`(카메라·마이크·결제·USB 막음, 위치는 이 사이트만), `Cross-Origin-Opener-Policy: same-origin`.

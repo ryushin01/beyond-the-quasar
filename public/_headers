@@ -1,0 +1,17 @@
+# Cloudflare Pages 응답 헤더(빌드하면 dist/_headers로 복사됨). 옛 vercel.json의 headers를 옮김.
+# 앱 화면에는 CSP·Permissions-Policy·COOP를 붙이고, Histoire 문서(/histoire/*)에서는 뗍니다(! 줄).
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://services.swpc.noaa.gov https://*.ingest.sentry.io https://*.ingest.us.sentry.io https://*.ingest.de.sentry.io; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+
+/histoire/*
+  ! Content-Security-Policy
+  ! Permissions-Policy
+  ! Cross-Origin-Opener-Policy
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

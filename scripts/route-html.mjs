@@ -5,7 +5,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-export const SITE_URL = 'https://beyond-the-quasar-ryushin01.vercel.app'
+export const SITE_URL = 'https://beyond-the-quasar-ryushin01.pages.dev'
 
 /** 화면 주소와 i18n 키(titles·descriptions). src/shared/config/routes.ts의 ROUTES와 같아야 합니다(테스트로 확인). */
 export const PAGES = [
@@ -65,7 +65,7 @@ async function main() {
     await mkdir(path.join(dist, page.path), { recursive: true })
     await writeFile(path.join(dist, page.path, 'index.html'), out)
   }
-  // 없는 주소는 Vercel이 404.html을 404 상태로 돌려줍니다. 앱은 그대로 떠서 '페이지를 찾을 수 없음' 화면을 그립니다.
+  // 없는 주소는 Cloudflare Pages가 404.html을 404 상태로 돌려줍니다. 앱은 그대로 떠서 '페이지를 찾을 수 없음' 화면을 그립니다.
   await writeFile(
     path.join(dist, '404.html'),
     routeHtml(html, {

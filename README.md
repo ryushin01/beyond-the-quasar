@@ -1,12 +1,12 @@
 # 🔵 Beyond the Quasar
 
 [![CI](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.5.3-1a3fe0)
+![version](https://img.shields.io/badge/version-1.5.4-1a3fe0)
 ![Histoire](https://img.shields.io/badge/Histoire-1.0_beta-34D399)
 
 군사·항법·기상·통신 위성을 추적하고 오늘 밤의 하늘을 관측하는 위성 관제·천체 관측 웹 앱입니다.
 
-**[데모 바로 보기](https://beyond-the-quasar-ryushin01.vercel.app/)**
+**[데모 바로 보기](https://beyond-the-quasar-ryushin01.pages.dev/)**
 
 > **프로젝트 상태:** 공개 데이터로 동작하는 **포트폴리오용 시뮬레이션**입니다. 실제 위성과 연결되지 않고, 명령 전송은 거리로 계산한 지연을 흉내 낼 뿐입니다. 궤도 값은 공개 TLE로 계산한 참고 값입니다.
 
@@ -97,7 +97,7 @@
 | 품질          | oxlint, eslint-plugin-vuejs-accessibility, vue-tsc, Vitest, Vue Test Utils, Cypress(컴포넌트), Playwright, axe, size-limit, Lighthouse CI |
 | 모니터링      | Sentry(DSN이 있을 때만), web-vitals                                                                                                       |
 | 문서          | Histoire                                                                                                                                  |
-| 패키지·배포   | Bun, GitHub Actions, Vercel                                                                                                               |
+| 패키지·배포   | Bun, GitHub Actions, Cloudflare Pages                                                                                                     |
 
 ## 시작하기
 
@@ -117,7 +117,7 @@ bun run build && bun run preview   # 오프라인에서도 http://localhost:4173
 | 명령                                      | 설명                                                                                                                                                                                                                   |
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `bun run build` / `preview`               | 타입 검사 후 프로덕션 빌드 / 빌드 결과 실행 (`:4173`)                                                                                                                                                                  |
-| `bun run build:site`                      | 프로덕션 빌드에 Histoire를 `/histoire/`로 합치기 (Vercel 배포용)                                                                                                                                                       |
+| `bun run build:site`                      | 프로덕션 빌드에 Histoire를 `/histoire/`로 합치기 (Cloudflare Pages 배포용)                                                                                                                                             |
 | `bun run story:dev` / `story:build`       | Histoire 개발 서버 / 빌드                                                                                                                                                                                              |
 | `bun run lint` / `typecheck`              | oxlint와 Vue 템플릿 접근성 / vue-tsc                                                                                                                                                                                   |
 | `bun run test`                            | 단위·컴포넌트 테스트                                                                                                                                                                                                   |

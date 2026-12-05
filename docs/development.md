@@ -53,7 +53,7 @@ Histoire 1.0 beta가 Vite 7만 지원해 `vite`를 7.3으로 고정하고 `overr
 
 ## Histoire 배포와 바로가기
 
-`bun run build:site`가 `HISTOIRE_BASE=/histoire/`로 Histoire를 빌드해 `dist/histoire`에 합칩니다. Vercel은 이 명령을 쓰고, `vercel.json`은 앱 화면 4개만 rewrite하므로 `histoire/`는 정적 파일로 그대로 나갑니다. 바로가기 주소(`HISTOIRE_URL`)는 개발 중 `http://localhost:6006/`(`bun run story:dev` 필요), 배포본에서 `/histoire/index.html`이고 `VITE_HISTOIRE_URL`로 바꿀 수 있습니다.
+`bun run build:site`가 `HISTOIRE_BASE=/histoire/`로 Histoire를 빌드해 `dist/histoire`에 합칩니다. 배포 워크플로가 이 명령을 쓰고, `histoire/`는 정적 파일로 그대로 나갑니다(`public/_headers`가 이 경로에서는 앱용 CSP를 뗍니다). 바로가기 주소(`HISTOIRE_URL`)는 개발 중 `http://localhost:6006/`(`bun run story:dev` 필요), 배포본에서 `/histoire/index.html`이고 `VITE_HISTOIRE_URL`로 바꿀 수 있습니다.
 
 ## 모션 규칙
 
@@ -94,7 +94,7 @@ axe는 E2E에서 전 페이지, 밝은·어두운 화면, 데스크톱·모바�
 
 ## 보안 헤더
 
-`vercel.json`이 앱 화면(Histoire 문서 제외)에 CSP와 `Permissions-Policy`(카메라·마이크·결제·USB 막음, 위치는 이 사이트만)를 붙입니다. CSP는 스크립트를 같은 출처로만 받고, 외부 연결은 NOAA 우주 기상과 Sentry 전송 주소만 엽니다. 인라인 스타일은 Vue·Quasar·GSAP가 쓰므로 허용합니다. E2E `security.spec.ts`가 `vercel.json`의 CSP를 로컬 응답에 그대로 입혀 화면과 주요 조작에서 위반이 없는지 확인하므로, 외부 주소를 더하면 CSP에도 넣습니다.
+`public/_headers`(Cloudflare Pages)가 앱 화면(Histoire 문서 제외)에 CSP와 `Permissions-Policy`(카메라·마이크·결제·USB 막음, 위치는 이 사이트만)를 붙입니다. CSP는 스크립트를 같은 출처로만 받고, 외부 연결은 NOAA 우주 기상과 Sentry 전송 주소만 엽니다. 인라인 스타일은 Vue·Quasar·GSAP가 쓰므로 허용합니다. E2E `security.spec.ts`가 `public/_headers`의 CSP를 로컬 응답에 그대로 입혀 화면과 주요 조작에서 위반이 없는지 확인하므로, 외부 주소를 더하면 CSP에도 넣습니다.
 
 ## 주소 상태
 
@@ -102,9 +102,9 @@ axe는 E2E에서 전 페이지, 밝은·어두운 화면, 데스크톱·모바�
 
 ## 배포
 
-Vercel 프로젝트 `beyond-the-quasar`가 GitHub 저장소와 연결되어 있어 `main`에 푸시하면 자동으로 배포됩니다. 설정은 `vercel.json`에 있습니다. 궤도 스냅샷 자동 갱신 커밋도 같은 경로로 배포됩니다.
+Cloudflare Pages 프로젝트 `beyond-the-quasar-ryushin01`에 배포합니다. `main`에 푸시하면 `.github/workflows/deploy.yml`이 빌드해 `wrangler pages deploy`로 올립니다. 궤도 스냅샷 자동 갱신은 커밋한 뒤 배포 워크플로를 직접 부릅니다.
 
-- **화면별 HTML:** `bun run build`가 끝에 `scripts/route-html.mjs`를 돌려 관제·카탈로그·관측·이벤트의 제목·설명·OG가 다른 `dist/<화면>/index.html`과 `dist/404.html`(검색 제외)을 만듭니다. `vercel.json`은 이 4개 화면만 rewrite하고, 없는 주소는 Vercel이 `404.html`을 404 상태로 돌려줍니다(앱이 '찾을 수 없음' 화면을 그림). 화면을 더하면 `PAGES`에도 넣습니다(테스트가 라우터와 비교). 규칙을 바꾸면 `vercel build`로 해석되는지 확인합니다.
+- **화면별 HTML:** `bun run build`가 끝에 `scripts/route-html.mjs`를 돌려 관제·카탈로그·관측·이벤트의 제목·설명·OG가 다른 `dist/<화면>/index.html`과 `dist/404.html`(검색 제외)을 만듭니다. 없는 주소는 Cloudflare Pages가 `404.html`을 404 상태로 돌려줍니다(앱이 '찾을 수 없음' 화면을 그림). 화면을 더하면 `PAGES`에도 넣습니다(테스트가 라우터와 비교). 주소 규칙을 바꾸면 `bunx wrangler pages dev dist`로 확인합니다.
 - **궤도 스냅샷 미리 받기:** `index.html`이 `/data/tle-snapshot.json`을 `preload`합니다(`as="fetch" crossorigin`이어야 `fetch()`가 재사용). 쓰지 않는 이벤트·404 HTML에서는 `route-html.mjs`가 뺍니다.
 - **배포 직후 열린 탭:** 새 배포로 이전 빌드의 화면 조각이 사라지면, 열어 둔 탭에서 아직 안 받은 화면으로 갈 때 조각을 받지 못합니다. `app/providers/chunk-reload.ts`가 `vite:preloadError`와 라우터 오류에서 이를 잡아 가려던 주소로 한 번 새로고침합니다(10초 안에 다시 실패하면 멈춤, E2E `배포 직후`가 확인).
 
@@ -167,7 +167,7 @@ Lighthouse가 첫 화면에서 두 가지를 찾았습니다. 디자인을 바�
 
 - Sentry에는 오류 내용만 보내고 사용자 정보·쿠키·헤더·쿼리 문자열, 방문 기록(세션), 이동·클릭 기록(브레드크럼), 콘솔 기록은 모으지 않습니다. 오류에 붙는 콜백 인수, Error가 아닌 일반 객체로 거부된 Promise의 필드 값(`extra.__serialized__`), 주소의 `#` 뒤도 보내기 전에 지웁니다. Sentry를 받기 전에 난 오류는 모아 두었다가 처리되지 않은 오류로 보냅니다.
 - 쓰는 함수만 `sentry.ts`에서 다시 내보내 약 31 kB(gzip)로 받습니다. 모듈 전체를 불러오면 리플레이·피드백까지 들어가 140 kB가 됩니다.
-- 브라우저 오류만 모읍니다. 서버에서 난 오류는 호스팅(Vercel 등)의 로그로 확인합니다.
+- 브라우저 오류만 모읍니다. 서버에서 난 오류는 호스팅의 로그로 확인합니다.
 
 ## 의존성 갱신 (Dependabot)
 
@@ -182,4 +182,4 @@ Lighthouse가 첫 화면에서 두 가지를 찾았습니다. 디자인을 바�
 
 ## PR 미리보기 배포
 
-Vercel의 하루 배포 한도를 아끼려고 PR 미리보기 배포를 껐습니다(`vercel.json`의 `git.deploymentEnabled`). `main`에 머지할 때만 운영으로 배포하고, PR에서는 CI 검사만 돕니다. 미리보기가 꼭 필요하면 그 브랜치를 `deploymentEnabled`에 잠시 넣습니다.
+PR 미리보기 배포는 없습니다. `main`에 머지할 때만 운영으로 배포하고, PR에서는 CI 검사만 돕니다. 미리보기가 꼭 필요하면 이 Mac에서 `bunx wrangler pages deploy dist --project-name beyond-the-quasar-ryushin01 --branch <브랜치>`로 브랜치 미리보기를 올립니다.
