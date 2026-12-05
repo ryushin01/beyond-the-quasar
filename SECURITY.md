@@ -6,7 +6,7 @@ Beyond the Quasar는 로그인·서버·사용자 데이터가 없는 공개 데
 
 ## 취약점 제보
 
-- 공개 이슈에 재현 방법을 자세히 적지 마세요. 이슈에는 "보안 제보"라는 사실만 남기면 담당자가 비공개로 이어 갑니다(https://github.com/ryushin01/beyond-the-quasar/issues).
+- 저장소 Security 탭 → Report a vulnerability(비공개 제보)로 알려 주세요. 공개 이슈에 취약점 내용을 쓰지 마세요.
 - 제보에는 영향 범위, 재현 순서, 확인한 버전(`package.json`의 `version`)을 포함해 주세요.
 
 ## 비밀값
