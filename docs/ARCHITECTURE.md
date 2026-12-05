@@ -2,7 +2,7 @@
 
 ## 시스템 개요
 
-서버가 없는 정적 웹 앱입니다. Vue 3.5 + Quasar 2 + Vite 7로 빌드하고 Vercel에 정적 파일로 배포합니다. 궤도·소행성 자료는 저장소의 스냅샷이고, 실행 중 외부 요청은 우주 기상(NOAA SWPC)뿐입니다.
+서버가 없는 정적 웹 앱입니다. Vue 3.5 + Quasar 2 + Vite 7로 빌드하고 Cloudflare Pages에 정적 파일로 배포합니다. 궤도·소행성 자료는 저장소의 스냅샷이고, 실행 중 외부 요청은 우주 기상(NOAA SWPC)뿐입니다.
 
 | 주소           | 화면                                  |
 | -------------- | ------------------------------------- |
@@ -32,7 +32,7 @@
 
 ## 배포 구조
 
-Vercel 프로젝트 `beyond-the-quasar`에 `main` 병합 때만 `bun run build:site`(앱 + Histoire를 `/histoire/`에 합침)로 배포합니다. 자세히는 [DEPLOYMENT.md](DEPLOYMENT.md).
+Cloudflare Pages 프로젝트 `beyond-the-quasar-ryushin01`에 `main` 병합 때만 `bun run build:site`(앱 + Histoire를 `/histoire/`에 합침)로 배포합니다. 자세히는 [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## 결정 기록
 

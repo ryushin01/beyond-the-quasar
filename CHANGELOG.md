@@ -1,5 +1,15 @@
 # 버전 기록
 
+## 1.5.4 (2026-12-06)
+
+운영 배포를 Vercel에서 Cloudflare Pages로 옮겼습니다. Vercel 팀이 무료 사용량을 넘겨 모든 프로젝트가 멈췄기 때문입니다(2027-01-05까지). 화면과 기능은 그대로입니다.
+
+- 운영 주소: https://beyond-the-quasar-ryushin01.pages.dev/ (옛 `*.vercel.app` 주소를 쓰던 OG·사이트맵·robots·화면 문구·문서를 모두 바꿈)
+- 배포: `.github/workflows/deploy.yml`이 `main` 푸시 때 `bun run build:site` 뒤 `wrangler pages deploy`로 올림. 주간 궤도 스냅샷 갱신(`refresh-tle.yml`)은 커밋했을 때 배포 워크플로를 직접 부름(GITHUB_TOKEN 커밋은 push 이벤트를 만들지 않음)
+- 응답 헤더: `vercel.json`의 보안 헤더(CSP·Permissions-Policy·COOP·X-Frame-Options 등)와 `/assets/` 캐시를 `public/_headers`로 옮기고, Histoire 문서(`/histoire/*`)에서는 앱용 CSP를 뗌. 화면별 HTML(`dist/<화면>/index.html`)과 `404.html`이 이미 있어 rewrite 규칙은 필요 없음
+- E2E `security.spec.ts`가 `public/_headers`에서 CSP를 읽음
+- `vercel.json` 제거
+
 ## 1.5.3 (2026-12-05)
 
 서식·CSS 린트와 커밋 전 검사, 운영 문서를 더했습니다. 화면과 기능은 그대로입니다.

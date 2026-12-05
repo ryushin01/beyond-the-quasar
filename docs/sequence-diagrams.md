@@ -10,7 +10,7 @@ sequenceDiagram
     participant 스크립트 as scripts/fetch-tle.mjs
     participant 셀레스트랙 as CelesTrak<br/>(GP·SATCAT)
     participant 저장소 as GitHub main
-    participant 배포 as Vercel
+    participant 배포 as Cloudflare Pages
 
     스케줄->>스크립트: bun run data:tle
     스크립트->>셀레스트랙: TLE, 위성 정보 요청

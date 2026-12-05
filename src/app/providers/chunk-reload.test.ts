@@ -80,7 +80,7 @@ describe('reloadOnce', () => {
 })
 
 describe('sameOriginUrl', () => {
-  const origin = 'https://beyond-the-quasar-ryushin01.vercel.app'
+  const origin = 'https://beyond-the-quasar-ryushin01.pages.dev'
   it('같은 출처의 경로는 출처까지 붙인 절대 주소로(쿼리·해시 포함)', () => {
     expect(sameOriginUrl('/catalog?view=globe#x', origin)).toBe(`${origin}/catalog?view=globe#x`)
   })

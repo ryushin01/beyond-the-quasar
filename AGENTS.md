@@ -6,7 +6,7 @@
 
 - 군사·항법·기상·통신 위성을 추적하고 오늘 밤의 하늘을 관측하는 위성 관제·천체 관측 웹 앱입니다. 공개 데이터(TLE)로 동작하는 포트폴리오용 시뮬레이션이며 실제 위성과 연결되지 않습니다.
 - 화면 축(웹 앱): 홈, 관제, 카탈로그, 관측, 우주에서 지구를 보다, 이벤트
-- 운영: https://beyond-the-quasar-ryushin01.vercel.app/ · Histoire: `/histoire/index.html`
+- 운영: https://beyond-the-quasar-ryushin01.pages.dev/ · Histoire: `/histoire/index.html`
 
 ## 2. 기술 스택과 구조
 
@@ -68,8 +68,8 @@
 
 ## 7. 배포·릴리스
 
-- Vercel 프로젝트 `beyond-the-quasar`. `main`에 병합하면 `bun run build:site`로 자동 배포되고, PR 미리보기는 끕니다(`vercel.json`의 `git.deploymentEnabled`). 주간 궤도 스냅샷 커밋(`refresh-tle.yml`, 월요일)도 같은 경로로 배포됩니다.
-- 화면을 더하면 `scripts/route-html.mjs`의 `PAGES`와 `vercel.json` rewrite에 넣습니다. 외부 주소를 더하면 `vercel.json`의 CSP에도 넣습니다(E2E `security.spec.ts`가 확인).
+- Cloudflare Pages 프로젝트 `beyond-the-quasar-ryushin01`(2026-12-06 Vercel에서 옮김). `main`에 병합하면 `.github/workflows/deploy.yml`이 `bun run build:site` 뒤 `wrangler pages deploy`로 올립니다(시크릿 `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID`). PR 미리보기는 없습니다. 주간 궤도 스냅샷 커밋(`refresh-tle.yml`, 월요일)은 커밋한 뒤 배포 워크플로를 직접 부릅니다. 응답 헤더는 `public/_headers`입니다.
+- 화면을 더하면 `scripts/route-html.mjs`의 `PAGES`에 넣습니다(화면마다 `dist/<화면>/index.html`이 생겨 Pages가 그대로 냅니다). 외부 주소를 더하면 `public/_headers`의 CSP에도 넣습니다(E2E `security.spec.ts`가 확인).
 - 데모 모드 없음: 로그인·서버가 없는 공개 데이터 앱이라 운영 주소가 곧 데모입니다.
 - 릴리스: 태그·GitHub 릴리스 `vX.Y.Z`(제목도 같음), 대상은 병합 커밋 전체 SHA, 본문은 CHANGELOG의 해당 절.
 - 릴리스 뒤 백업 `bash ~/Documents/Archive/Backup/backup.sh`, 보관함 `Beyond the Quasar v1.0.0 고도화 계획.md`에 진행 기록, 소개가 바뀌면 프로필 `ryushin01/ryushin01` README 표 갱신.
@@ -77,7 +77,7 @@
 ## 8. 보안·주의사항
 
 - 절대 금지: 비밀값을 `VITE_*`에 넣기(클라이언트 번들에 들어감), `.env*` 실제 값·유료 키 커밋, `eslint-disable`·`--no-verify`로 검사 우회, `main` 직접 푸시.
-- 먼저 묻기: 새 런타임 의존성 추가, 빌드 설정(`vite.config.ts`·`vercel.json`·CI) 변경.
+- 먼저 묻기: 새 런타임 의존성 추가, 빌드 설정(`vite.config.ts`·`public/_headers`·CI·배포 워크플로) 변경.
 - CI·배포·릴리스 상태는 명령 결과(`gh run`, `gh release`, `curl`)로 확인한 뒤에만 말합니다.
 - 버전 고정: Histoire 1.0 beta가 Vite 7만 지원해 `vite` 7.3(`overrides`와 같은 버전, `scripts/vite-pin.test.mjs`가 확인), `@quasar/vite-plugin` 1.x, Cypress 15, `typescript` 6, `three`·`@types/three` 0.187.0에 둡니다.
 - `satellite.js` 7의 WASM 모듈은 `vite.config.ts`의 `satelliteJsWithoutWasm`이 빼므로 그 플러그인을 지우지 않습니다.
