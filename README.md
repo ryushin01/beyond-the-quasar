@@ -1,7 +1,7 @@
 # 🔵 Beyond the Quasar
 
-[![CI](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml/badge.svg)](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.5.2-1a3fe0)
+[![CI](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml)
+![version](https://img.shields.io/badge/version-1.5.3-1a3fe0)
 ![Histoire](https://img.shields.io/badge/Histoire-1.0_beta-34D399)
 
 군사·항법·기상·통신 위성을 추적하고 오늘 밤의 하늘을 관측하는 위성 관제·천체 관측 웹 앱입니다.
@@ -154,6 +154,13 @@ src/
 | ---------------------------------------------- | -------------------------------------------------------- |
 | [개발 가이드](docs/development.md)             | 데이터 갱신, 모션 규칙, 접근성 점검, 테스트              |
 | [시퀀스 다이어그램](docs/sequence-diagrams.md) | 궤도 스냅샷 갱신, 실시간 위치 계산, 시뮬레이션 명령 전송 |
+| [아키텍처](docs/ARCHITECTURE.md)               | 구성, 계층, 데이터와 상태, 결정 기록(ADR)                |
+| [디자인 시스템](docs/DESIGN_SYSTEM.md)         | 색·글꼴·모션 토큰, 공용 컴포넌트                         |
+| [외부 연동](docs/INTEGRATION.md)               | CelesTrak·NASA/JPL 스냅샷, NOAA 우주 기상, Sentry        |
+| [배포](docs/DEPLOYMENT.md)                     | 환경, 배포 전 점검, 되돌리기                             |
+| [운영 런북](docs/RUNBOOK.md)                   | 확인할 곳, 스냅샷 갱신 실패 같은 문제별 조치             |
+| [보안 정책](SECURITY.md)                       | 제보 방법, 비밀값, CSP, 개인정보                         |
+| [로드맵](ROADMAP.md)                           | 버전별 흐름과 다음 후보                                  |
 | [버전 기록](CHANGELOG.md)                      | 버전별 변경 내용                                         |
 
 ## 웹 폰트

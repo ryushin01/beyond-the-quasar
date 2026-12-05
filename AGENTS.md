@@ -1,6 +1,6 @@
 # Beyond the Quasar — 에이전트 작업 안내
 
-이 저장소의 규칙입니다. 자세한 내용은 `README.md`, `docs/development.md`, `CHANGELOG.md`에 있습니다.
+이 저장소의 규칙입니다. 자세한 내용은 `README.md`, `docs/development.md`, `CHANGELOG.md`에 있고, 구조·연동·배포·운영은 `docs/ARCHITECTURE.md`, `docs/INTEGRATION.md`, `docs/DEPLOYMENT.md`, `docs/RUNBOOK.md`, `docs/DESIGN_SYSTEM.md`, `docs/adr/`, `SECURITY.md`, `ROADMAP.md`에 있습니다.
 
 ## 1. 프로젝트 개요
 
@@ -50,7 +50,7 @@
 - `localStorage`는 `readStorage`·`readStorageList`로 읽고, 저장 형식을 바꾸면 검사 함수도 함께 바꿉니다. 주소 상태는 허용 목록으로 걸러 `router.replace`로 씁니다.
 - 접근성 표준은 WCAG 2.2·KWCAG 2.2, 자동 검사는 `eslint-plugin-vuejs-accessibility`(Vue 템플릿)와 axe(E2E)입니다. 다만 **2026-11-10부터 이 프로젝트는 접근성을 기준에서 뺍니다**(사용자 결정, 공통 규칙보다 우선). 참고 디자인과 부딪히는 접근성 보정은 하지 않고, 디자인과 충돌하는 axe 규칙은 끕니다(1.2.0에서 `color-contrast`를 axe·Lighthouse 데스크톱에서 끔). 기존 구현(본문 바로가기, 키보드 대안, 모션 정지, 화면 전환 뒤 `main` 초점, `html[lang]` 등)은 유지하고 남은 axe 검사는 통과시킵니다.
 - TypeScript strict(`tsconfig.json`의 `"strict": true`, `noUncheckedIndexedAccess`)를 유지하고 `any`·`as` 단언·`@ts-ignore`를 피합니다. 외부 입력(주소 값, `localStorage`, 받은 스냅샷)은 허용 목록·검사 함수로 걸러 받습니다.
-- 린트·서식: oxlint + ESLint(`eslint.config.js`)만 있고 Prettier·Biome 설정은 없습니다(표준과 다른 점). 주변 코드 서식을 따릅니다.
+- 린트·서식: oxlint + ESLint(`eslint.config.js`, 끝에 `eslint-config-prettier`) + Stylelint(`.stylelintrc.json`, `stylelint-config-standard`·`recommended-vue`, 클래스 이름은 kebab-case·BEM 허용, 상태 값에서 온 modifier는 camelCase 허용) + Prettier(`.prettierrc.json`: 세미콜론 없음, 작은따옴표, `printWidth` 140, Markdown 포함)입니다. 커밋 때 husky가 lint-staged로 바뀐 파일에만 oxlint·ESLint·Stylelint(`--fix`)와 Prettier를 돌립니다(`prepare`가 설치, CI에서는 실패해도 넘어감).
 
 ## 6. Git·PR
 

@@ -1,5 +1,15 @@
 # 버전 기록
 
+## 1.5.3 (2026-12-05)
+
+서식·CSS 린트와 커밋 전 검사, 운영 문서를 더했습니다. 화면과 기능은 그대로입니다.
+
+- 도구: Prettier(세미콜론 없음, 작은따옴표, `printWidth` 140)와 `eslint-config-prettier`(`bun run format`·`format:check`, `bun run check static`에 포함), Stylelint(`stylelint-config-standard`·`recommended-vue`, `.css`와 `.vue`의 `<style>`, `bun run lint:css`), husky + lint-staged(바뀐 파일에만 oxlint·ESLint·Stylelint·Prettier). 전체 서식 정리는 별도 커밋으로 나눴습니다.
+- CSS 정리(보이는 결과는 같음): 색·미디어 쿼리 표기, `:root` 합치기, 세부도가 낮은 규칙을 앞으로(같은 속성을 겹치지 않음)
+- 문서: `SECURITY.md`, `ROADMAP.md`, `docs/ARCHITECTURE.md`, `docs/DEPLOYMENT.md`, `docs/RUNBOOK.md`, `docs/INTEGRATION.md`, `docs/DESIGN_SYSTEM.md`, `docs/adr/001-vue-quasar-fsd-static-snapshots.md`, `.github/PULL_REQUEST_TEMPLATE.md`. README 문서 표와 AGENTS.md 갱신
+- README CI 배지를 `main` 기준으로(`?branch=main`)
+- 접근성 린트는 이미 `eslint-plugin-vuejs-accessibility` recommended를 쓰고 있어 추가하지 않음
+
 ## 1.5.2 (2026-11-27)
 
 품질 개선: 커버리지 기준선, 시각 회귀, 3D 화면 프레임 검사, 번들 여유 확보, CI를 한 명령으로 묶고 나눠 돌리기.
