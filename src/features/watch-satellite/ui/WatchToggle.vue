@@ -45,12 +45,16 @@ const watched = computed(() => watchlist.has(props.satellite.noradId))
   border: 0;
   color: var(--muted);
   cursor: pointer;
-  transition: color 0.15s ease, transform 0.4s var(--ease-out);
+  transition:
+    color 0.15s ease,
+    transform 0.4s var(--ease-out);
 }
+
 .watch:hover {
   color: var(--ink);
   transform: rotate(36deg);
 }
+
 .watch--on {
   color: var(--signal-text);
 }

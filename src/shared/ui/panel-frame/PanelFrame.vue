@@ -24,6 +24,7 @@ const headingId = useId()
   min-height: 0;
   position: relative;
 }
+
 .panel__title {
   margin: 0;
   font: 600 0.8125rem/1.3 var(--font-sans);

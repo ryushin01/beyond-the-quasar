@@ -34,13 +34,22 @@ const rows = computed(() => buildPassSchedule(subjects.value, observer.site, new
 const exportItems = computed(() =>
   rows.value.map((row) => {
     const satrec = toSatrec(row.satellite.line1, row.satellite.line2)
-    return { noradId: row.satellite.noradId, name: row.satellite.name, passes: row.passes.map((pass) => ({ ...pass, visible: isVisiblePass(satrec, pass, observer.site) })) }
+    return {
+      noradId: row.satellite.noradId,
+      name: row.satellite.name,
+      passes: row.passes.map((pass) => ({ ...pass, visible: isVisiblePass(satrec, pass, observer.site) })),
+    }
   }),
 )
 
 const endMs = computed(() => startMs.value + HOURS * 3_600_000)
 const scale = computed(() => linearScale([startMs.value, endMs.value], [0, 100], { clamp: true }))
-const ticks = computed(() => utcHourTicks(startMs.value, endMs.value, 4).map((tick) => ({ left: scale.value(tick), label: `${String(new Date(tick).getUTCHours()).padStart(2, '0')}Z` })))
+const ticks = computed(() =>
+  utcHourTicks(startMs.value, endMs.value, 4).map((tick) => ({
+    left: scale.value(tick),
+    label: `${String(new Date(tick).getUTCHours()).padStart(2, '0')}Z`,
+  })),
+)
 const nowLeft = computed(() => scale.value(clock.now.getTime()))
 
 const barStyle = (pass: Pass): Record<string, string> => {
@@ -72,7 +81,7 @@ const nextLabel = (row: (typeof rows.value)[number]): string => {
           {{ row.satellite.name }}
         </button>
         <p class="schedule__next">
-          <span :class="{ 'schedule__live': row.inProgress }">{{ nextLabel(row) }}</span>
+          <span :class="{ schedule__live: row.inProgress }">{{ nextLabel(row) }}</span>
           <span>{{ t('schedule.count', { n: row.passes.length }) }}</span>
         </p>
         <div class="schedule__track" aria-hidden="true">
@@ -98,12 +107,14 @@ const nextLabel = (row: (typeof rows.value)[number]): string => {
 .schedule__actions {
   padding: 0.25rem 1rem 0.75rem;
 }
+
 .schedule__caption {
   margin: 0;
   padding: 0.5rem 1rem;
   color: var(--muted);
   font-size: 0.75rem;
 }
+
 .schedule__axis {
   position: relative;
   height: 1.25rem;
@@ -111,22 +122,27 @@ const nextLabel = (row: (typeof rows.value)[number]): string => {
   color: var(--muted);
   font: 400 0.6875rem var(--font-mono);
 }
+
 .schedule__axis span {
   position: absolute;
   transform: translateX(-50%);
 }
+
 .schedule__axis span:first-child {
   transform: none;
 }
+
 .schedule__rows {
   margin: 0;
   padding: 0;
   list-style: none;
 }
+
 .schedule__row {
   padding: 0.375rem 1rem 0.625rem;
   border-top: 1px solid var(--line);
 }
+
 .schedule__name {
   display: block;
   width: 100%;
@@ -139,14 +155,17 @@ const nextLabel = (row: (typeof rows.value)[number]): string => {
   text-align: left;
   cursor: pointer;
 }
+
 .schedule__name:hover,
 .schedule__name[aria-pressed='true'] {
   color: var(--signal-text);
 }
+
 .schedule__name--mil::before {
   content: '◆ ';
   color: var(--alert);
 }
+
 .schedule__next {
   display: flex;
   justify-content: space-between;
@@ -155,16 +174,19 @@ const nextLabel = (row: (typeof rows.value)[number]): string => {
   color: var(--muted);
   font: 400 0.6875rem var(--font-mono);
 }
+
 .schedule__live {
   color: var(--signal-text);
   font-weight: 600;
 }
+
 .schedule__track {
   position: relative;
   height: 0.75rem;
   background: var(--line);
   overflow: hidden;
 }
+
 .schedule__bar {
   position: absolute;
   top: 0;
@@ -174,9 +196,11 @@ const nextLabel = (row: (typeof rows.value)[number]): string => {
   transform-origin: left;
   animation: schedule-in 0.8s var(--ease-out) backwards;
 }
+
 .schedule__bar--mil {
   background: var(--alert);
 }
+
 .schedule__now {
   position: absolute;
   top: 0;
@@ -185,12 +209,14 @@ const nextLabel = (row: (typeof rows.value)[number]): string => {
   width: 1px;
   background: var(--ink);
 }
+
 .schedule__hint {
   margin: 0;
   padding: 0.75rem 1rem;
   border-top: 1px solid var(--line);
   font-size: 0.8125rem;
 }
+
 @keyframes schedule-in {
   from {
     transform: scaleX(0);

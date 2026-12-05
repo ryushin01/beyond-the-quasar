@@ -63,21 +63,27 @@ onBeforeUnmount(unbind)
   color: #fff;
   opacity: 0;
 }
+
 .cursor[data-ready='1'] {
   opacity: 1;
 }
+
 .cursor__ring {
   position: absolute;
   top: -1.125rem;
   left: -1.125rem;
   width: 2.25rem;
   height: 2.25rem;
-  border: 1px solid currentColor;
-  transition: transform 0.35s var(--ease-out), border-radius 0.35s var(--ease-out);
+  border: 1px solid currentcolor;
+  transition:
+    transform 0.35s var(--ease-out),
+    border-radius 0.35s var(--ease-out);
 }
+
 .cursor--lock .cursor__ring {
   transform: scale(1.5) rotate(45deg);
 }
+
 .cursor__readout {
   position: absolute;
   top: 1.5rem;
@@ -85,6 +91,7 @@ onBeforeUnmount(unbind)
   font: 400 0.625rem var(--font-mono);
   white-space: nowrap;
 }
+
 @media (pointer: coarse) {
   .cursor {
     display: none;

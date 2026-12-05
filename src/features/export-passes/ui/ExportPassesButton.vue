@@ -51,6 +51,7 @@ function download(): void {
   text-decoration: underline;
   cursor: pointer;
 }
+
 .export:disabled {
   color: var(--muted);
   cursor: default;

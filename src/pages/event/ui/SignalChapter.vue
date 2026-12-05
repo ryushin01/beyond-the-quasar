@@ -31,15 +31,18 @@ const { t } = useI18n()
   max-width: 44rem;
   padding-bottom: 1rem;
 }
+
 .signal__title span {
   display: block;
 }
+
 .signal__title {
   margin: 0;
   color: #eef2ff;
   font: 700 clamp(2rem, 4.2vw, 3.5rem) / 1.12 var(--font-display);
   font-stretch: 105%;
 }
+
 .signal__body {
   max-width: 34rem;
   margin: 1rem auto 1.5rem;

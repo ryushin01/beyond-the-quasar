@@ -38,6 +38,7 @@ const { t } = useI18n()
   height: 0;
   margin-left: calc(var(--frame-inset) + 1rem);
 }
+
 .event__rail-list {
   display: grid;
   margin: 0;
@@ -45,6 +46,7 @@ const { t } = useI18n()
   list-style: none;
   transform: translateY(-50%);
 }
+
 .event__rail-link {
   display: inline-flex;
   align-items: center;
@@ -56,21 +58,25 @@ const { t } = useI18n()
   text-transform: uppercase;
   transition: color 0.25s ease;
 }
+
 .event__rail-link:hover,
 .event__rail-link--active {
   color: #fff;
 }
+
 .event__rail-mark {
   width: 0.4375rem;
   height: 0.4375rem;
-  border: 1px solid currentColor;
+  border: 1px solid currentcolor;
   transition: background-color 0.25s ease;
 }
+
 .event__rail-link--active .event__rail-mark {
   background: #fff;
 }
+
 /* 좁은 화면에서는 왼쪽 목차가 본문을 가리므로 순서대로 스크롤해 읽습니다 */
-@media (max-width: 899px) {
+@media (width <= 899px) {
   .event__rail {
     display: none;
   }

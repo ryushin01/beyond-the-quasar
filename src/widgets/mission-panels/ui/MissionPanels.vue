@@ -19,8 +19,15 @@ const observer = useObserver()
 
 const tab = ref<'passes' | 'schedule' | 'uplink' | 'overflight' | 'proximity'>('passes')
 
-const tabLabel = computed(() =>
-  ({ passes: t('control.tabPasses'), schedule: t('control.tabSchedule'), uplink: t('control.tabUplink'), overflight: t('control.tabOverflight'), proximity: t('control.tabProximity') })[tab.value],
+const tabLabel = computed(
+  () =>
+    ({
+      passes: t('control.tabPasses'),
+      schedule: t('control.tabSchedule'),
+      uplink: t('control.tabUplink'),
+      overflight: t('control.tabOverflight'),
+      proximity: t('control.tabProximity'),
+    })[tab.value],
 )
 
 const satrec = computed(() => toSatrec(props.satellite.line1, props.satellite.line2))
@@ -39,7 +46,15 @@ const passes = computed(() =>
       })),
 )
 const hasVisible = computed(() => passes.value.some((pass) => pass.visible))
-const exportName = computed(() => `${props.satellite.name.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || props.satellite.noradId}-passes.ics`)
+const exportName = computed(
+  () =>
+    `${
+      props.satellite.name
+        .replace(/[^A-Za-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '')
+        .toLowerCase() || props.satellite.noradId
+    }-passes.ics`,
+)
 
 const contactRange = computed(() => {
   const look = lookAngleAt(satrec.value, clock.now, observer.site)
@@ -86,7 +101,11 @@ const nearest = computed(() => {
         <p v-if="satellite.orbit === 'GEO'" class="panels__note">{{ t('passes.geostationary') }}</p>
         <p v-else-if="!passes.length" class="panels__note">{{ t('passes.none') }}</p>
         <table v-else class="table">
-          <caption>{{ t('passes.caption', { site: siteName }) }}<template v-if="hasVisible"> · {{ t('passes.visibleNote') }}</template></caption>
+          <caption>
+            {{
+              t('passes.caption', { site: siteName })
+            }}<template v-if="hasVisible"> · {{ t('passes.visibleNote') }}</template>
+          </caption>
           <thead>
             <tr>
               <th scope="col">{{ t('passes.aos') }}</th>
@@ -100,23 +119,24 @@ const nearest = computed(() => {
               <td>{{ formatUtc(pass.aos) }}</td>
               <td>{{ formatUtc(pass.los) }}</td>
               <td>{{ formatDuration((pass.los.getTime() - pass.aos.getTime()) / 1000) }}</td>
-              <td>{{ formatNumber(pass.maxElevation, 0) }}°<span v-if="pass.visible" class="panels__visible">{{ t('passes.visible') }}</span></td>
+              <td>
+                {{ formatNumber(pass.maxElevation, 0) }}°<span v-if="pass.visible" class="panels__visible">{{ t('passes.visible') }}</span>
+              </td>
             </tr>
           </tbody>
         </table>
         <div v-if="passes.length" class="panels__actions">
-          <ExportPassesButton :items="[{ noradId: satellite.noradId, name: satellite.name, passes }]" :site-name="siteName" :filename="exportName" />
+          <ExportPassesButton
+            :items="[{ noradId: satellite.noradId, name: satellite.name, passes }]"
+            :site-name="siteName"
+            :filename="exportName"
+          />
         </div>
       </template>
 
       <PassTimeline v-else-if="tab === 'schedule'" :satellite="satellite" :satellites="satellites" />
 
-      <UplinkForm
-        v-else-if="tab === 'uplink'"
-        :norad-id="satellite.noradId"
-        :satellite-name="satellite.name"
-        :range-km="contactRange"
-      />
+      <UplinkForm v-else-if="tab === 'uplink'" :norad-id="satellite.noradId" :satellite-name="satellite.name" :range-km="contactRange" />
 
       <template v-else-if="tab === 'overflight'">
         <p class="panels__stats">
@@ -125,7 +145,11 @@ const nearest = computed(() => {
         </p>
         <p v-if="!overhead.length" class="panels__note">{{ t('overflight.none') }}</p>
         <table v-else class="table">
-          <caption>{{ t('overflight.caption', { site: siteName }) }}</caption>
+          <caption>
+            {{
+              t('overflight.caption', { site: siteName })
+            }}
+          </caption>
           <thead>
             <tr>
               <th scope="col">{{ t('overflight.name') }}</th>
@@ -134,7 +158,7 @@ const nearest = computed(() => {
           </thead>
           <tbody>
             <tr v-for="row in overhead" :key="row.satellite.noradId">
-              <th scope="row" :class="{ 'table__mil': row.satellite.category === 'military' }">{{ row.satellite.name }}</th>
+              <th scope="row" :class="{ table__mil: row.satellite.category === 'military' }">{{ row.satellite.name }}</th>
               <td>{{ formatNumber(row.look!.azimuth) }}° / {{ formatNumber(row.look!.elevation) }}°</td>
             </tr>
           </tbody>
@@ -143,7 +167,11 @@ const nearest = computed(() => {
 
       <template v-else>
         <table class="table">
-          <caption>{{ t('proximity.caption', { name: satellite.name }) }}</caption>
+          <caption>
+            {{
+              t('proximity.caption', { name: satellite.name })
+            }}
+          </caption>
           <thead>
             <tr>
               <th scope="col">{{ t('overflight.name') }}</th>
@@ -152,7 +180,7 @@ const nearest = computed(() => {
           </thead>
           <tbody>
             <tr v-for="row in nearest" :key="row.satellite.noradId">
-              <th scope="row" :class="{ 'table__mil': row.satellite.category === 'military' }">{{ row.satellite.name }}</th>
+              <th scope="row" :class="{ table__mil: row.satellite.category === 'military' }">{{ row.satellite.name }}</th>
               <td>{{ formatNumber(row.km) }} km</td>
             </tr>
           </tbody>
@@ -169,26 +197,31 @@ const nearest = computed(() => {
   min-width: 0;
   padding: 0 0.375rem;
 }
+
 .panels {
   display: flex;
   flex-direction: column;
   min-height: 0;
   flex: 1;
 }
+
 .panels__tabs {
   flex: none;
   border-bottom: 1px solid var(--line);
   color: var(--ink);
 }
+
 .panels__tabs :deep(.q-tab--active) {
   color: var(--paper);
   background: var(--ink);
 }
+
 .panels__body {
   flex: 1;
   min-height: 12rem;
   overflow-y: auto;
 }
+
 .panels__note {
   margin: 0;
   padding: 1rem;
@@ -196,6 +229,7 @@ const nearest = computed(() => {
   font-size: 0.8125rem;
   line-height: 1.5;
 }
+
 .panels__stats {
   display: flex;
   gap: 1rem;
@@ -204,9 +238,11 @@ const nearest = computed(() => {
   border-bottom: 1px solid var(--line);
   font: 600 1rem var(--font-mono);
 }
+
 .panels__mil {
   color: var(--alert);
 }
+
 .panels__visible {
   margin-left: 0.375rem;
   padding: 0 0.25rem;
@@ -214,6 +250,7 @@ const nearest = computed(() => {
   color: var(--signal-text);
   font-size: 0.625rem;
 }
+
 .panels__actions {
   padding: 0.25rem 1rem 0.75rem;
   border-top: 1px solid var(--line);

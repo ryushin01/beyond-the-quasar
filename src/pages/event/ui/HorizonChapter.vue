@@ -43,48 +43,57 @@ const { t } = useI18n()
   gap: 2rem;
   width: 100%;
 }
+
 .horizon__kicker {
   margin: 0 0 0.5rem;
   color: #b9bbc8;
   font-size: 1rem;
 }
+
 .facts {
   padding: 1.25rem;
-  background: rgb(10 10 16 / 0.5);
-  border: 1px solid rgb(255 255 255 / 0.22);
+  background: rgb(10 10 16 / 50%);
+  border: 1px solid rgb(255 255 255 / 22%);
   backdrop-filter: blur(10px);
   color: #b9bbc8;
 }
+
 .facts__list {
   margin: 0;
 }
+
 .facts__item {
   padding-block: 0.625rem;
-  border-top: 1px solid rgb(255 255 255 / 0.16);
+  border-top: 1px solid rgb(255 255 255 / 16%);
 }
+
 .facts dt {
   font: 500 0.75rem var(--font-mono);
   color: #8b8d9c;
 }
+
 .facts dd {
   display: grid;
   margin: 0.125rem 0 0;
   font-size: 0.875rem;
   line-height: 1.45;
 }
+
 .facts strong {
   color: #fff;
   font-weight: 700;
 }
+
 .facts__render {
   margin: 0.5rem 0 0;
   padding-top: 0.625rem;
-  border-top: 1px solid rgb(255 255 255 / 0.16);
+  border-top: 1px solid rgb(255 255 255 / 16%);
   color: #8b8d9c;
   font-size: 0.8125rem;
   line-height: 1.45;
 }
-@media (max-width: 1000px) {
+
+@media (width <= 1000px) {
   .horizon {
     grid-template-columns: minmax(0, 1fr);
   }

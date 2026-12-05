@@ -21,12 +21,19 @@ const PAD = { top: 16, right: 16, bottom: 28, left: 44 }
 
 // 15분 단위로 묶어 슬라이더를 움직일 때마다 다시 계산하지 않습니다.
 const startMs = computed(() => Math.floor(props.from.getTime() / 900_000) * 900_000)
-const points = computed(() => altitudeCurve(props.target.ra, props.target.dec, observer.site, new Date(startMs.value), { hours: 16, stepMin: 10 }))
+const points = computed(() =>
+  altitudeCurve(props.target.ra, props.target.dec, observer.site, new Date(startMs.value), { hours: 16, stepMin: 10 }),
+)
 const endMs = computed(() => startMs.value + 16 * 3_600_000)
 const x = computed(() => linearScale([startMs.value, endMs.value], [PAD.left, WIDTH - PAD.right]))
 const y = linearScale([-30, 90], [HEIGHT - PAD.bottom, PAD.top])
 
-const path = computed(() => line<{ date: Date; altitude: number }>().x((point) => x.value(point.date.getTime())).y((point) => y(point.altitude))(points.value) ?? '')
+const path = computed(
+  () =>
+    line<{ date: Date; altitude: number }>()
+      .x((point) => x.value(point.date.getTime()))
+      .y((point) => y(point.altitude))(points.value) ?? '',
+)
 const peak = computed(() => points.value.reduce((best, point) => (point.altitude > best.altitude ? point : best), points.value[0]!))
 
 const night = computed(() => {
@@ -37,7 +44,12 @@ const night = computed(() => {
   return end > start ? { x: start, width: end - start } : null
 })
 
-const xTicks = computed(() => utcHourTicks(startMs.value, endMs.value, 6).map((tick) => ({ x: x.value(tick), label: `${String(new Date(tick).getUTCHours()).padStart(2, '0')}Z` })))
+const xTicks = computed(() =>
+  utcHourTicks(startMs.value, endMs.value, 6).map((tick) => ({
+    x: x.value(tick),
+    label: `${String(new Date(tick).getUTCHours()).padStart(2, '0')}Z`,
+  })),
+)
 const yTicks = [0, 30, 60, 90]
 
 const summary = computed(() =>
@@ -48,11 +60,18 @@ function animate(): void {
   const element = curvePath.value
   if (!element || !enabled.value || typeof element.getTotalLength !== 'function') return
   const length = element.getTotalLength()
-  gsap.fromTo(element, { strokeDasharray: length, strokeDashoffset: length }, { strokeDashoffset: 0, duration: 1.1, ease: 'expo.out', clearProps: 'strokeDasharray,strokeDashoffset' })
+  gsap.fromTo(
+    element,
+    { strokeDasharray: length, strokeDashoffset: length },
+    { strokeDashoffset: 0, duration: 1.1, ease: 'expo.out', clearProps: 'strokeDasharray,strokeDashoffset' },
+  )
 }
 
 onMounted(animate)
-watch(() => props.target.id, () => nextTick(animate))
+watch(
+  () => props.target.id,
+  () => nextTick(animate),
+)
 </script>
 
 <template>
@@ -61,7 +80,13 @@ watch(() => props.target.id, () => nextTick(animate))
     <svg :viewBox="`0 0 ${WIDTH} ${HEIGHT}`" aria-hidden="true">
       <rect v-if="night" :x="night.x" :y="PAD.top" :width="night.width" :height="HEIGHT - PAD.top - PAD.bottom" fill="var(--raised)" />
       <g v-for="tick in yTicks" :key="tick">
-        <line :x1="PAD.left" :x2="WIDTH - PAD.right" :y1="y(tick)" :y2="y(tick)" :stroke="tick === 0 ? 'var(--line-strong)' : 'var(--line)'" />
+        <line
+          :x1="PAD.left"
+          :x2="WIDTH - PAD.right"
+          :y1="y(tick)"
+          :y2="y(tick)"
+          :stroke="tick === 0 ? 'var(--line-strong)' : 'var(--line)'"
+        />
         <text :x="PAD.left - 8" :y="y(tick) + 4" text-anchor="end" class="chart__tick">{{ tick }}°</text>
       </g>
       <g v-for="tick in xTicks" :key="tick.x">
@@ -81,15 +106,18 @@ watch(() => props.target.id, () => nextTick(animate))
 .chart {
   margin: 0;
 }
+
 .chart svg {
   display: block;
   width: 100%;
   height: auto;
 }
+
 .chart__tick {
   fill: var(--muted);
   font: 400 11px var(--font-mono);
 }
+
 .chart__peak {
   fill: var(--ink);
   font: 600 13px var(--font-mono);

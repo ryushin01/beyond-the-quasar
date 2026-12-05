@@ -78,6 +78,7 @@ onMounted(() => {
   z-index: 150;
   pointer-events: none;
 }
+
 .loader__grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -85,18 +86,22 @@ onMounted(() => {
   width: 100%;
   height: 100%;
 }
+
 .loader__cell {
   background: var(--paper);
+
   /* 칸 사이가 벌어지지 않도록 조금 겹칩니다 */
   outline: 1px solid var(--paper);
   box-shadow: inset 0 0 0 0.5px var(--line);
 }
+
 .loader__label {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
 }
+
 .loader__dot {
   grid-area: 1 / 1;
   width: min(40vw, 18rem);
@@ -104,6 +109,7 @@ onMounted(() => {
   border-radius: 50%;
   background: var(--signal);
 }
+
 .loader__count {
   grid-area: 1 / 1;
   color: var(--ink);

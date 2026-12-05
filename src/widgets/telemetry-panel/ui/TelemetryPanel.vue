@@ -45,7 +45,10 @@ const profile = computed(() => {
   return {
     min,
     max,
-    path: line<{ minute: number; altitude: number }>().x((sample) => x(sample.minute)).y((sample) => y(sample.altitude))(samples) ?? '',
+    path:
+      line<{ minute: number; altitude: number }>()
+        .x((sample) => x(sample.minute))
+        .y((sample) => y(sample.altitude))(samples) ?? '',
   }
 })
 </script>
@@ -67,16 +70,26 @@ const profile = computed(() => {
       <DataRow :label="t('control.altitude')" :value="state ? `${formatNumber(state.altitudeKm, 1)} km` : null" />
       <DataRow :label="t('control.speed')" :value="state ? `${formatNumber(state.speedKmS, 2)} km/s` : null" />
       <DataRow :label="t('control.period')" :value="`${formatNumber(period, 1)} min`" />
-      <DataRow :label="t('control.inclination')" :value="satellite.inclinationDeg === null ? null : `${formatNumber(satellite.inclinationDeg, 2)}°`" />
-      <DataRow :label="t('control.azel')" :value="look ? `${formatNumber(look.azimuth, 1)}° / ${formatNumber(look.elevation, 1)}°` : null" />
+      <DataRow
+        :label="t('control.inclination')"
+        :value="satellite.inclinationDeg === null ? null : `${formatNumber(satellite.inclinationDeg, 2)}°`"
+      />
+      <DataRow
+        :label="t('control.azel')"
+        :value="look ? `${formatNumber(look.azimuth, 1)}° / ${formatNumber(look.elevation, 1)}°` : null"
+      />
       <DataRow :label="t('control.range')" :value="look ? `${formatNumber(look.rangeKm)} km` : null" />
       <DataRow :label="t('control.contact')">
-        <span :class="inContact ? 'telemetry__on' : 'telemetry__off'">{{ inContact ? t('control.inContact') : t('control.noContact') }}</span>
+        <span :class="inContact ? 'telemetry__on' : 'telemetry__off'">{{
+          inContact ? t('control.inContact') : t('control.noContact')
+        }}</span>
       </DataRow>
       <DataRow :label="t('control.tleAge')" :value="t('control.tleAgeValue', { n: tleAge })" />
     </dl>
     <figure class="telemetry__chart">
-      <figcaption class="label-mono">{{ t('control.altitudeProfile') }} · {{ formatNumber(profile.min) }}–{{ formatNumber(profile.max) }} km</figcaption>
+      <figcaption class="label-mono">
+        {{ t('control.altitudeProfile') }} · {{ formatNumber(profile.min) }}–{{ formatNumber(profile.max) }} km
+      </figcaption>
       <svg :viewBox="`0 0 ${WIDTH} ${HEIGHT}`" preserveAspectRatio="none" aria-hidden="true">
         <path :d="profile.path" fill="none" stroke="var(--signal-text)" stroke-width="1.5" vector-effect="non-scaling-stroke" />
       </svg>
@@ -91,6 +104,7 @@ const profile = computed(() => {
   justify-content: space-between;
   gap: 0.5rem;
 }
+
 .telemetry__head {
   display: flex;
   flex-direction: column;
@@ -98,29 +112,36 @@ const profile = computed(() => {
   padding: 0.75rem 1rem;
   border-bottom: 1px solid var(--line);
 }
+
 .telemetry__name {
   margin: 0;
   font: 800 1.25rem/1.1 var(--font-display);
   font-stretch: 100%;
 }
+
 .telemetry__mission {
   margin: 0;
   color: var(--muted);
   font-size: 0.8125rem;
 }
+
 .telemetry__rows {
   margin: 0;
 }
+
 .telemetry__on {
   color: var(--signal-text);
 }
+
 .telemetry__off {
   color: var(--muted);
 }
+
 .telemetry__chart {
   margin: 0;
   padding: 0.625rem 1rem;
 }
+
 .telemetry__chart svg {
   display: block;
   width: 100%;

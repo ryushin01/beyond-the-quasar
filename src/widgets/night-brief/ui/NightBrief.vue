@@ -66,11 +66,13 @@ const moonPath = computed(() => {
   grid-template-columns: minmax(0, 1fr);
   border-top: 1px solid var(--line);
 }
-@media (min-width: 720px) {
+
+@media (width >= 720px) {
   .brief {
     grid-template-columns: minmax(16rem, 1fr) 2fr;
   }
 }
+
 .brief__moon {
   display: flex;
   align-items: center;
@@ -78,24 +80,29 @@ const moonPath = computed(() => {
   padding: 1rem;
   border-bottom: 1px solid var(--line);
 }
+
 .brief__moon-art {
   flex: none;
   width: 5.5rem;
   height: 5.5rem;
 }
+
 .brief__label,
 .brief__phase,
 .brief__illum {
   margin: 0;
 }
+
 .brief__phase {
   font-size: 1.375rem;
   font-weight: 800;
   line-height: 1.2;
 }
+
 .brief__illum {
   font: 500 0.8125rem var(--font-mono);
 }
+
 .brief__tiles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
@@ -103,6 +110,7 @@ const moonPath = computed(() => {
   padding: 0;
   list-style: none;
 }
+
 .brief__tile {
   display: flex;
   flex-direction: column;
@@ -111,15 +119,20 @@ const moonPath = computed(() => {
   padding: 1rem;
   border-bottom: 1px solid var(--line);
   border-left: 1px solid var(--line);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
+
 .brief__tile:hover {
   background: var(--ink);
   color: var(--paper);
 }
+
 .brief__tile:hover .label-mono {
   color: inherit;
 }
+
 .brief__time {
   font: 600 clamp(1.25rem, 1.9vw, 1.875rem) var(--font-mono);
   white-space: nowrap;

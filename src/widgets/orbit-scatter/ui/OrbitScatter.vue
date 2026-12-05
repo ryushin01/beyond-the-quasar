@@ -26,7 +26,9 @@ const GEO_KM = 35786
 const x = computed(() => linearScale([0, 150], [PAD.left, WIDTH.value - PAD.right]))
 const y = computed(() => logScale([200, 200_000], [HEIGHT.value - PAD.bottom, PAD.top], { clamp: true }))
 const xTicks = [0, 30, 60, 90, 120, 150]
-const yTicks = computed(() => (narrow.value ? [200, 1000, 10_000, 100_000] : [200, 500, 1000, 2000, 5000, 10_000, 20_000, 50_000, 100_000, 200_000]))
+const yTicks = computed(() =>
+  narrow.value ? [200, 1000, 10_000, 100_000] : [200, 500, 1000, 2000, 5000, 10_000, 20_000, 50_000, 100_000, 200_000],
+)
 
 const visibleIds = computed(() => new Set(store.apply(props.satellites).map((satellite) => satellite.noradId)))
 
@@ -81,7 +83,11 @@ const tooltipStyle = computed(() => {
   if (!hovered.value) return {}
   const left = (hovered.value.x / WIDTH.value) * 100
   const top = (hovered.value.y / HEIGHT.value) * 100
-  return { left: `${left}%`, top: `${top}%`, transform: `translate(${left > 60 ? 'calc(-100% - 12px)' : '12px'}, ${top > 70 ? 'calc(-100% - 8px)' : '8px'})` }
+  return {
+    left: `${left}%`,
+    top: `${top}%`,
+    transform: `translate(${left > 60 ? 'calc(-100% - 12px)' : '12px'}, ${top > 70 ? 'calc(-100% - 8px)' : '8px'})`,
+  }
 })
 
 const orbitCounts = computed(() => countBy(store.apply(props.satellites), (satellite) => satellite.orbit))
@@ -114,7 +120,9 @@ const summary = computed(() =>
           <line v-for="tick in xTicks" :key="`x${tick}`" :y1="PAD.top" :y2="HEIGHT - PAD.bottom" :x1="x(tick)" :x2="x(tick)" />
         </g>
         <g class="scatter__axis">
-          <text v-for="tick in yTicks" :key="`yl${tick}`" :x="PAD.left - 8" :y="y(tick) + 4" text-anchor="end">{{ formatNumber(tick) }}</text>
+          <text v-for="tick in yTicks" :key="`yl${tick}`" :x="PAD.left - 8" :y="y(tick) + 4" text-anchor="end">
+            {{ formatNumber(tick) }}
+          </text>
           <text v-for="tick in xTicks" :key="`xl${tick}`" :x="x(tick)" :y="HEIGHT - PAD.bottom + 18" text-anchor="middle">{{ tick }}°</text>
           <text :x="WIDTH - PAD.right" :y="HEIGHT - 6" text-anchor="end">{{ t('orbitMap.axisInclination') }}</text>
           <text :x="PAD.left" :y="HEIGHT - 6" text-anchor="start">{{ t('orbitMap.axisAltitude') }}</text>
@@ -129,7 +137,11 @@ const summary = computed(() =>
           v-for="point in points"
           :key="point.satellite.noradId"
           class="scatter__point"
-          :class="{ 'scatter__point--mil': point.military, 'scatter__point--dim': !point.shown, 'scatter__point--on': hovered?.satellite.noradId === point.satellite.noradId }"
+          :class="{
+            'scatter__point--mil': point.military,
+            'scatter__point--dim': !point.shown,
+            'scatter__point--on': hovered?.satellite.noradId === point.satellite.noradId,
+          }"
           :style="{ '--i': point.index }"
         >
           <line v-if="point.bottom - point.top > 12" class="scatter__span" :x1="point.x" :x2="point.x" :y1="point.top" :y2="point.bottom" />
@@ -143,7 +155,12 @@ const summary = computed(() =>
       <div v-if="hovered" class="scatter__tip" :style="tooltipStyle" aria-hidden="true">
         <strong>{{ hovered.satellite.name }}</strong>
         <span>{{ t(`missions.${hovered.satellite.mission}`) }}</span>
-        <span>{{ formatNumber(hovered.satellite.inclinationDeg, 1) }}° · {{ formatNumber(hovered.satellite.perigeeKm) }}–{{ formatNumber(hovered.satellite.apogeeKm) }} km</span>
+        <span
+          >{{ formatNumber(hovered.satellite.inclinationDeg, 1) }}° · {{ formatNumber(hovered.satellite.perigeeKm) }}–{{
+            formatNumber(hovered.satellite.apogeeKm)
+          }}
+          km</span
+        >
       </div>
     </div>
     <div class="scatter__legend">
@@ -158,61 +175,75 @@ const summary = computed(() =>
 .scatter {
   margin: 0;
 }
+
 .scatter__plot {
   position: relative;
   border: 1px solid var(--line);
 }
+
 svg {
   display: block;
   width: 100%;
   height: auto;
 }
+
 .scatter__svg--hit {
   cursor: pointer;
 }
+
 .scatter__grid line {
   stroke: var(--line);
   stroke-width: 1;
 }
+
 .scatter__axis text,
 .scatter__ref text {
   fill: var(--muted);
   font: 400 12px var(--font-mono);
 }
+
 .scatter__ref line {
   stroke: var(--line-strong);
   stroke-dasharray: 2 5;
 }
+
 .scatter__mark {
   fill: var(--signal-text);
   transition: opacity 0.35s ease;
   animation: scatter-in 0.7s var(--ease-out) backwards;
   animation-delay: calc(var(--i) * 5ms);
 }
+
 .scatter__span {
   stroke: var(--signal-text);
   stroke-opacity: 0.45;
   transition: opacity 0.35s ease;
 }
+
 .scatter__point--mil .scatter__mark {
   fill: var(--alert);
 }
+
 .scatter__point--mil .scatter__span {
   stroke: var(--alert);
 }
+
 .scatter__point--dim .scatter__mark,
 .scatter__point--dim .scatter__span {
   opacity: 0.12;
 }
+
 .scatter__point--on .scatter__mark {
   stroke: var(--ink);
   stroke-width: 2;
 }
+
 @keyframes scatter-in {
   from {
     opacity: 0;
   }
 }
+
 .scatter__tip {
   position: absolute;
   z-index: 2;
@@ -226,9 +257,11 @@ svg {
   font-size: 0.75rem;
   pointer-events: none;
 }
+
 .scatter__tip strong {
   font-size: 0.8125rem;
 }
+
 .scatter__legend {
   display: flex;
   flex-wrap: wrap;
@@ -237,11 +270,13 @@ svg {
   margin-top: 0.75rem;
   font-size: 0.8125rem;
 }
+
 .scatter__legend > span {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
 }
+
 .scatter__key {
   display: inline-block;
   width: 0.625rem;
@@ -249,11 +284,13 @@ svg {
   background: var(--signal-text);
   border-radius: 50%;
 }
+
 .scatter__key--mil {
   background: var(--alert);
   border-radius: 0;
   transform: rotate(45deg);
 }
+
 .scatter__hint {
   color: var(--muted);
 }

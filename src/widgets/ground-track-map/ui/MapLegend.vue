@@ -31,38 +31,46 @@ const { t } = useI18n()
   list-style: none;
   font: 400 0.6875rem var(--font-mono);
 }
+
 .map__legend li {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
 }
+
 .key {
   display: inline-block;
   width: 8px;
   height: 8px;
 }
+
 .key--tracked {
   background: var(--signal);
   border-radius: 50%;
   box-shadow: 0 0 0 1px var(--ink);
 }
+
 .key--mil {
   background: var(--alert);
   transform: rotate(45deg);
 }
+
 .key--other {
   background: var(--ink);
   border-radius: 50%;
   width: 5px;
   height: 5px;
 }
+
 .key--site {
   border: 1.5px solid var(--ink);
 }
+
 .key--night {
   background: var(--night);
   box-shadow: inset 0 0 0 1px var(--line-strong);
 }
+
 .key--track {
   width: 14px;
   height: 0;

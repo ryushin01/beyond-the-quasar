@@ -130,6 +130,7 @@ defineExpose({ focus: () => input.value?.focus() })
   color: var(--ink);
   border: 1px solid var(--line-strong);
 }
+
 .palette__input {
   width: 100%;
   padding: 1rem;
@@ -140,10 +141,12 @@ defineExpose({ focus: () => input.value?.focus() })
   font: 600 1.125rem var(--font-sans);
   outline: none;
 }
+
 .palette__input::placeholder {
   color: var(--muted);
   font-weight: 400;
 }
+
 .palette__list {
   flex: 1;
   min-height: 0;
@@ -152,6 +155,7 @@ defineExpose({ focus: () => input.value?.focus() })
   overflow-y: auto;
   list-style: none;
 }
+
 .palette__option {
   display: flex;
   align-items: center;
@@ -163,24 +167,29 @@ defineExpose({ focus: () => input.value?.focus() })
   cursor: pointer;
   transition: padding-left 0.3s var(--ease-out);
 }
+
 .palette__option[aria-selected='true'] {
   padding-left: 1.375rem;
   box-shadow: inset 4px 0 0 var(--signal);
   background: var(--paper);
 }
+
 .palette__name {
   font-weight: 600;
   font-size: 0.9375rem;
 }
+
 .palette__option--mil .palette__name::before {
   content: '◆ ';
   color: var(--alert);
 }
+
 .palette__kind {
   flex: none;
   color: var(--muted);
   font: 400 0.75rem var(--font-mono);
 }
+
 .palette__foot {
   margin: 0;
   padding: 0.5rem 1rem;

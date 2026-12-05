@@ -89,7 +89,10 @@ function trackIt(satellite: Satellite): void {
             <DataRow :label="t('catalog.apogee')" :value="opened.apogeeKm === null ? null : `${formatNumber(opened.apogeeKm)} km`" />
             <DataRow :label="t('catalog.perigee')" :value="opened.perigeeKm === null ? null : `${formatNumber(opened.perigeeKm)} km`" />
             <DataRow :label="t('catalog.period')" :value="opened.periodMin === null ? null : `${formatNumber(opened.periodMin, 1)} min`" />
-            <DataRow :label="t('catalog.inclination')" :value="opened.inclinationDeg === null ? null : `${formatNumber(opened.inclinationDeg, 2)}°`" />
+            <DataRow
+              :label="t('catalog.inclination')"
+              :value="opened.inclinationDeg === null ? null : `${formatNumber(opened.inclinationDeg, 2)}°`"
+            />
             <DataRow :label="t('catalog.rcs')" :value="opened.rcsM2 === null ? null : `${formatNumber(opened.rcsM2, 2)} m²`" />
           </dl>
         </div>
@@ -111,11 +114,13 @@ function trackIt(satellite: Satellite): void {
   letter-spacing: -0.02em;
   text-transform: uppercase;
 }
+
 .gallery__empty {
   padding: 3rem 0;
   color: #a7b2bf;
   font-size: 1.125rem;
 }
+
 /* 칸 사이를 1px 선으로만 나눈 타일 격자(참고 사이트의 선택 패널) */
 .gallery {
   display: grid;
@@ -126,19 +131,25 @@ function trackIt(satellite: Satellite): void {
   background: #1d2026;
   list-style: none;
 }
+
 .plate-move,
 .plate-enter-active,
 .plate-leave-active {
-  transition: transform 0.6s var(--ease-out), opacity 0.35s ease;
+  transition:
+    transform 0.6s var(--ease-out),
+    opacity 0.35s ease;
 }
+
 .plate-enter-from,
 .plate-leave-to {
   opacity: 0;
   transform: translateY(1.5rem) scale(0.96);
 }
+
 .plate-leave-active {
   position: absolute;
 }
+
 .detail {
   width: min(32rem, 94vw);
   max-height: 90vh;
@@ -147,38 +158,48 @@ function trackIt(satellite: Satellite): void {
   background: var(--raised);
   color: var(--ink);
 }
+
 .detail__head {
   padding: 1.25rem 1rem 1rem;
   border-bottom: 1px solid var(--line);
 }
+
 .detail__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
+
 .detail__share {
   margin-right: auto;
 }
+
 .detail__head .label-mono {
   margin: 0;
 }
+
 .detail__title {
   margin: 0.25rem 0 0.625rem;
   font: 800 1.75rem/1.1 var(--font-display);
 }
+
 .detail__wire {
   margin-top: 0.875rem;
 }
+
 .detail__rows {
   flex: 1;
   overflow-y: auto;
 }
+
 .detail__rows:focus-visible {
   outline-offset: -3px;
 }
+
 .detail__list {
   margin: 0;
 }
+
 .detail__actions {
   border-top: 1px solid var(--line);
 }

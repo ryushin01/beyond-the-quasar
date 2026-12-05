@@ -48,8 +48,8 @@ function readColors(): GlobeColors {
 }
 
 // 궤도 고리는 필터가 바뀔 때만 다시 계산하고, 위성 위치는 시계에 맞춰 옮깁니다.
-const paths = computed(() =>
-  new Map(shown.value.map((satellite) => [satellite.noradId, orbitPath(toSatrec(satellite.line1, satellite.line2), now.value)])),
+const paths = computed(
+  () => new Map(shown.value.map((satellite) => [satellite.noradId, orbitPath(toSatrec(satellite.line1, satellite.line2), now.value)])),
 )
 watch(
   () => shown.value.map((satellite) => satellite.noradId).join(),
@@ -107,11 +107,10 @@ watch([paths, scene], () => draw())
 watch([width, height, scene], ([w, h, ready]) => ready?.resize(w, h))
 
 // 밝은·어두운 화면을 바꾸면 선 색도 따라 바꿉니다.
-useMutationObserver(
-  document.documentElement,
-  () => scene.value?.setColors(readColors()),
-  { attributes: true, attributeFilter: ['data-theme'] },
-)
+useMutationObserver(document.documentElement, () => scene.value?.setColors(readColors()), {
+  attributes: true,
+  attributeFilter: ['data-theme'],
+})
 
 // three.js를 받는 사이 화면을 떠나면, 받은 뒤에 장면을 만들지 않습니다.
 let unmounted = false
@@ -140,10 +139,22 @@ onBeforeUnmount(() => {
       <canvas v-show="!unsupported" ref="canvas" class="globe__canvas" role="img" :aria-label="summary" />
       <p v-if="unsupported" class="globe__fallback">{{ t('orbitGlobe.unsupported') }}</p>
       <div class="globe__tools" role="group" :aria-label="t('orbitGlobe.tools')">
-        <button type="button" class="globe__btn" :aria-label="t('orbitGlobe.rotateLeft')" :disabled="!scene" @click="scene?.rotate(-Math.PI / 8)">
+        <button
+          type="button"
+          class="globe__btn"
+          :aria-label="t('orbitGlobe.rotateLeft')"
+          :disabled="!scene"
+          @click="scene?.rotate(-Math.PI / 8)"
+        >
           <q-icon :name="symSharpChevronLeft" size="1.125rem" />
         </button>
-        <button type="button" class="globe__btn" :aria-label="t('orbitGlobe.rotateRight')" :disabled="!scene" @click="scene?.rotate(Math.PI / 8)">
+        <button
+          type="button"
+          class="globe__btn"
+          :aria-label="t('orbitGlobe.rotateRight')"
+          :disabled="!scene"
+          @click="scene?.rotate(Math.PI / 8)"
+        >
           <q-icon :name="symSharpChevronRight" size="1.125rem" />
         </button>
         <button type="button" class="globe__btn" :aria-label="t('orbitGlobe.zoomIn')" :disabled="!scene" @click="scene?.zoom(1 / 1.3)">
@@ -166,11 +177,13 @@ onBeforeUnmount(() => {
 .globe {
   margin: 0;
 }
+
 .globe__frame {
   position: relative;
   height: clamp(22rem, 62vh, 36rem);
   border: 1px solid var(--line);
 }
+
 .globe__canvas {
   display: block;
   width: 100%;
@@ -178,9 +191,11 @@ onBeforeUnmount(() => {
   cursor: grab;
   touch-action: none;
 }
+
 .globe__canvas:active {
   cursor: grabbing;
 }
+
 .globe__fallback {
   display: grid;
   place-items: center;
@@ -190,6 +205,7 @@ onBeforeUnmount(() => {
   color: var(--muted);
   text-align: center;
 }
+
 .globe__tools {
   position: absolute;
   top: 0.75rem;
@@ -198,6 +214,7 @@ onBeforeUnmount(() => {
   border: 1px solid var(--line-strong);
   background: var(--paper);
 }
+
 .globe__btn {
   display: inline-grid;
   place-items: center;
@@ -208,13 +225,16 @@ onBeforeUnmount(() => {
   color: var(--ink);
   cursor: pointer;
 }
-.globe__btn:hover:not(:disabled) {
-  background: var(--raised);
-}
+
 .globe__btn:disabled {
   color: var(--muted);
   cursor: default;
 }
+
+.globe__btn:hover:not(:disabled) {
+  background: var(--raised);
+}
+
 .globe__legend {
   display: flex;
   flex-wrap: wrap;
@@ -223,11 +243,13 @@ onBeforeUnmount(() => {
   margin-top: 0.75rem;
   font-size: 0.8125rem;
 }
+
 .globe__legend > span {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
 }
+
 .globe__key {
   display: inline-block;
   width: 0.625rem;
@@ -235,11 +257,13 @@ onBeforeUnmount(() => {
   background: var(--signal-text);
   border-radius: 50%;
 }
+
 .globe__key--mil {
   background: var(--alert);
   border-radius: 0;
   transform: rotate(45deg);
 }
+
 .globe__hint {
   color: var(--muted);
 }

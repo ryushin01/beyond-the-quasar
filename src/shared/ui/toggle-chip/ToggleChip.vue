@@ -28,21 +28,28 @@ defineEmits<{ toggle: [] }>()
   color: var(--ink);
   font: 500 0.8125rem/1.2 var(--font-sans);
   cursor: pointer;
-  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease;
 }
+
 .chip:hover {
   border-color: var(--ink);
 }
+
 .chip--on {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--paper);
 }
+
 .chip--alert.chip--on {
   background: var(--alert);
   border-color: var(--alert);
   color: #000;
 }
+
 .chip__count {
   font: 400 0.75rem var(--font-mono);
   opacity: 0.85;

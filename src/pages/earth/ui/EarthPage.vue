@@ -56,9 +56,14 @@ function next(): void {
 
 useEventListener(window, 'scroll', onScroll, { passive: true })
 // 창 크기가 바뀔 때는 장만 다시 고르고 맞춰 서지는 않습니다(Lighthouse 전체 화면 캡처처럼 화면 높이가 크게 바뀔 때 스크롤이 튀지 않게).
-useEventListener(window, 'resize', () => {
-  if (!frame) frame = requestAnimationFrame(measure)
-}, { passive: true })
+useEventListener(
+  window,
+  'resize',
+  () => {
+    if (!frame) frame = requestAnimationFrame(measure)
+  },
+  { passive: true },
+)
 
 onMounted(measure)
 onBeforeUnmount(() => {
@@ -93,19 +98,22 @@ onBeforeUnmount(() => {
   /* 참고 사이트는 화면 폭 1920px을 기준으로 모든 크기를 비례해 줄입니다. 좁은 화면은 414px 기준입니다. */
   --u: calc(100vw / 1920);
   --earth-ink: #d5e0ff;
-  --earth-line: rgb(213 224 255 / 0.1);
+  --earth-line: rgb(213 224 255 / 10%);
   --earth-sans: 'Hanken Grotesk', 'A2Z', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --earth-mono: 'Commit Mono', 'BTQ Coding', 'Nanum Gothic Coding', ui-monospace, monospace;
   --frame: calc(40 * var(--u));
   --frame-top: calc(var(--chrome-height) + 0.5rem);
   --bevel: calc(40 * var(--u));
   --bar: calc(64 * var(--u));
+
   position: relative;
+
   /* 반투명 헤더 뒤로 장면이 이어지도록 본문 여백을 되돌립니다 */
   margin-top: calc(-1 * var(--chrome-height));
   background: #020a18;
   color: var(--earth-ink);
 }
+
 .earth__sticky,
 .earth__copies {
   position: sticky;
@@ -114,18 +122,21 @@ onBeforeUnmount(() => {
   margin-bottom: -100svh;
   overflow: hidden;
 }
+
 .earth__copies {
   z-index: 2;
   pointer-events: none;
 }
+
 .earth__section {
   height: 100svh;
 }
+
 .earth__section:focus {
   outline: none;
 }
 
-@media (max-width: 767px) {
+@media (width <= 767px) {
   .earth {
     --u: calc(100vw / 414);
     --frame: calc(12 * var(--u));

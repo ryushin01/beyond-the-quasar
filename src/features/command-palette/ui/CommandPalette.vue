@@ -34,7 +34,14 @@ useEventListener(document, 'keydown', (event: KeyboardEvent) => {
     <kbd class="trigger__key" aria-hidden="true">{{ isMac ? '⌘K' : 'Ctrl K' }}</kbd>
   </button>
 
-  <q-dialog v-model="open" :aria-label="t('palette.label')" position="top" transition-show="fade" transition-hide="fade" @show="body?.focus()">
+  <q-dialog
+    v-model="open"
+    :aria-label="t('palette.label')"
+    position="top"
+    transition-show="fade"
+    transition-hide="fade"
+    @show="body?.focus()"
+  >
     <CommandPaletteBody ref="body" class="palette-offset" @close="open = false" />
   </q-dialog>
 </template>
@@ -54,19 +61,23 @@ useEventListener(document, 'keydown', (event: KeyboardEvent) => {
   font: 500 0.8125rem var(--font-sans);
   cursor: pointer;
 }
+
 .trigger:hover {
   color: var(--signal-text);
 }
+
 .trigger__key {
   padding: 0.0625rem 0.3125rem;
   border: 1px solid var(--line-strong);
   color: var(--muted);
   font: 400 0.6875rem var(--font-mono);
 }
+
 .palette-offset {
   margin-top: 12vh;
 }
-@media (max-width: 860px) {
+
+@media (width <= 860px) {
   /* 좁은 화면에서는 아이콘만 남기되 접근 가능한 이름은 유지합니다. */
   .trigger__label {
     position: absolute;
@@ -76,6 +87,7 @@ useEventListener(document, 'keydown', (event: KeyboardEvent) => {
     clip-path: inset(50%);
     white-space: nowrap;
   }
+
   .trigger__key {
     display: none;
   }

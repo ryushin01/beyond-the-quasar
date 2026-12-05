@@ -62,7 +62,9 @@ useGsapContext(
       <span v-for="(letter, index) in WORD" :key="index" class="footer__letter">{{ letter }}</span>
     </div>
     <div class="footer__notes">
-      <p><a class="footer__credits" :href="SOURCES_URL">{{ t('home.credits') }}</a></p>
+      <p>
+        <a class="footer__credits" :href="SOURCES_URL">{{ t('home.credits') }}</a>
+      </p>
       <p>{{ t('home.disclaimer') }}</p>
     </div>
   </footer>
@@ -76,6 +78,7 @@ useGsapContext(
   color: #fff;
   overflow: hidden;
 }
+
 .footer__top {
   display: flex;
   flex-wrap: wrap;
@@ -83,12 +86,14 @@ useGsapContext(
   justify-content: space-between;
   gap: 1rem;
 }
+
 .footer__lead {
   margin: 0;
   font-size: clamp(1.5rem, 3vw, 2.75rem);
   font-weight: 800;
   letter-spacing: -0.02em;
 }
+
 .footer__cta {
   display: inline-flex;
   align-items: center;
@@ -99,13 +104,18 @@ useGsapContext(
   border-radius: 999px;
   font-weight: 700;
   text-decoration: none;
-  transition: background-color 0.25s ease, color 0.25s ease, transform 0.5s var(--ease-out);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.5s var(--ease-out);
 }
+
 .footer__cta:hover {
   background: var(--signal);
   color: var(--on-signal);
   transform: scale(1.05);
 }
+
 .footer__giant {
   display: flex;
   justify-content: space-between;
@@ -116,22 +126,26 @@ useGsapContext(
   letter-spacing: -0.03em;
   user-select: none;
 }
+
 .footer__letter {
   display: inline-block;
 }
+
 .footer__notes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   gap: 0.75rem var(--gutter);
   padding-top: 1rem;
-  border-top: 1px solid rgb(255 255 255 / 0.25);
+  border-top: 1px solid rgb(255 255 255 / 25%);
   color: #bdbdbd;
   font-size: 0.8125rem;
   line-height: 1.5;
 }
+
 .footer__notes p {
   margin: 0;
 }
+
 .footer__credits {
   text-decoration: underline;
   text-underline-offset: 0.2em;

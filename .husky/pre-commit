@@ -1,0 +1,2 @@
+# 스테이징된 파일에만 oxlint·eslint·stylelint --fix와 prettier를 실행합니다. 설정은 package.json의 "lint-staged".
+bunx lint-staged

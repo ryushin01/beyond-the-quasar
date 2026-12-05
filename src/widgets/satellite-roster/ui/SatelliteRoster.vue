@@ -44,6 +44,7 @@ const visible = computed(() => store.apply(props.satellites))
   min-height: 0;
   flex: 1;
 }
+
 .roster__count {
   margin: 0;
   padding: 0.5rem 1rem;
@@ -51,11 +52,13 @@ const visible = computed(() => store.apply(props.satellites))
   color: var(--muted);
   font: 500 0.75rem var(--font-mono);
 }
+
 .roster__empty {
   margin: 0;
   padding: 1rem;
   font-size: 0.875rem;
 }
+
 .roster__list {
   flex: 1;
   min-height: 0;
@@ -64,14 +67,17 @@ const visible = computed(() => store.apply(props.satellites))
   overflow-y: auto;
   list-style: none;
 }
+
 .roster__row {
   position: relative;
 }
+
 .roster__watch {
   position: absolute;
   right: 0.5rem;
   bottom: 0.375rem;
 }
+
 .roster__item {
   position: relative;
   display: grid;
@@ -85,29 +91,37 @@ const visible = computed(() => store.apply(props.satellites))
   color: var(--ink);
   text-align: left;
   cursor: pointer;
-  transition: padding-left 0.3s var(--ease-out), background-color 0.15s ease;
+  transition:
+    padding-left 0.3s var(--ease-out),
+    background-color 0.15s ease;
 }
+
 .roster__item:hover {
   padding-left: 1.375rem;
   background: var(--raised);
 }
+
 .roster__item:focus-visible {
   outline-offset: -3px;
 }
+
 .roster__item[aria-pressed='true'] {
   padding-left: 1.375rem;
   background: var(--raised);
   box-shadow: inset 4px 0 0 var(--signal);
 }
+
 .roster__name {
   font-weight: 600;
   font-size: 0.875rem;
   line-height: 1.3;
 }
+
 .roster__id {
   color: var(--muted);
   font: 400 0.75rem var(--font-mono);
 }
+
 .roster__tags {
   grid-column: 1 / -1;
 }

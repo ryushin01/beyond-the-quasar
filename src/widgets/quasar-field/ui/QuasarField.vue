@@ -24,7 +24,13 @@ const pointer = { x: 0.72, y: 0.5, tx: 0.72, ty: 0.5, power: 0 }
 function setup(): boolean {
   gl = canvas.value?.getContext('webgl', { antialias: false, powerPreference: 'low-power' }) ?? null
   if (!gl) return false
-  const found = createFullscreenShader(gl, VERTEX_SHADER, FRAGMENT_SHADER, ['uResolution', 'uPointer', 'uPointerPower', 'uTime', 'uProgress'])
+  const found = createFullscreenShader(gl, VERTEX_SHADER, FRAGMENT_SHADER, [
+    'uResolution',
+    'uPointer',
+    'uPointerPower',
+    'uTime',
+    'uProgress',
+  ])
   if (!found) return false
   uniforms = found
   return true
@@ -123,16 +129,17 @@ onBeforeUnmount(() => {
   overflow: hidden;
   background: #000;
 }
+
 .field__canvas {
   display: block;
   width: 100%;
   height: 100%;
 }
+
 .field__fallback {
   width: 100%;
   height: 100%;
   background:
-    radial-gradient(ellipse 45% 12% at 68% 50%, #1a3fe0, transparent 70%),
-    radial-gradient(circle at 68% 50%, #fff 0, transparent 6%);
+    radial-gradient(ellipse 45% 12% at 68% 50%, #1a3fe0, transparent 70%), radial-gradient(circle at 68% 50%, #fff 0, transparent 6%);
 }
 </style>

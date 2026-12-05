@@ -39,6 +39,7 @@ onBeforeUnmount(() => clearTimeout(timer))
   gap: 0.5rem;
   flex-wrap: wrap;
 }
+
 .share__btn {
   display: inline-flex;
   align-items: center;
@@ -51,10 +52,12 @@ onBeforeUnmount(() => clearTimeout(timer))
   font: 500 0.75rem var(--font-sans);
   cursor: pointer;
 }
+
 .share__btn:hover {
   background: var(--ink);
   color: var(--paper);
 }
+
 .share__status {
   color: var(--signal-text);
   font: 500 0.75rem var(--font-sans);

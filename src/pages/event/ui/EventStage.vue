@@ -7,7 +7,12 @@ import { useMotionPreference, useVisibleFrameLoop } from '@/shared/motion'
 
 import { FRAGMENT_SHADER, VERTEX_SHADER } from '../lib/shader'
 
-const props = withDefaults(defineProps<{ mix?: number; fall?: number; dim?: number; allowSoftware?: boolean }>(), { mix: 0, fall: 0, dim: 0, allowSoftware: false })
+const props = withDefaults(defineProps<{ mix?: number; fall?: number; dim?: number; allowSoftware?: boolean }>(), {
+  mix: 0,
+  fall: 0,
+  dim: 0,
+  allowSoftware: false,
+})
 
 const UNIFORMS = ['uResolution', 'uTime', 'uMix', 'uFall', 'uDim'] as const
 /** 모션을 멈췄을 때 고정해 두는 장면 시각 */
@@ -35,7 +40,12 @@ let disposed = false
 
 function setup(): boolean {
   // GPU 가속이 없으면 광선 적분이 CPU에서 돌아 화면이 멈추므로 정적 대체 화면을 씁니다.
-  gl = canvas.value?.getContext('webgl', { antialias: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !props.allowSoftware }) ?? null
+  gl =
+    canvas.value?.getContext('webgl', {
+      antialias: false,
+      powerPreference: 'high-performance',
+      failIfMajorPerformanceCaveat: !props.allowSoftware,
+    }) ?? null
   if (!gl) return false
   const found = createFullscreenShader(gl, VERTEX_SHADER, FRAGMENT_SHADER, UNIFORMS)
   if (!found) return false
@@ -168,17 +178,18 @@ onBeforeUnmount(() => {
   overflow: hidden;
   background: #00030c;
 }
+
 .stage__canvas {
   display: block;
   width: 100%;
   height: 100%;
 }
+
 .stage__fallback {
   width: 100%;
   height: 100%;
   background:
-    radial-gradient(circle at 50% 42%, transparent 0 14%, rgb(26 63 224 / 0.9) 15%, transparent 19%),
-    radial-gradient(ellipse 80% 30% at 50% 70%, rgb(20 48 170 / 0.5), transparent 70%),
-    #00030c;
+    radial-gradient(circle at 50% 42%, transparent 0 14%, rgb(26 63 224 / 90%) 15%, transparent 19%),
+    radial-gradient(ellipse 80% 30% at 50% 70%, rgb(20 48 170 / 50%), transparent 70%), #00030c;
 }
 </style>

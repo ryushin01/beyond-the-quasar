@@ -51,6 +51,7 @@ const activeNumber = computed(() => pad(props.active + 1))
     var(--cut) 1px
   );
 }
+
 .event__bar {
   position: absolute;
   left: var(--frame-inset);
@@ -63,13 +64,15 @@ const activeNumber = computed(() => pad(props.active + 1))
   height: 3rem;
   padding: 0 calc(var(--cut) + 0.75rem);
   border-top: 1px solid var(--hud-line);
+
   /* 스크롤되는 본문이 지나가도 글자가 겹쳐 읽히지 않게 합니다 */
-  background: rgb(0 3 12 / 0.86);
+  background: rgb(0 3 12 / 86%);
   color: var(--hud-text);
   font: 500 0.75rem var(--font-mono);
   text-transform: uppercase;
 }
-@media (max-width: 899px) {
+
+@media (width <= 899px) {
   .event__bar-center {
     display: none;
   }

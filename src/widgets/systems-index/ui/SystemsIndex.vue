@@ -50,20 +50,24 @@ useGsapContext(root, () => {
   background: var(--paper);
   color: var(--ink);
 }
+
 .systems__eyebrow {
   margin: 0 0 2rem;
   font: 500 0.8125rem var(--font-mono);
   color: var(--muted);
 }
+
 .systems__list {
   margin: 0;
   padding: 0;
   list-style: none;
   border-bottom: 1px solid var(--line-strong);
 }
+
 .systems__row {
   border-top: 1px solid var(--line-strong);
 }
+
 .systems__link {
   position: relative;
   display: grid;
@@ -74,8 +78,11 @@ useGsapContext(root, () => {
   isolation: isolate;
   color: var(--ink);
   text-decoration: none;
-  transition: color 0.3s ease, padding 0.6s var(--ease-out);
+  transition:
+    color 0.3s ease,
+    padding 0.6s var(--ease-out);
 }
+
 /* 호버하면 아래에서 판이 차오르며 글자색이 뒤집힙니다 */
 .systems__link::before {
   content: '';
@@ -87,46 +94,57 @@ useGsapContext(root, () => {
   transform-origin: bottom;
   transition: transform 0.55s var(--ease-out);
 }
+
 .systems__link:hover,
 .systems__link:focus-visible {
   padding-inline: 1.5rem;
   color: var(--paper);
 }
+
 .systems__link:hover::before,
 .systems__link:focus-visible::before {
   transform: scaleY(1);
 }
+
 .systems__code {
   font: 500 0.8125rem var(--font-mono);
 }
+
 .systems__title {
   font-size: clamp(1.875rem, 5vw, 5rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.02em;
 }
+
 .systems__desc {
   font-size: clamp(0.9375rem, 1.2vw, 1.125rem);
   line-height: 1.45;
 }
+
 .systems__arrow {
   justify-self: end;
   font-size: clamp(1.75rem, 3vw, 3rem);
   transition: transform 0.55s var(--ease-out);
 }
+
 .systems__link:hover .systems__arrow {
   transform: translate(0.25rem, -0.25rem) rotate(45deg);
 }
-@media (max-width: 760px) {
+
+@media (width <= 760px) {
   .systems__link {
     grid-template-columns: minmax(0, 1fr) auto;
   }
+
   .systems__code {
     grid-column: 1 / -1;
   }
+
   .systems__desc {
     grid-column: 1;
   }
+
   .systems__arrow {
     grid-column: 2;
     grid-row: 2;
