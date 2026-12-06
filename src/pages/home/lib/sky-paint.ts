@@ -33,7 +33,7 @@ interface NameAnchor {
 const LINE = 'rgb(26 63 224 / 0.62)'
 const PLANET = '#1a3fe0'
 const MONO = '"Roboto Mono Variable", "BTQ Coding", "Nanum Gothic Coding", monospace'
-const DISPLAY = '"Oswald Variable", "Orbit", system-ui, sans-serif'
+const DISPLAY = '"Saira Condensed", "Orbit", system-ui, sans-serif'
 const COMPASS_POINTS: readonly (readonly [number, Compass])[] = [
   [0, 'north'],
   [90, 'east'],

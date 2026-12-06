@@ -1,7 +1,7 @@
 # 🔵 Beyond the Quasar
 
 [![CI](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.5.5-1a3fe0)
+![version](https://img.shields.io/badge/version-1.5.6-1a3fe0)
 ![Histoire](https://img.shields.io/badge/Histoire-1.0_beta-34D399)
 
 군사·항법·기상·통신 위성을 추적하고 오늘 밤의 하늘을 관측하는 위성 관제·천체 관측 웹 앱입니다.
@@ -103,7 +103,7 @@
 | 프레임워크    | Vue 3.5, Quasar 2, TypeScript 6, Vite 7, Vue Router 5                                                                                     |
 | 상태·데이터   | Pinia 4, TanStack Query 5, VueUse                                                                                                         |
 | 궤도·천체     | satellite.js 7(SGP4), Astronomy Engine, d3-geo, world-atlas, three.js(3D 궤도)                                                            |
-| 스타일·다국어 | UnoCSS, vue-i18n 11, 웹 폰트 Oswald·Gothic A1(영문)·에이투지체(한글)·Roboto Mono·Nanum Gothic Coding                                      |
+| 스타일·다국어 | UnoCSS, vue-i18n 11, 웹 폰트 Saira Condensed(영문)·에이투지체(한글)·Roboto Mono·Nanum Gothic Coding                                       |
 | 모션          | GSAP 3(ScrollTrigger), Lenis, WebGL 셰이더                                                                                                |
 | 품질          | oxlint, eslint-plugin-vuejs-accessibility, vue-tsc, Vitest, Vue Test Utils, Cypress(컴포넌트), Playwright, axe, size-limit, Lighthouse CI |
 | 모니터링      | Sentry(DSN이 있을 때만), web-vitals                                                                                                       |
@@ -178,8 +178,7 @@ src/
 
 | 글꼴                                       | 쓰는 곳                                                             | 굵기                |
 | ------------------------------------------ | ------------------------------------------------------------------- | ------------------- |
-| Oswald                                     | 영문 제목                                                           | 200~700 가변        |
-| Gothic A1                                  | 영문·숫자 본문 (영문 글자만 받음)                                   | 400·700             |
+| Saira Condensed                            | 영문·숫자 제목·본문 (영문 글자만 받음)                              | 300~800             |
 | 에이투지체 (A2Z)                           | 한글 제목·본문                                                      | 300·400·600·700·800 |
 | Roboto Mono                                | 좌표·시각 (영문·숫자)                                               | 100~700 가변        |
 | 나눔고딕코딩 (화면 글자 파일은 BTQ Coding) | 좌표·시각 (한글)                                                    | 400·700             |
@@ -200,9 +199,8 @@ src/
 | 천체 계산 (Astronomy calculations)                                                                                                                    | Astronomy Engine (Don Cross)                                                 | MIT                                                       | [cosinekitty/astronomy](https://github.com/cosinekitty/astronomy)               |
 | 세계 지도 (World map)                                                                                                                                 | Natural Earth                                                                | 퍼블릭 도메인 (Public domain)                             | [naturalearthdata.com](https://www.naturalearthdata.com)                        |
 | 쿼사르 ULAS J1120+0641 상상도 (Quasar artist's impression; 파비콘·로고·앱 아이콘, 정사각형으로 잘라 줄임 / cropped and resized)                       | ESO/M. Kornmesser                                                            | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [ESO eso1122a](https://www.eso.org/public/images/eso1122a/)                     |
-| Oswald 글꼴 (font)                                                                                                                                    | The Oswald Project Authors                                                   | SIL OFL 1.1                                               | [googlefonts/OswaldFont](https://github.com/googlefonts/OswaldFont)             |
+| Saira Condensed 글꼴 (font)                                                                                                                           | Omnibus-Type                                                                 | SIL OFL 1.1                                               | [Omnibus-Type/Saira-Condensed](https://github.com/Omnibus-Type/Saira-Condensed) |
 | Roboto Mono 글꼴 (font)                                                                                                                               | The Roboto Mono Project Authors                                              | SIL OFL 1.1                                               | [googlefonts/robotomono](https://github.com/googlefonts/robotomono)             |
-| Gothic A1 글꼴 (font)                                                                                                                                 | HanYang I&C                                                                  | SIL OFL 1.1                                               | [Google Fonts](https://fonts.google.com/specimen/Gothic+A1)                     |
 | Nanum Gothic Coding (나눔고딕코딩) 글꼴 (font; 화면 글자만 남기고 'BTQ Coding'으로 이름을 바꾼 파일 포함 / includes a subset renamed to 'BTQ Coding') | NHN (NAVER), designed by Sandoll Communications                              | SIL OFL 1.1                                               | [google/fonts](https://github.com/google/fonts/tree/main/ofl/nanumgothiccoding) |
 | Hanken Grotesk 글꼴 (font; 레퍼런스의 유료 Grotesk·Magnetik 대신 / replaces the reference sites' commercial Grotesk and Magnetik)                     | The Hanken Grotesk Project Authors                                           | SIL OFL 1.1                                               | [Fontsource](https://fontsource.org/fonts/hanken-grotesk)                       |
 | Commit Mono 글꼴 (font; 레퍼런스와 같은 무료 글꼴을 Fontsource에서 받음 / same free font as the reference, from Fontsource)                           | Eigil Nikolajsen                                                             | SIL OFL 1.1                                               | [Fontsource](https://fontsource.org/fonts/commit-mono)                          |

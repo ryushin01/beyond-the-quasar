@@ -1,5 +1,10 @@
 # 버전 기록
 
+## 1.5.6 (2026-12-06)
+
+- 변경: 화면별 폰트 적용 — 영문 제목·본문을 Oswald·Gothic A1에서 Saira Condensed(OFL, 라틴 300~800)로 바꿈. 한글 에이투지체, 좌표·시각의 Roboto Mono·BTQ Coding, 「우주에서 지구를 보다」 화면의 Hanken Grotesk·Commit Mono는 그대로. 궤도 하늘 캔버스 글자(`sky-paint.ts`)도 같은 글꼴로 맞춤
+- 제거: 안 쓰는 `@fontsource-variable/oswald`·`@fontsource/gothic-a1`
+
 ## 1.5.5 (2026-12-06)
 
 - 의존성: Dependabot 갱신을 같은 내용으로 반영 — `@sentry/browser` ^11.16.0 → ^11.17.0, `@tanstack/vue-query` ^5.108.2 → ^5.108.4, `@vueuse/core` ^15.0.0 → ^15.1.0, `lenis` ^1.3.27 → ^1.3.28, `@typescript-eslint/parser` ^8.73.0 → ^8.74.0, `oxlint` ^1.94.0 → ^1.95.0
