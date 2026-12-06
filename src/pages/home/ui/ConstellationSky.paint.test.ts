@@ -40,7 +40,7 @@ describe('ConstellationSky 그리기', () => {
     expect(fingerprint(calls)).toMatchInlineSnapshot(`
       {
         "calls": 1299,
-        "sha256": "b3ab5df81441a3b3",
+        "sha256": "57e28313a2b1a7fa",
       }
     `)
 
@@ -53,7 +53,7 @@ describe('ConstellationSky 그리기', () => {
     expect(fingerprint(calls)).toMatchInlineSnapshot(`
       {
         "calls": 1348,
-        "sha256": "c397beacab33d40e",
+        "sha256": "016ccc75a26312c8",
       }
     `)
     wrapper.unmount()

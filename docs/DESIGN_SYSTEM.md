@@ -16,7 +16,7 @@ EnduroSat Space Service(endurosat.com)를 참고한 어두운 관제 화면입�
 
 ## 글꼴
 
-제목은 Oswald Variable + 에이투지체, 본문은 Gothic A1 + 에이투지체, 좌표·시각은 Roboto Mono Variable + BTQ Coding(나눔고딕코딩을 줄인 파일)입니다(`--font-display`, `--font-sans`, `--font-mono`). 웹 글꼴을 받기 전에는 운영체제 글꼴로 대체합니다. 화면 글자를 바꾸면 `bun run fonts`를 다시 돌립니다(빠지면 `src/app/styles/fonts.test.ts` 실패). 나눔고딕코딩은 OFL 예약 이름 때문에 이름을 바꾸고 저작권 표기는 남깁니다.
+제목·본문은 영문 Saira Condensed(라틴 300~800) + 한글 에이투지체, 좌표·시각은 Roboto Mono Variable + BTQ Coding(나눔고딕코딩을 줄인 파일)입니다(`--font-display`, `--font-sans`, `--font-mono`). 웹 글꼴을 받기 전에는 운영체제 글꼴로 대체합니다. 화면 글자를 바꾸면 `bun run fonts`를 다시 돌립니다(빠지면 `src/app/styles/fonts.test.ts` 실패). 나눔고딕코딩은 OFL 예약 이름 때문에 이름을 바꾸고 저작권 표기는 남깁니다.
 
 ## 모션
 

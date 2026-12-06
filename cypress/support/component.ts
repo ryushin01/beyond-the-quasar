@@ -1,7 +1,10 @@
-// 제목 Oswald(영문), 본문 영문 Gothic A1, 한글 에이투지체, 좌표·시각 Roboto Mono(영문·숫자)·나눔고딕코딩(한글)
-import '@fontsource-variable/oswald/index.css'
-import '@fontsource/gothic-a1/latin-400.css'
-import '@fontsource/gothic-a1/latin-700.css'
+// 영문(제목·본문) Saira Condensed, 한글 에이투지체, 좌표·시각 Roboto Mono(영문·숫자)·나눔고딕코딩(한글)
+import '@fontsource/saira-condensed/latin-300.css'
+import '@fontsource/saira-condensed/latin-400.css'
+import '@fontsource/saira-condensed/latin-500.css'
+import '@fontsource/saira-condensed/latin-600.css'
+import '@fontsource/saira-condensed/latin-700.css'
+import '@fontsource/saira-condensed/latin-800.css'
 import '@/app/styles/fonts/a2z.css'
 import '@/app/styles/fonts/a2z-rest.css'
 import '@fontsource-variable/roboto-mono/index.css'
