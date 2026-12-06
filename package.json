@@ -71,7 +71,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
-    "@histoire/plugin-vue": "^1.0.0-beta.1",
+    "@histoire/plugin-vue": "^1.0.0-beta.2",
     "@intlify/unplugin-vue-i18n": "^11.2.8",
     "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.65.1",
