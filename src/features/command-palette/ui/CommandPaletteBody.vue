@@ -41,6 +41,8 @@ const results = computed(() =>
       { to: ROUTES.observatory, label: t('nav.observatory') },
       { to: ROUTES.earth, label: t('nav.earth') },
       { to: ROUTES.event, label: t('nav.event') },
+      // 머리글 메뉴에는 없는 화면도 검색으로는 찾을 수 있습니다.
+      { to: ROUTES.galaxy, label: t('galaxy.title') },
     ],
     sites: SITES.map((site) => ({ id: site.id, label: t(`sites.${site.id}`) })),
     satellites: satellites.value,

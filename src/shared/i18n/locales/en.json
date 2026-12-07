@@ -31,6 +31,7 @@
     "motionPlay": "Play motion"
   },
   "titles": {
+    "galaxy": "Commit Galaxy · Beyond the Quasar",
     "home": "Beyond the Quasar — Satellite control and sky observation",
     "control": "Control · Beyond the Quasar",
     "catalog": "Catalog · Beyond the Quasar",
@@ -40,6 +41,7 @@
     "notFound": "Page not found · Beyond the Quasar"
   },
   "descriptions": {
+    "galaxy": "A 3D galaxy that draws each public repository as a planetary system of its commits and branches",
     "home": "Track and command satellites and observe tonight's sky with Beyond the Quasar",
     "control": "A simulated control console with ground tracks, telemetry and pass predictions from public orbital data",
     "catalog": "A catalog of military, navigation, weather and communications satellites filtered by mission, orbit and operator",
@@ -49,6 +51,9 @@
     "notFound": "The page you requested could not be found."
   },
   "home": {
+    "systemGalaxy": "Commit Galaxy",
+    "systemGalaxyDesc": "Commits and branches of the public repositories as 3D planetary systems",
+    "footerGalaxy": "Commit Galaxy (how these projects were built)",
     "tagline": "Command the assets in orbit. Observe the light beyond them.",
     "scroll": "Scroll down",
     "heroMeta": "Watching 3C 273 · RA 12h 29m 06s · Dec +02° 03′",
@@ -640,5 +645,35 @@
     "summary": "{name} field-of-view preview: {width} wide, {height} tall. {verdict}",
     "legend": "Blue frame: area captured · Dashed circle: full Moon (0.5°)",
     "note": "Target sizes are approximate apparent sizes; this schematic ignores the orientation on the sky (position angle)."
+  },
+  "galaxy": {
+    "title": "Commit Galaxy",
+    "lead": "The development history of the public repositories, drawn as a galaxy. Each repository is a planetary system: mainline commits sit on a spiral around the star, and merged branches rise from the mainline and return in an arc.",
+    "snapshot": "Snapshot {date} · {systems} repositories · {commits} commits · {branches} branches",
+    "map": "Galaxy map",
+    "detail": "System",
+    "systems": "Systems",
+    "summary": "3D commit galaxy. {commits} commits and {branches} branches of {systems} repositories drawn as planetary systems. The same content is available in the list beside it.",
+    "selectPrompt": "Pick a system in the picture or in the list below to look at its commits and branches up close.",
+    "commits": "Commits",
+    "branches": "Merged branches",
+    "period": "Period",
+    "truncated": "latest 300 only",
+    "kinds": {
+      "feat": "Feature",
+      "fix": "Fix",
+      "merge": "Merge",
+      "other": "Other"
+    },
+    "recent": "Recent commits",
+    "openRepo": "Open the repository on GitHub (new tab)",
+    "itemMeta": "{commits} commits · {branches} branches",
+    "reset": "Show all",
+    "tools": "Galaxy map controls",
+    "hint": "Drag to rotate, scroll or pinch to zoom. Select a star to fly to that system.",
+    "unsupported": "This browser cannot draw the 3D view. The same content is available in the list below.",
+    "loading": "Reading the commit history.",
+    "error": "Could not read the commit history.",
+    "retry": "Try again"
   }
 }

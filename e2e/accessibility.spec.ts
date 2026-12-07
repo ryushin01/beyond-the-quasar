@@ -20,6 +20,7 @@ const PAGES = [
   { path: '/observatory', title: /천체 관측/ },
   { path: '/earth', title: /우주에서 지구를 보다/ },
   { path: '/event', title: /사건의 지평선/ },
+  { path: '/galaxy', title: /커밋 은하수/ },
   { path: '/missing', title: /찾을 수 없음/ },
 ]
 

@@ -610,6 +610,39 @@ test.describe('일식·월식 망원경 시야', () => {
   })
 })
 
+test.describe('커밋 은하수', () => {
+  test.use({ reducedMotion: 'reduce', locale: 'ko-KR' })
+
+  test('홈의 시스템 목록에서 들어와 행성계를 고르면 상세를 보여 주고, 전체 보기로 돌아간다', async ({ page }) => {
+    await page.goto('/')
+    await page.getByRole('link', { name: /커밋 은하수.*3D 행성계/ }).click()
+    await expect(page).toHaveURL(/\/galaxy$/, { timeout: 15_000 })
+    await expect(page.getByRole('heading', { level: 1, name: '커밋 은하수' })).toBeVisible()
+    // 그림은 role="img"와 글 요약을 갖습니다(3D를 못 보는 환경의 대안은 목록).
+    await expect(page.getByRole('img', { name: /커밋 은하수 3D 그림/ })).toBeVisible()
+    const list = page.getByRole('region', { name: '행성계 목록' })
+    const item = list.getByRole('button', { name: /beyond-the-quasar/ })
+    await item.click()
+    await expect(item).toHaveAttribute('aria-pressed', 'true')
+    const detail = page.getByRole('region', { name: 'beyond-the-quasar' })
+    await expect(detail).toContainText('최근 커밋')
+    await expect(detail.locator('ol li').first()).toBeVisible()
+    // 그림 위의 '전체 보기'를 누르면 선택이 풀립니다.
+    await page.getByRole('button', { name: '전체 보기' }).click()
+    await expect(item).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  test('검색 팔레트에서 화면 이름으로 찾아 들어온다', async ({ page }) => {
+    await page.goto('/catalog')
+    await page.keyboard.press('Control+k')
+    const input = page.getByRole('combobox', { name: '위성과 화면 검색' })
+    await input.fill('은하수')
+    await expect(page.getByRole('option', { name: /커밋 은하수/ })).toHaveAttribute('aria-selected', 'true')
+    await input.press('Enter')
+    await expect(page).toHaveURL(/\/galaxy$/)
+  })
+})
+
 test.describe('배포 직후', () => {
   test('열어 둔 탭에서 사라진 화면 조각을 받지 못하면 가려던 주소로 한 번 새로고침한다', async ({ page }) => {
     // 첫 화면에서 받은 JS(첫 화면 공통 조각)는 새 배포에도 있다고 보고, 그 뒤에 처음 받는 조각만 사라진 것으로 만듭니다.

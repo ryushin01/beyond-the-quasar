@@ -5,7 +5,7 @@
 ## 1. 프로젝트 개요
 
 - 군사·항법·기상·통신 위성을 추적하고 오늘 밤의 하늘을 관측하는 위성 관제·천체 관측 웹 앱입니다. 공개 데이터(TLE)로 동작하는 포트폴리오용 시뮬레이션이며 실제 위성과 연결되지 않습니다.
-- 화면 축(웹 앱): 홈, 관제, 카탈로그, 관측, 우주에서 지구를 보다, 이벤트
+- 화면 축(웹 앱): 홈, 관제, 카탈로그, 관측, 우주에서 지구를 보다, 이벤트, 커밋 은하수(`/galaxy`, 머리글 메뉴 밖)
 - 운영: https://beyond-the-quasar-ryushin01.pages.dev/ · Histoire: `/histoire/index.html`
 
 ## 2. 기술 스택과 구조
@@ -19,7 +19,7 @@
 - 패키지 매니저: Bun(`packageManager` `bun@1.4.4`), CI의 Node.js는 `.nvmrc`(26)
 - `bun install` → `bun run dev`(http://localhost:5173) / `bun run preview`(`:4173`) / `bun run story:dev`(Histoire)
 - 환경 변수(이름만): `VITE_SENTRY_DSN`, `VITE_HISTOIRE_URL`(선택), 빌드용 `HISTOIRE_BASE`
-- 데이터·자산: `bun run data:tle`, `bun run data:neo`, `bun run data:space-weather`, `bun run fonts`(화면 글자를 바꾼 뒤), `bun run screenshots`(먼저 `build:site` 뒤 `preview`)
+- 데이터·자산: `bun run data:tle`, `bun run data:neo`, `bun run data:space-weather`, `bun run data:commits`(커밋 은하수 스냅샷, GitHub API·수동), `bun run fonts`(화면 글자를 바꾼 뒤), `bun run screenshots`(먼저 `build:site` 뒤 `preview`)
 
 ## 4. 검사·테스트 명령
 

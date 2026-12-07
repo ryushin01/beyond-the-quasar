@@ -1,6 +1,6 @@
 {
   "name": "beyond-the-quasar",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "private": true,
   "type": "module",
   "packageManager": "bun@1.4.4",
@@ -26,6 +26,7 @@
     "data:tle": "node scripts/fetch-tle.mjs",
     "data:neo": "node scripts/fetch-neo.mjs",
     "data:space-weather": "node scripts/fetch-space-weather.mjs",
+    "data:commits": "node scripts/fetch-commits.mjs",
     "test:snapshot": "vitest run src/entities/satellite/model/snapshot.test.ts",
     "test:component": "cypress run --component",
     "size": "size-limit",
