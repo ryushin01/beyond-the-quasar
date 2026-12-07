@@ -286,7 +286,8 @@
     "none": "No pass over this site within 24 hours.",
     "geostationary": "A geostationary satellite stays almost fixed in the sky from a ground site.",
     "visible": "naked eye",
-    "visibleNote": "Naked eye: the satellite is sunlit and the sky is dark at its highest point"
+    "faint": "binoculars",
+    "visibleNote": "Naked eye / binoculars: sunlit satellite under a dark sky at its highest point · the number is an estimated magnitude (brighter than 6 is naked eye)"
   },
   "overflight": {
     "caption": "Satellites above 5° elevation over {site}",

@@ -7,7 +7,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import { useMissionClock } from '@/entities/clock'
-import { AEHF_FIXTURE, FIXTURES, ISS_FIXTURE } from '@/entities/satellite'
+import { AEHF_FIXTURE, FIXTURES, ISS_FIXTURE, isVisiblePass, predictPasses, toSatrec } from '@/entities/satellite'
 
 import MissionPanels from './MissionPanels.vue'
 
@@ -35,6 +35,20 @@ describe('MissionPanels', () => {
     expect(wrapper.get('caption').text()).toContain('대전')
     expect(wrapper.findAll('thead th[scope="col"]')).toHaveLength(4)
     expect(wrapper.findAll('tbody tr').length).toBeGreaterThan(0)
+  })
+
+  it('보일 수 있는 통과에는 맨눈 표시와 어림 등급을 붙이고 표 설명에 안내를 더한다', () => {
+    // 열흘 안에서 ISS가 대전 하늘에 보일 수 있는 통과를 찾아, 그 10분 전으로 시계를 맞춥니다.
+    const satrec = toSatrec(ISS_FIXTURE.line1, ISS_FIXTURE.line2)
+    const site = { latitude: 36.35, longitude: 127.38, elevationM: 70 }
+    const seen = predictPasses(satrec, site, new Date('2026-11-05T12:00:00Z'), { hours: 240, limit: 80 }).find((pass) =>
+      isVisiblePass(satrec, pass, site),
+    )!
+    useMissionClock().now = new Date(seen.aos.getTime() - 10 * 60_000)
+    const wrapper = mountPanels()
+    // ISS는 밝아서 '맨눈'이고, 숫자는 소수 첫째 자리까지입니다(예: 맨눈 -2.4).
+    expect(wrapper.get('.panels__visible').text()).toMatch(/^맨눈 -?\d+\.\d$/)
+    expect(wrapper.get('caption').text()).toContain('숫자는 어림 등급')
   })
 
   it('정지궤도 위성은 통과 대신 안내를 보여 준다', () => {

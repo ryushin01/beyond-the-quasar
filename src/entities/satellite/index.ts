@@ -31,8 +31,18 @@ export { buildPassSchedule, type PassScheduleRow } from './lib/schedule'
 // 오래 걸리는 계산을 웹 워커에 맡기는 컴포저블과 그 일감들
 export { useOrbitJob } from './model/useOrbitJob'
 export { nearestJob, passesJob, scheduleJob, skyTracksJob, toSite, toTle, type OrbitJob, type SkyTrackRow } from './lib/jobs'
-// 맨눈 관측 가능 여부
-export { isSunlit, isVisiblePass, sunAltitude } from './lib/visibility'
+// 맨눈 관측 가능 여부와 밝기(겉보기 등급) 어림
+export {
+  apparentMagnitude,
+  isSunlit,
+  isVisiblePass,
+  NAKED_EYE_LIMIT,
+  passBrightness,
+  standardMagnitude,
+  sunAltitude,
+  type MagnitudeSource,
+  type PassBrightness,
+} from './lib/visibility'
 // 표시용 컴포넌트
 export { default as SatelliteTags } from './ui/SatelliteTags.vue'
 export { default as SatelliteGlyph } from './ui/SatelliteGlyph.vue'

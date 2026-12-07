@@ -6,7 +6,7 @@ import { useI18n } from 'vue-i18n'
 import { useMissionClock } from '@/entities/clock'
 import { useObserver } from '@/entities/observer'
 import {
-  isVisiblePass,
+  passBrightness,
   scheduleJob,
   toSatrec,
   toSite,
@@ -59,14 +59,17 @@ const rows = computed(() => {
   })
 })
 
-// 달력으로 내려받을 일정. 맨눈으로 보일 수 있는 통과는 제목에 표시되도록 visible을 붙입니다.
+// 달력으로 내려받을 일정. 맨눈으로 볼 수 있는 밝기의 통과는 제목에 표시되도록 visible을 붙입니다.
 const exportItems = computed(() =>
   rows.value.map((row) => {
     const satrec = toSatrec(row.satellite.line1, row.satellite.line2)
     return {
       noradId: row.satellite.noradId,
       name: row.satellite.name,
-      passes: row.passes.map((pass) => ({ ...pass, visible: isVisiblePass(satrec, pass, observer.site) })),
+      passes: row.passes.map((pass) => ({
+        ...pass,
+        visible: passBrightness(row.satellite, satrec, pass, observer.site)?.nakedEye ?? false,
+      })),
     }
   }),
 )
