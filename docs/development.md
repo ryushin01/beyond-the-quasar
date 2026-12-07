@@ -64,7 +64,16 @@ Histoire 1.0 beta가 Vite 7만 지원해 `vite`를 7.3으로 고정하고 `overr
 - 이징은 `shared/motion`의 `EASE`, CSS는 `--ease-out`으로 통일합니다.
 - 웹 글꼴은 첫 화면을 그린 뒤 받으므로 글꼴이 바뀌면 구역 높이가 달라집니다. `App.vue`의 `useRefreshOnFontsLoaded`가 글꼴 묶음을 다 받을 때마다(`document.fonts`의 `loadingdone`) ScrollTrigger 위치를 다시 계산해, 고정 구간과 등장 시점이 낡지 않게 합니다.
 - 캔버스를 매 프레임 그리는 곳(퀘이사 배경, 이벤트 무대, 홈 별자리)은 `useVisibleFrameLoop`를 씁니다. 화면에 보이고 탭이 열려 있고 모션이 허용될 때만 `requestAnimationFrame`을 돌리고, 아니면 정지 화면 한 장을 그립니다. 컴포넌트가 사라지면 함께 정리합니다.
-- WebGL을 직접 쓰는 곳(퀘이사 배경, 이벤트 무대)은 `webglcontextlost`에서 기본 동작을 막고 그리기를 멈췄다가, `webglcontextrestored`에서 셰이더를 다시 준비합니다. 휴대폰에서 탭을 오래 숨기거나 GPU가 초기화되면 맥락을 잃는데, 이 처리가 없으면 검은 화면으로 남습니다(Cypress `EventStage.cy.ts`가 확인).
+- WebGL을 직접 쓰는 곳(퀘이사 배경, 이벤트 무대, 「우주에서 지구를 보다」 무대)은 `webglcontextlost`에서 기본 동작을 막고 그리기를 멈췄다가, `webglcontextrestored`에서 셰이더를 다시 준비합니다. 이벤트·지구 무대는 이 처리와 해상도 조절·정리를 `shared/motion`의 `useShaderStage`가 함께 맡습니다(1.5.7). 휴대폰에서 탭을 오래 숨기거나 GPU가 초기화되면 맥락을 잃는데, 이 처리가 없으면 검은 화면으로 남습니다(Cypress `EventStage.cy.ts`가 확인).
+
+## 코드 주석
+
+소스에는 처음 보는 사람도 따라 읽을 수 있게 줄별 설명 주석을 둡니다(1.5.7). 주석이 결과물에 영향을 주지 않도록 아래를 지킵니다.
+
+- 템플릿의 HTML 주석은 **루트 요소 안쪽**에 둡니다. 루트 요소 앞에 두면 개발·테스트 모드에서 루트가 여러 개인 것으로 다뤄져 `wrapper.element`나 속성 물려받기가 달라집니다(프로덕션 빌드는 주석을 지움).
+- 셰이더(GLSL)는 백틱 문자열이라 그 안의 주석이 번들에 그대로 실리고 글꼴 스크립트도 화면 글자로 셉니다. 설명은 문자열 밖의 TypeScript 주석으로 씁니다.
+- `App.vue`는 `./providers/router`를 `@/shared/motion`보다 먼저 가져옵니다. 라우터가 `history.scrollRestoration`을 `'manual'`로 바꾼 뒤에 ScrollTrigger가 준비돼야 뒤로 가기 스크롤 복원이 동작합니다(순서가 바뀌면 E2E "뒤로 가면 이전 스크롤 위치로 돌아온다"가 실패).
+- 테스트 파일은 맨 위 머리말에 무엇을 왜 확인하는지 적고, 스토리 파일은 무엇을 보여 주는지 적습니다.
 
 ## 접근성 점검
 
@@ -124,9 +133,9 @@ E2E는 프로덕션 빌드(`bun run build`)를 대상으로 합니다. `4173` �
 ## 품질 예산
 
 - **웹 글꼴:** 한글 글꼴은 글자 묶음마다 `@font-face`가 있어(약 480개) 선언만 CSS 118 kB(gzip)입니다. `src/app/styles/fonts.css`에 모으고 `main.ts`가 화면을 그린 뒤 `import()`로 따로 받아, 첫 화면 CSS가 116 kB에서 41 kB로 줄었습니다. 그 사이에는 `global.css`의 대체 글꼴로 보입니다. 글꼴을 더할 때는 `main.ts`가 아니라 이 파일에 넣습니다.
-- **한글 글꼴(에이투지체):** 제목·본문 한글은 에이투지체(300·400·600·700·800)입니다. 원본과 라이선스는 `scripts/fonts/a2z/`, 설정은 `scripts/fonts/config.json`에 있습니다. `bun run fonts`가 소스의 문자열과 `.vue`·JSON·`index.html`에 쓰인 한글·기호만 담은 화면 글자 파일(`src/app/styles/fonts/a2z.css`, 굵기마다 약 27KB)과, 나머지 글자를 글자 묶음으로 나눈 조각(`a2z-rest.css`)을 만듭니다. 화면 글자 파일에 있는 글자는 조각의 `unicode-range`에서 빼서 두 번 받지 않습니다. 화면 글자를 바꾸면 다시 실행하고, 빠진 글자가 있으면 `src/app/styles/fonts.test.ts`가 실패합니다. 영문 제목·본문은 Saira Condensed의 영문 글자만(`latin-300`~`latin-800`) 받습니다. 이 변경으로 `fonts.css`가 118 kB에서 49 kB(gzip)로 줄었습니다.
+- **한글 글꼴(에이투지체):** 제목·본문 한글은 에이투지체(300·400·600·700·800)입니다. 원본과 라이선스는 `scripts/fonts/a2z/`, 설정은 `scripts/fonts/config.json`에 있습니다. `bun run fonts`가 소스의 문자열과 `.vue`·JSON·`index.html`에 쓰인 한글·기호만 담은(주석의 글자는 세지 않음: `.ts`는 문자열만, `.vue`는 스크립트의 문자열과 주석을 뺀 템플릿·스타일) 화면 글자 파일(`src/app/styles/fonts/a2z.css`, 굵기마다 약 27KB)과, 나머지 글자를 글자 묶음으로 나눈 조각(`a2z-rest.css`)을 만듭니다. 화면 글자 파일에 있는 글자는 조각의 `unicode-range`에서 빼서 두 번 받지 않습니다. 화면 글자를 바꾸면 다시 실행하고, 빠진 글자가 있으면 `src/app/styles/fonts.test.ts`가 실패합니다. 영문 제목·본문은 Saira Condensed의 영문 글자만(`latin-300`~`latin-800`) 받습니다. 이 변경으로 `fonts.css`가 118 kB에서 49 kB(gzip)로 줄었습니다.
 - **좌표·시각 한글(나눔고딕코딩):** 같은 방식으로 화면 글자 파일(`src/app/styles/fonts/btq-coding.css`, 굵기마다 약 88KB, 힌팅 유지)을 만듭니다. 원본과 라이선스는 `scripts/fonts/nanum-gothic-coding/`에 있습니다. 나눔 글꼴은 OFL 예약 글꼴 이름("Nanum")이 있어, 줄인 파일은 `scripts/fonts/rename-font.py`가 글꼴 안의 이름을 'BTQ Coding'으로 바꿉니다(`pip install fonttools brotli` 필요, 다른 파이썬은 `FONT_PYTHON=<경로> bun run fonts`). 저작권·라이선스 이름표는 남깁니다. 나머지 조각은 만들지 않고(`rest: false`), 화면 글자 밖의 글자는 `--font-mono` 목록의 다음 글꼴인 fontsource 나눔고딕코딩 조각이 맡습니다. 이전에는 화면의 한글 라벨 때문에 조각 7~12개(146~240 KB)를 받았고, 이제는 1~2개(86~174 KB)를 받습니다.
-- **셰이더 화면:** 화면 전체에 프래그먼트 셰이더를 그리는 곳(이벤트 무대, 퀘이사 배경)은 `shared/lib`의 `createFullscreenShader`로 준비합니다.
+- **셰이더 화면:** 화면 전체에 프래그먼트 셰이더를 그리는 곳은 `shared/lib`의 `createFullscreenShader`로 준비합니다. 이벤트·지구 무대는 그 위에 문맥 준비·해상도 조절·문맥 복구·그리기 루프·정리를 묶은 `shared/motion`의 `useShaderStage(canvas, { vertex, fragment, uniforms, write, … })`를 쓰고, 화면마다 다른 것(셰이더 글과 uniform 값 쓰기)만 넘깁니다. 퀘이사 배경은 포인터 처리가 달라 `createFullscreenShader`를 직접 씁니다.
 - **Quasar CSS:** 전체 CSS(`quasar.prod.css`, 240 kB) 대신 `src/app/styles/quasar.sass`가 쓰는 컴포넌트·플러그인의 Sass만 묶습니다(157 kB, gzip 42 → 28 kB). 새 Quasar 컴포넌트를 쓰면 이 파일에 그 `.sass`를 더합니다(안에서 그리는 하위 컴포넌트 포함).
 - **i18n:** 메시지는 빌드 때 미리 컴파일하므로 런타임 메시지 컴파일러를 빼고(`dropMessageCompiler`), 쓰지 않는 전역 컴포넌트(`i18n-t` 등)와 `v-t`도 설치하지 않습니다(`fullInstall: false`). 템플릿에서 `$t`·`i18n-t`를 쓰지 말고 `useI18n()`의 `t`를 씁니다.
 - **번들 크기:** `bun run size`가 전체 JS 540 kB, 전체 CSS 140 kB(gzip)를 넘으면 실패합니다. 기준은 `.size-limit.json`에 있습니다.

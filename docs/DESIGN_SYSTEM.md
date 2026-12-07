@@ -12,11 +12,11 @@ EnduroSat Space Service(endurosat.com)를 참고한 어두운 관제 화면입�
 | `--signal` / `--on-signal` | `#1a3fe0` / `#fff` | `#1a3fe0` / `#fff` | 강조(코발트 한 가지) |
 | `--alert`                  | `#ffb224`          | `#8a5200`          | 주의(앰버)           |
 
-`:root`·`[data-theme='dark']`·`.scope-dark`가 어두운 값을, `[data-theme='light']`·`.scope-light`가 밝은 값을 정합니다. 화면 여백은 `--gutter`·`--margin`(900px 이상에서 커짐)입니다.
+`:root`·`[data-theme='dark']`·`.scope-dark`가 어두운 값을, `[data-theme='light']`·`.scope-light`가 밝은 값을 정합니다. `.scope-invert`는 지금 테마의 반대 값으로 뒤집는 구역입니다. 화면 여백은 `--gutter`·`--margin`(900px 이상에서 커짐)입니다.
 
 ## 글꼴
 
-제목·본문은 영문 Saira Condensed(라틴 300~800) + 한글 에이투지체, 좌표·시각은 Roboto Mono Variable + BTQ Coding(나눔고딕코딩을 줄인 파일)입니다(`--font-display`, `--font-sans`, `--font-mono`). 웹 글꼴을 받기 전에는 운영체제 글꼴로 대체합니다. 화면 글자를 바꾸면 `bun run fonts`를 다시 돌립니다(빠지면 `src/app/styles/fonts.test.ts` 실패). 나눔고딕코딩은 OFL 예약 이름 때문에 이름을 바꾸고 저작권 표기는 남깁니다.
+제목·본문은 영문 Saira Condensed(라틴 300~800) + 한글 에이투지체, 좌표·시각은 Roboto Mono Variable + BTQ Coding(나눔고딕코딩을 줄인 파일)입니다(`--font-display`, `--font-sans`, `--font-mono`). 「우주에서 지구를 보다」와 위성 카탈로그 화면은 영문에 Hanken Grotesk를, 지구 화면의 아래 띠는 Commit Mono를 씁니다. 웹 글꼴을 받기 전에는 운영체제 글꼴로 대체합니다. 화면 글자를 바꾸면 `bun run fonts`를 다시 돌립니다(빠지면 `src/app/styles/fonts.test.ts` 실패). 나눔고딕코딩은 OFL 예약 이름 때문에 이름을 바꾸고 저작권 표기는 남깁니다.
 
 ## 모션
 

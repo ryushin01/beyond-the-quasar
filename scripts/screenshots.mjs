@@ -171,7 +171,7 @@ for (const [name, query, site] of [
 }
 
 {
-  // 관제: 통과 예측(맨눈 표시와 달력 내보내기). 대전의 저녁(18시)으로 시계를 맞춰 맨눈으로 보이는 통과가 나오게 합니다.
+  // 관제: 통과 예측(맨눈 표시와 달력 내보내기). 대전의 저녁(18시)으로 시계를 맞춰 국제우주정거장의 맨눈 통과가 나오게 합니다.
   const context = await browser.newContext({ ...DESKTOP, viewport: { width: 1440, height: 1300 }, locale: 'ko-KR', colorScheme: 'dark' })
   const page = await context.newPage()
   await page.addInitScript(() => {
@@ -182,13 +182,17 @@ for (const [name, query, site] of [
   // UTC 9시 = 한국 18시
   const evening = new Date()
   evening.setUTCHours(9, 0, 0, 0)
-  await page.clock.setFixedTime(evening)
-  await page.goto(`${BASE}/control`, { waitUntil: 'networkidle' })
-  await page.waitForTimeout(3000)
-  // 탭부터 내보내기 링크까지만 담습니다(아래 빈 칸 제외).
-  const top = await page.locator('.panels').boundingBox()
-  const bottom = await page.locator('.panels__actions').boundingBox()
+  // 맨눈 통과는 날마다 있지 않습니다. 오늘부터 하루씩 뒤로 가며, 맨눈 표시가 나오는 저녁을 찾습니다(최대 3주).
   if (wanted('control-passes')) {
+    for (let day = 0; day < 21; day++) {
+      await page.clock.setFixedTime(new Date(evening.getTime() + day * 86_400_000))
+      await page.goto(`${BASE}/control?sat=25544`, { waitUntil: 'networkidle' })
+      await page.waitForTimeout(3000)
+      if ((await page.locator('.panels__visible').count()) > 0) break
+    }
+    // 탭부터 내보내기 링크까지만 담습니다(아래 빈 칸 제외).
+    const top = await page.locator('.panels').boundingBox()
+    const bottom = await page.locator('.panels__actions').boundingBox()
     await page.screenshot({
       path: `${OUT}/control-passes.jpg`,
       type: 'jpeg',
@@ -225,6 +229,8 @@ for (const [name, query, site] of [
 {
   // 3D 궤도
   const { page, context } = await open('/catalog?category=military&view=globe')
+  // 첫 화면 아래 탐색 구역(3D 궤도)이 화면을 채우게 내린 뒤, 장면이 그려질 때까지 기다립니다.
+  await toStep(page)
   await page.waitForTimeout(3000)
   await shot(page, 'orbit-globe')
   await context.close()
