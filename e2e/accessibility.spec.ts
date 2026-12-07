@@ -30,6 +30,9 @@ test.use({ reducedMotion: 'reduce', locale: 'ko-KR' })
 // 화면마다 테스트 두 개(어두운·밝은)를 만듭니다.
 for (const { path, title } of PAGES) {
   test(`${path}: 제목, 언어, axe 검사`, async ({ page }) => {
+    // 홈은 화면 전체 셰이더가 있어 가장 무겁습니다. GPU 없이(CPU로) 그리는 환경에서 여러 테스트가 함께 돌면
+    // 통신이 잠잠해지기까지 30초를 넘길 수 있어, 홈만 제한 시간을 세 배로 둡니다.
+    test.slow(path === '/', '홈은 셰이더 화면이라 부하가 높을 때 오래 걸립니다')
     await page.goto(path)
     await expect(page).toHaveTitle(title)
     await expect(page.locator('html')).toHaveAttribute('lang', 'ko')
@@ -42,6 +45,7 @@ for (const { path, title } of PAGES) {
   })
 
   test(`${path}: 밝은 화면 axe 검사`, async ({ page }) => {
+    test.slow(path === '/', '홈은 셰이더 화면이라 부하가 높을 때 오래 걸립니다')
     await page.goto(path)
     await page.getByRole('button', { name: '밝은 화면으로 전환' }).click()
     await page.waitForLoadState('networkidle')
