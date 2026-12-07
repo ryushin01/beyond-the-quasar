@@ -6,6 +6,12 @@ import { computed, nextTick, ref, useTemplateRef, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
+// [주의] 라우터를 다른 모듈(특히 @/shared/motion의 GSAP ScrollTrigger)보다 먼저 가져옵니다. 순서를 바꾸면 안 됩니다.
+// 라우터는 만들어질 때 history.scrollRestoration을 'manual'(스크롤 복원을 앱이 직접 함)로 바꾸고,
+// ScrollTrigger는 자기가 준비될 때의 값을 기억했다가 위치를 다시 계산할 때마다 그 값으로 되돌립니다.
+// ScrollTrigger가 먼저 준비되면 'auto'를 기억해, 뒤로 가기 때 브라우저의 자동 복원과 앱의 복원이 부딪혀 맨 위로 돌아갑니다
+// (E2E "뒤로 가면 이전 스크롤 위치로 돌아온다"가 확인).
+import { consumeRestoreTop } from './providers/router'
 import { HistoireLauncher } from '@/features/open-histoire'
 import { syncDocumentLanguage } from '@/shared/i18n'
 import { ScrollTrigger, useRefreshOnDocumentWidth, useRefreshOnFontsLoaded } from '@/shared/motion'
@@ -14,8 +20,6 @@ import { RouteShutter } from '@/widgets/route-shutter'
 import { SiteFooter } from '@/widgets/site-footer'
 import { SiteHeader } from '@/widgets/site-header'
 import { TargetCursor } from '@/widgets/target-cursor'
-
-import { consumeRestoreTop } from './providers/router'
 
 const { t } = useI18n()
 const route = useRoute()

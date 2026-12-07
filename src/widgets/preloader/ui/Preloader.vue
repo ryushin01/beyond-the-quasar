@@ -75,8 +75,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <!-- 장식 화면이라 낭독기에서 숨깁니다. v-if라 재생할 때만 DOM에 생깁니다. -->
   <div v-if="visible" class="loader" aria-hidden="true">
+    <!-- 장식 화면이라 낭독기에서 숨깁니다(aria-hidden). v-if라 재생할 때만 DOM에 생깁니다. -->
     <div class="loader__grid">
       <span v-for="index in COLUMNS * ROWS" :key="index" class="loader__cell" />
     </div>

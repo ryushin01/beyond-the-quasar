@@ -74,10 +74,11 @@ const model = computed({
     observer.siteId = value
   },
 })
+
+// [템플릿 참고] q-select의 emit-value + map-options: 선택지는 { value, label } 객체지만 v-model에는 value만 오가게 합니다.
 </script>
 
 <template>
-  <!-- emit-value + map-options: 선택지는 { value, label } 객체지만 v-model에는 value만 오가게 합니다. -->
   <q-select
     v-model="model"
     :options="options"
