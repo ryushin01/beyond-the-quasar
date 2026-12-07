@@ -1,5 +1,12 @@
 # 버전 기록
 
+## 1.7.2 (2026-12-08)
+
+- 의존성: Dependabot 갱신(#65, #63을 포함)을 같은 내용으로 반영 — `quasar` ^2.35.6 → ^2.36.0, `vue` ^3.5.46 → ^3.5.47, `vue-i18n` ^11.4.23 → ^11.4.25, `vue-router` ^5.5.1 → ^5.6.1, `unocss`·`@unocss/preset-wind4` ^66.13.0 → ^66.13.1, `@axe-core/playwright` ^4.14.0 → ^4.14.1, `@intlify/unplugin-vue-i18n` ^11.2.8 → ^11.2.9, `@playwright/test` ^1.65.1 → ^1.65.2, `@types/d3-selection` ^3.0.12 → ^3.0.13, `@types/node` ^26.6.6 → ^26.6.11, `@vitejs/plugin-vue` ^6.0.11 → ^6.1.1, `@vitest/coverage-v8` 5.1.1 → 5.1.2, `eslint` ^10.15.0 → ^10.16.0, `eslint-plugin-vue` ^10.12.1 → ^10.13.0, `subset-font` 2.9.0 → 2.10.0, `vue-eslint-parser` ^10.4.2 → ^10.5.1
+- 함께 맞춘 것: `vitest`를 커버리지 도구와 같은 5.1.2로(잠금 파일), CI 시각 회귀 컨테이너 이미지를 `playwright:v1.65.2-noble`로(Playwright 버전과 같아야 함). Dependabot PR에는 이 둘이 빠져 있었음
+- 고정은 그대로: Vite 7.3, `@quasar/vite-plugin` 1.x, Cypress 15, TypeScript 6, three 0.187.0
+- 확인: 단위 479개, Cypress 25개, E2E 216개, 시각 회귀(기준 이미지 변경 없음) 통과
+
 ## 1.7.1 (2026-12-08)
 
 - 변경: 주간 스냅샷 갱신 워크플로(`refresh-tle.yml`)가 커밋 은하수의 커밋 스냅샷(`bun run data:commits`)도 함께 받음. 실패해도 궤도 갱신을 막지 않고(`continue-on-error`) 기존 스냅샷을 둠. 워크플로의 `GITHUB_TOKEN`은 요청 머리글에만 씀
