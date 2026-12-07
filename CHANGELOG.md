@@ -1,5 +1,17 @@
 # 버전 기록
 
+## 1.5.7 (2026-12-07)
+
+소스 전체를 Vue 3.5 문법으로 정리하고, 처음 보는 사람도 따라 읽을 수 있게 줄별 설명 주석을 새로 달았습니다. 화면·디자인·오프라인 동작은 그대로입니다.
+
+- 문법: `useTemplateRef`, 반응형 props 구조 분해, `onWatcherCleanup`, `useId`를 쓰고, VueUse(`useEventListener`·`useIntervalFn`·`useTimeoutFn`)로 손으로 쓰던 정리 코드를 없앰. 타입 단언(`as`)·`!`를 줄이고 환경 변수 타입은 `ImportMetaEnv`에 선언
+- 공통화: 「우주에서 지구를 보다」·이벤트 배경이 따로 갖고 있던 WebGL 관리 코드(문맥 준비·해상도 조절·문맥 복구·정리)를 `shared/motion`의 `useShaderStage`로 합침. 시간 상수는 `shared/lib/time`(`MINUTE_MS`·`HOUR_MS`·`DAY_MS`)으로, `withTimeout`은 `AbortSignal.any`로
+- 성능: 통과 예측이 같은 초의 궤도 계산을 되풀이하지 않음. 지상 궤적 지도·홈 지구본은 테마가 바뀔 때만 색을 읽고 같은 시각의 위성 위치를 다시 씀. 홈 하늘은 글자 자리 재기를 매 프레임에서 0.5초마다로. 현황판은 달 밝기·군사 위성 수를 틱마다 다시 계산하지 않음
+- 안정성: 궤도 스냅샷을 줄마다 검사해(번호·이름·TLE·분류·임무) 깨진 줄만 버림. 새 배열로 바꿔 끼우는 스토어의 불필요한 `deep` 감시 제거
+- 주석: `src` 전체와 스크립트·E2E·설정 파일의 주석을 새로 씀. 스토리 52개·테스트 111개에는 무엇을 왜 확인하는지 머리말을 넣음. 주석이 번들·글꼴에 실리지 않도록 글꼴 스크립트가 주석을 화면 글자로 세지 않게 하고(`scripts/build-fonts.mjs`), 셰이더(GLSL) 문자열의 설명은 TypeScript 주석으로 옮김
+- 수정: 글꼴 스크립트의 안내 문구 `pnpm fonts` → `bun run fonts`
+- 주의로 남긴 것: `App.vue`는 라우터를 `@/shared/motion`보다 먼저 가져와야 함(ScrollTrigger가 준비될 때의 `history.scrollRestoration`을 기억하므로 순서가 바뀌면 뒤로 가기 스크롤 복원이 깨짐, E2E가 확인)
+
 ## 1.5.6 (2026-12-06)
 
 - 변경: 화면별 폰트 적용 — 영문 제목·본문을 Oswald·Gothic A1에서 Saira Condensed(OFL, 라틴 300~800)로 바꿈. 한글 에이투지체, 좌표·시각의 Roboto Mono·BTQ Coding, 「우주에서 지구를 보다」 화면의 Hanken Grotesk·Commit Mono는 그대로. 궤도 하늘 캔버스 글자(`sky-paint.ts`)도 같은 글꼴로 맞춤
