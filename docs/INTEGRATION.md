@@ -2,20 +2,20 @@
 
 방문자 브라우저가 실행 중에 부르는 외부 주소는 NOAA SWPC(우주 기상)와 Sentry 수집 주소뿐입니다. 나머지는 저장소의 스냅샷으로, `.env` 없이·오프라인에서도 모든 화면이 뜹니다.
 
-| 자료                          | 원본                                                        | 어떻게 쓰나                                                                                                            | 닿지 않을 때                                                                                                |
-| ----------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| 궤도(TLE)·위성 정보           | CelesTrak 공개 카탈로그, SATCAT                             | `scripts/fetch-tle.mjs`가 `public/data/tle-snapshot.json`으로 저장. 앱은 이 파일만 읽음(실행 중 요청 없음)             | 갱신이 실패하면 기존 스냅샷을 유지하고 이슈를 엶                                                            |
-| 근지구 소행성 접근            | NASA/JPL SBDB Close Approach Data                           | `scripts/fetch-neo.mjs`가 `public/data/neo-snapshot.json`으로 저장(브라우저에서 CORS가 없어 직접 부를 수 없음)         | 받지 못해도 궤도 갱신을 막지 않고, 응답이 이상하면 기존 스냅샷을 둠                                         |
-| 우주 기상(NOAA 척도, Kp 지수) | NOAA SWPC `noaa-scales.json`, `noaa-planetary-k-index.json` | 패널이 화면에 들어온 뒤 브라우저가 직접 받음(10분 캐시, 보는 동안 15분마다 갱신). CSP `connect-src`에 등록             | 오프라인·차단·8초 시간 초과·형식 오류면 `space-weather-snapshot.json`과 `role="status"` 안내                |
-| 커밋·가지 기록(커밋 은하수)   | GitHub REST API(공개 저장소)                                | `scripts/fetch-commits.mjs`가 `public/data/commits-snapshot.json`으로 저장(저장소마다 최근 300개). 앱은 이 파일만 읽음 | 요청이 하나라도 실패하면 기존 스냅샷을 둠. 주간 워크플로에는 넣지 않았고 `bun run data:commits`로 수동 갱신 |
-| 오류·Web Vitals               | Sentry(`VITE_SENTRY_DSN`이 있을 때만)                       | 페이지를 다 받은 뒤 한가할 때 받아 오류 내용만 보냄                                                                    | DSN이 없으면 번들에 넣지 않음                                                                               |
+| 자료                          | 원본                                                        | 어떻게 쓰나                                                                                                            | 닿지 않을 때                                                                                         |
+| ----------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 궤도(TLE)·위성 정보           | CelesTrak 공개 카탈로그, SATCAT                             | `scripts/fetch-tle.mjs`가 `public/data/tle-snapshot.json`으로 저장. 앱은 이 파일만 읽음(실행 중 요청 없음)             | 갱신이 실패하면 기존 스냅샷을 유지하고 이슈를 엶                                                     |
+| 근지구 소행성 접근            | NASA/JPL SBDB Close Approach Data                           | `scripts/fetch-neo.mjs`가 `public/data/neo-snapshot.json`으로 저장(브라우저에서 CORS가 없어 직접 부를 수 없음)         | 받지 못해도 궤도 갱신을 막지 않고, 응답이 이상하면 기존 스냅샷을 둠                                  |
+| 우주 기상(NOAA 척도, Kp 지수) | NOAA SWPC `noaa-scales.json`, `noaa-planetary-k-index.json` | 패널이 화면에 들어온 뒤 브라우저가 직접 받음(10분 캐시, 보는 동안 15분마다 갱신). CSP `connect-src`에 등록             | 오프라인·차단·8초 시간 초과·형식 오류면 `space-weather-snapshot.json`과 `role="status"` 안내         |
+| 커밋·가지 기록(커밋 은하수)   | GitHub REST API(공개 저장소)                                | `scripts/fetch-commits.mjs`가 `public/data/commits-snapshot.json`으로 저장(저장소마다 최근 300개). 앱은 이 파일만 읽음 | 요청이 하나라도 실패하면 기존 스냅샷을 둠. 주간 워크플로가 함께 받고, 실패해도 궤도 갱신을 막지 않음 |
+| 오류·Web Vitals               | Sentry(`VITE_SENTRY_DSN`이 있을 때만)                       | 페이지를 다 받은 뒤 한가할 때 받아 오류 내용만 보냄                                                                    | DSN이 없으면 번들에 넣지 않음                                                                        |
 
 ## 스냅샷 갱신 워크플로
 
 `.github/workflows/refresh-tle.yml`이 매주 월요일 03:17(UTC)에 실행됩니다(수동 실행 가능).
 
 1. `bun run data:tle` 뒤 `bun run test:snapshot`으로 새 스냅샷을 검사합니다. 푸시하면 바로 배포되므로 통과한 뒤에만 올립니다.
-2. 소행성(`data:neo`)과 우주 기상(`data:space-weather`)은 실패해도 계속 진행합니다(`continue-on-error`).
+2. 소행성(`data:neo`), 우주 기상(`data:space-weather`), 커밋 기록(`data:commits`, 워크플로의 `GITHUB_TOKEN`을 요청 머리글에 씀)은 실패해도 계속 진행합니다(`continue-on-error`).
 3. 바뀐 게 있으면 `궤도·소행성·우주 기상 스냅샷 갱신`으로 커밋·푸시합니다(작성자 ryushin01).
 4. 갱신이 실패하면 이슈를 열어 알립니다(같은 제목의 열린 이슈가 있으면 댓글만).
 

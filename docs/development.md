@@ -29,7 +29,7 @@
 
 `/galaxy` 화면은 공개 저장소들의 커밋·가지 기록을 3D 은하로 그립니다. 머리글 메뉴에는 넣지 않고 홈의 시스템 목록, 검색 팔레트, 바닥글에서 들어옵니다.
 
-- 자료: `bun run data:commits`(`scripts/fetch-commits.mjs`)가 GitHub REST API에서 `ryushin01`의 공개 저장소(포크·보관 제외)마다 최근 300개 커밋을 받아 `public/data/commits-snapshot.json`으로 저장합니다. 앱은 실행 중에 GitHub를 부르지 않습니다(오프라인 동작, 방문자에게 토큰·API 한도가 필요 없음, CSP에 주소를 더하지 않음). `GH_TOKEN`·`GITHUB_TOKEN`이 있으면 요청 머리글에만 쓰고 파일에는 남기지 않습니다. 요청이 하나라도 실패하면 기존 스냅샷을 둡니다. 주간 워크플로에는 넣지 않아 수동으로 갱신합니다.
+- 자료: `bun run data:commits`(`scripts/fetch-commits.mjs`)가 GitHub REST API에서 `ryushin01`의 공개 저장소(포크·보관 제외)마다 최근 300개 커밋을 받아 `public/data/commits-snapshot.json`으로 저장합니다. 앱은 실행 중에 GitHub를 부르지 않습니다(오프라인 동작, 방문자에게 토큰·API 한도가 필요 없음, CSP에 주소를 더하지 않음). `GH_TOKEN`·`GITHUB_TOKEN`이 있으면 요청 머리글에만 쓰고 파일에는 남기지 않습니다. 요청이 하나라도 실패하면 기존 스냅샷을 둡니다. 주간 워크플로(`refresh-tle.yml`)가 궤도와 함께 받고(1.7.1), 실패해도 궤도 갱신을 막지 않습니다. 커밋이 늘 새로 쌓이므로 주간 갱신 커밋은 거의 매주 생깁니다.
 - 가지 구조: 최신 커밋에서 **첫 번째 부모**만 따라간 사슬이 본선이고, 병합 커밋의 두 번째 부모에서 첫 번째 부모를 따라가며 본선에 닿기 전까지가 가지입니다. 가지 이름은 병합 커밋 제목(`Merge pull request #N from 소유자/가지`)에서 읽습니다. squash 병합만 쓰는 저장소는 본선 하나로 나옵니다.
 - 스냅샷 모양: 커밋 한 줄은 `[시각(초), 종류 번호, 줄 번호(0 본선·1부터 가지), 병합 여부, 제목]`, 가지 한 줄은 `[이름, 병합 커밋의 순서]`입니다. 종류 번호는 `COMMIT_KINDS`의 순서라 스크립트와 `entities/commit`의 목록이 같아야 합니다(`scripts/commits.test.mjs`가 확인). 앱은 줄마다 모양을 검사해 깨진 줄만 버립니다(`parseSystems`).
 - 자리 계산(`entities/commit`의 `layout.ts`, 순수 함수): 저장소는 만든 순서대로 나선팔 두 개에 번갈아 놓고(`galaxyPosition`), 본선 커밋은 별 둘레의 나선에(오래된 것이 안쪽), 가지 커밋은 갈라진 곳에서 합쳐진 곳까지 위·아래로 번갈아 솟는 호에 놓습니다(`layoutSystem`). `Math.random`을 쓰지 않아 같은 스냅샷이면 늘 같은 모양입니다.
