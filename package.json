@@ -1,12 +1,12 @@
 {
   "name": "beyond-the-quasar",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "private": true,
   "type": "module",
   "packageManager": "bun@1.4.4",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc --noEmit && vite build && node scripts/route-html.mjs",
+    "build": "vue-tsc --noEmit && vite build && node scripts/route-html.mjs && node scripts/build-sw.mjs",
     "preview": "vite preview --port 4173 --strictPort",
     "typecheck": "vue-tsc --noEmit && vue-tsc --noEmit -p cypress/tsconfig.json",
     "lint": "oxlint src e2e && eslint src",

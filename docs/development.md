@@ -140,6 +140,7 @@ Cloudflare Pages 프로젝트 `beyond-the-quasar-ryushin01`에 배포합니다. 
 | 컴포넌트(실제 브라우저) | `src/**/*.cy.ts`                                 | Cypress 컴포넌트 테스트. jsdom이 그리지 못하는 지상 궤적 지도(2D 캔버스)와 3D 궤도(WebGL)가 실제로 그려지는지, 확대·전환 버튼이 그림을 바꾸는지, 닫으면 그리기를 멈추는지 확인합니다. `bun run test:component`                                 |
 | 스토리                  | `src/**/*.story.vue`                             | 컴포넌트별 상태 (`bun run story:build`로 CI에서 빌드 확인)                                                                                                                                                                                     |
 | E2E                     | `e2e/`                                           | 넘침, 프리로더, 모션 정지, 관제·카탈로그·관측 흐름, axe                                                                                                                                                                                        |
+| 서비스 워커 E2E         | `e2e/pwa.spec.ts`                                | 한 번 방문해 서비스 워커가 설치된 뒤 네트워크를 통째로 끊고(`context.setOffline`) 일곱 화면과 404가 뜨는지, 저장소가 하나이고 `/histoire/`는 담지 않는지. 다른 E2E는 서비스 워커를 막고 돕니다(`serviceWorkers: 'block'`)                      |
 | 오프라인 E2E            | `e2e/offline.spec.ts`                            | localhost 밖 요청을 모두 끊고(`.env` 없는 빌드) 홈·관제·카탈로그·관측·이벤트가 오류 안내 없이 내용과 함께 뜨는지, 우주 기상이 스냅샷과 오프라인 안내로 보이는지, 그 화면의 axe 검사. `bun run test:offline`                                    |
 
 E2E는 프로덕션 빌드(`bun run build`)를 대상으로 합니다. `4173` 포트에 서버가 떠 있으면 재사용합니다.

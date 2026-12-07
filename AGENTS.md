@@ -30,7 +30,7 @@
 | `bun run test`                          | 단위·컴포넌트·그리기 지문(Vitest)                                                                     |
 | `bun run build` / `build:site`          | 타입 검사 후 빌드와 화면별 HTML / Histoire를 `/histoire/`에 합침                                      |
 | `bun run story:build`                   | Histoire 빌드                                                                                         |
-| `bun run test:e2e`                      | 프로덕션 빌드 E2E(넘침, 흐름, axe, CSP, 오프라인) (먼저 `build`, 빈 포트는 `E2E_PORT`)                |
+| `bun run test:e2e`                      | 프로덕션 빌드 E2E(넘침, 흐름, axe, CSP, 오프라인, 서비스 워커) (먼저 `build`, 빈 포트는 `E2E_PORT`)   |
 | `bun run test:offline`                  | 오프라인 E2E만(`e2e/offline.spec.ts`, localhost 밖 요청을 모두 막음, 404·주요 상태·NOAA 장애 포함)    |
 | `bun run size` / `lhci` / `lhci:mobile` | 번들 예산(JS 600 kB, CSS 140 kB) / Lighthouse 데스크톱 / 모바일(경고만)                               |
 | `bun run test:component`                | Cypress 컴포넌트(캔버스·WebGL 실제 브라우저)                                                          |
@@ -71,6 +71,7 @@
 ## 7. 배포·릴리스
 
 - Cloudflare Pages 프로젝트 `beyond-the-quasar-ryushin01`(2026-12-06 Vercel에서 옮김). `main`에 병합하면 `.github/workflows/deploy.yml`이 `bun run build:site` 뒤 `wrangler pages deploy`로 올립니다(시크릿 `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID`). PR 미리보기는 없습니다. 주간 궤도 스냅샷 커밋(`refresh-tle.yml`, 월요일)은 커밋한 뒤 배포 워크플로를 직접 부릅니다. 응답 헤더는 `public/_headers`입니다.
+- 서비스 워커(`public/sw.js`, 1.10.0)가 화면을 저장해 한 번 방문한 뒤에는 네트워크 없이도 열립니다. 미리 받을 파일의 규칙은 `scripts/build-sw.mjs`의 `isPrecached`(빌드 끝에 `dist/sw.js`에 넣음), 등록은 `src/app/offline`(프로덕션만)입니다. E2E는 서비스 워커를 막고 돌리고 `e2e/pwa.spec.ts`에서만 켭니다.
 - 화면을 더하면 `scripts/route-html.mjs`의 `PAGES`에 넣습니다(화면마다 `dist/<화면>/index.html`이 생겨 Pages가 그대로 냅니다). 외부 주소를 더하면 `public/_headers`의 CSP에도 넣습니다(E2E `security.spec.ts`가 확인).
 - 데모 모드 없음: 로그인·서버가 없는 공개 데이터 앱이라 운영 주소가 곧 데모입니다.
 - 릴리스: 태그·GitHub 릴리스 `vX.Y.Z`(제목도 같음), 대상은 병합 커밋 전체 SHA, 본문은 CHANGELOG의 해당 절.
