@@ -1,3 +1,5 @@
+// 화면별 HTML 만들기(route-html.mjs)를 검사합니다.
+
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -5,7 +7,7 @@ import { describe, expect, it } from 'vitest'
 
 import { PAGES, routeHtml } from './route-html.mjs'
 
-// 테스트 환경(jsdom)에서는 import.meta.url이 파일 주소가 아니라서 프로젝트 루트(vitest 실행 위치)를 기준으로 읽습니다.
+// 테스트 환경(jsdom)에서는 import.meta.url이 파일 주소가 아니라서, 프로젝트 루트(vitest 실행 위치)를 기준으로 읽습니다.
 const read = (file) => readFileSync(join(process.cwd(), file), 'utf8')
 const html = read('index.html')
 
@@ -36,6 +38,7 @@ describe('routeHtml', () => {
 })
 
 it('화면 목록이 라우터의 ROUTES(홈 제외)와 같고, 모든 화면에 한국어 제목·설명이 있다', () => {
+  // routes.ts의 글자에서 "키: '/주소'" 줄을 정규식으로 뽑아, 스크립트의 PAGES와 비교합니다(화면을 더하고 PAGES를 잊는 실수를 잡음).
   const routes = [...read('src/shared/config/routes.ts').matchAll(/^\s+(\w+): '(\/[^']*)'/gm)].map(([, key, path]) => ({ key, path }))
   expect(PAGES.map(({ key, path }) => ({ key, path }))).toEqual(routes.filter((route) => route.path !== '/'))
   const ko = JSON.parse(read('src/shared/i18n/locales/ko.json'))

@@ -1,5 +1,9 @@
+// 화면 흐름 E2E 검사입니다. 빌드한 앱을 실제 브라우저로 열어, 사용자가 하는 조작을 그대로 따라 합니다.
+// 요소는 되도록 역할과 이름(getByRole)으로 찾습니다. 화면 낭독기 사용자가 만나는 이름과 같아서, 접근 가능한 이름이 깨지면 테스트도 깨집니다.
+
 import { expect, test } from '@playwright/test'
 
+// 기본 설정: 동작 줄이기(연출이 끝나기를 기다리지 않게), 한국어. 연출을 봐야 하는 묶음만 따로 켭니다.
 test.use({ reducedMotion: 'reduce', locale: 'ko-KR' })
 
 test.describe('위성 관제', () => {
@@ -8,7 +12,7 @@ test.describe('위성 관제', () => {
     const roster = page.getByRole('region', { name: '위성 목록' })
     await roster.getByRole('button', { name: /^군사/ }).click()
     await roster.getByLabel('위성 검색').fill('AEHF-1')
-    // 입력 지연이 끝나 목록이 한 줄로 줄어든 뒤 누릅니다.
+    // 검색어 입력에는 지연(디바운스)이 있습니다. 그 지연이 끝나 목록이 한 줄로 줄어든 뒤 누릅니다.
     await expect(roster.locator('.roster__item')).toHaveCount(1)
     const item = roster.locator('.roster__item')
     await item.click()
@@ -18,6 +22,7 @@ test.describe('위성 관제', () => {
     await expect(telemetry).toContainText('군 위성통신')
   })
 
+  // 캔버스 지도는 화면 낭독기가 읽을 수 없으므로 role="img"와 글 요약(위성 몇 기)을 줍니다.
   test('지도는 글 요약을 제공하고 지구본으로 바꿀 수 있다', async ({ page }) => {
     await page.goto('/control')
     await expect(page.getByRole('img', { name: /위성 \d+기를 표시/ })).toBeVisible()
@@ -31,12 +36,14 @@ test.describe('위성 관제', () => {
     await page.getByRole('tab', { name: '명령' }).click()
     await expect(page.getByText('실제 위성으로 전송되지 않습니다')).toBeVisible()
     const send = page.getByRole('button', { name: '명령 전송' })
+    // 빠르게 두 번 눌러도 기록은 한 줄이어야 합니다(1.5초 뒤에도 그대로인지 다시 확인).
     await send.dblclick()
     const log = page.locator('.uplink__entry')
     await expect(log).toHaveCount(1, { timeout: 5000 })
     await page.waitForTimeout(1500)
     await expect(log).toHaveCount(1)
 
+    // 위험한 명령(안전 모드)은 확인 대화상자를 거치고, 취소하면 기록되지 않습니다.
     await page.getByRole('combobox', { name: '명령' }).click()
     await page.getByRole('option', { name: '안전 모드' }).click()
     await send.click()
@@ -45,6 +52,7 @@ test.describe('위성 관제', () => {
     await expect(log).toHaveCount(1)
   })
 
+  // 시뮬레이션 시계: 배속을 올리면 "가상 시각" 표시가 붙고, 복귀 단추로 실시간이 됩니다.
   test('배속을 올리면 가상 시각으로 표시되고 실시간으로 돌아온다', async ({ page }) => {
     await page.goto('/control')
     await page.getByRole('button', { name: '배속 600×' }).click()
@@ -57,13 +65,14 @@ test.describe('위성 관제', () => {
 test.describe('위성 카탈로그', () => {
   test('홈의 분류 링크로 들어오면 그 분류만 보이고 상세에서 관제로 이어진다', async ({ page }) => {
     await page.goto('/catalog?category=military')
-    // 궤도 데이터가 오래되면 앞에 경고(status)가 하나 더 붙으므로 개수 안내만 집습니다.
+    // 궤도 데이터가 오래되면 앞에 경고(status)가 하나 더 붙으므로, 개수 안내만 집습니다.
     const count = page.getByRole('status').filter({ hasText: /기 표시/ })
     await expect(count).toHaveText(/\d+기 표시/)
     await page.getByRole('button', { name: /SBIRS GEO-1 .* 상세 정보/ }).click()
     const dialog = page.getByRole('dialog', { name: '위성 정보' })
     await expect(dialog).toContainText('미사일 조기경보')
     await expect(dialog).toContainText('NORAD 번호')
+    // 상세에서 관제 화면으로 넘어가면 그 위성이 추적 대상이 됩니다.
     await dialog.getByRole('button', { name: '관제 화면에서 추적' }).click()
     await expect(page).toHaveURL(/\/control/)
     await expect(page.getByRole('region', { name: '원격 측정' })).toContainText('SBIRS GEO-1')
@@ -73,10 +82,12 @@ test.describe('위성 카탈로그', () => {
     await page.goto('/catalog')
     const stats = page.getByRole('region', { name: '공개 카탈로그 기준' })
     await expect(stats).toContainText('추적 위성')
+    // 추적 위성 수는 스냅샷에 따라 달라지므로 "백몇십"이라는 범위로만 확인합니다.
     await expect(stats.locator('dd').first()).toHaveText(/^1\d\d$/)
     const views = page.getByRole('group', { name: '보기 방식' })
     await expect(views.getByRole('button', { name: '플레이트' })).toHaveAttribute('aria-pressed', 'true')
     await views.getByRole('button', { name: '궤도 분포' }).click()
+    // 보기 방식은 주소에도 남습니다(공유·새로 고침에 유지).
     await expect(page).toHaveURL(/view=orbit/)
     await expect(views.getByRole('button', { name: '궤도 분포' })).toHaveAttribute('aria-pressed', 'true')
   })
@@ -100,6 +111,7 @@ test.describe('위성 카탈로그', () => {
 })
 
 test.describe('천체 관측', () => {
+  // 관측 일지: 빈 기록은 막고, 저장한 기록은 새로 고침해도 남습니다(localStorage).
   test('대상을 고르면 차트가 바뀌고 일지를 저장한다', async ({ page }) => {
     await page.goto('/observatory')
     await page.getByRole('button', { name: /M45 Pleiades/ }).click()
@@ -114,6 +126,7 @@ test.describe('천체 관측', () => {
     await expect(page.locator('.log__entry')).toContainText('구름 없음')
   })
 
+  // 관측지를 바꾸면 뜨고 지는 시각이 다시 계산되어 달라집니다.
   test('관측지를 바꾸면 브리핑이 다시 계산된다', async ({ page }) => {
     await page.goto('/observatory')
     const before = await page.locator('.brief__time').first().textContent()
@@ -123,6 +136,7 @@ test.describe('천체 관측', () => {
   })
 })
 
+// 화면 전환 연출(격자 막)을 보는 묶음이라 연출을 켭니다.
 test.describe('화면 이동', () => {
   test.use({ reducedMotion: 'no-preference' })
 
@@ -132,6 +146,7 @@ test.describe('화면 이동', () => {
     await page.getByRole('navigation', { name: '주요 메뉴' }).getByRole('link', { name: '천체 관측' }).click()
     await expect(page).toHaveURL(/observatory/)
     await expect(page.getByRole('heading', { level: 1, name: '천체 관측' })).toBeVisible()
+    // 화면이 바뀌면 초점을 본문으로 옮깁니다(키보드·화면 낭독기 사용자가 새 화면의 처음부터 읽게).
     await expect(page.locator('main')).toBeFocused()
   })
 
@@ -141,11 +156,13 @@ test.describe('화면 이동', () => {
     await page.getByRole('button', { name: /AEHF-1 .* 상세 정보/ }).waitFor()
     await page.evaluate(() => window.scrollTo(0, 900))
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(800)
+    // 지금 스크롤 위치를 기억해 두었다가, 뒤로 가기로 돌아왔을 때 비교합니다.
     const savedTop = await page.evaluate(() => window.scrollY)
     await page.getByRole('navigation', { name: '주요 메뉴' }).getByRole('link', { name: '위성 관제' }).click()
     await expect(page).toHaveURL(/control/)
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
-    // 초점은 막이 걷히기 직전에 옮겨지므로, 그 뒤 모든 기둥이 접혔는지 확인합니다.
+    // 초점은 막이 걷히기 직전에 옮겨지므로, 그 뒤 모든 기둥이 접혔는지(세로 배율이 0에 가까운지) 확인합니다.
+    // 막이 남아 있으면 새 화면을 누를 수 없습니다.
     await expect(page.locator('main')).toBeFocused()
     await expect
       .poll(
@@ -158,6 +175,7 @@ test.describe('화면 이동', () => {
         { timeout: 8000 },
       )
       .toBeLessThan(0.01)
+    // 뒤로 가면 이전 스크롤 위치(±5px)로 돌아옵니다.
     await page.goBack()
     await expect(page).toHaveURL(/catalog/)
     await expect
@@ -177,12 +195,14 @@ test.describe('화면 이동', () => {
 test.describe('임무 도구', () => {
   test('검색 팔레트를 단축키로 열어 위성을 찾으면 추적하고 주소에 남는다', async ({ page }) => {
     await page.goto('/')
+    // 검색 팔레트는 어느 화면에서나 Ctrl+K로 엽니다.
     await page.keyboard.press('Control+k')
     const input = page.getByRole('combobox', { name: '위성과 화면 검색' })
     await expect(input).toBeFocused()
     await input.fill('AEHF-1')
     await expect(page.getByRole('option', { name: /AEHF-1/ })).toHaveAttribute('aria-selected', 'true')
     await input.press('Enter')
+    // 고른 위성의 번호(NORAD ID)가 주소에 남습니다.
     await expect(page).toHaveURL(/\/control\?sat=36868/)
     await expect(page.getByRole('region', { name: '원격 측정' })).toContainText('AEHF-1 (USA 214)')
   })
@@ -190,6 +210,7 @@ test.describe('임무 도구', () => {
   test('관제 주소의 위성 번호로 바로 추적하고 없는 번호는 고친다', async ({ page }) => {
     await page.goto('/control?sat=36868')
     await expect(page.getByRole('region', { name: '원격 측정' })).toContainText('AEHF-1 (USA 214)')
+    // 카탈로그에 없는 번호는 기본 위성으로 고쳐 씁니다(주소로 들어온 값은 믿지 않고 거름).
     await page.goto('/control?sat=1')
     await expect(page).toHaveURL(/sat=36868/)
   })
@@ -198,12 +219,14 @@ test.describe('임무 도구', () => {
     await page.goto('/catalog')
     await page.getByRole('button', { name: /^군사/ }).first().click()
     await expect(page).toHaveURL(/category=military/)
+    // 새로 고침 전의 개수를 적어 두고, 새로 고침 뒤에도 같은지 봅니다.
     const count = await page.locator('.gallery__item').count()
     await page.reload()
     await expect(page.getByRole('button', { name: /^군사/ }).first()).toHaveAttribute('aria-pressed', 'true')
     await expect(page.locator('.gallery__item')).toHaveCount(count)
     await page.goto('/catalog?sat=25544')
     await expect(page.getByRole('dialog').getByRole('heading', { name: /ISS/ })).toBeVisible()
+    // 상세를 닫으면 주소에서 위성 번호가 빠집니다.
     await page.keyboard.press('Escape')
     await expect(page).not.toHaveURL(/sat=/)
   })
@@ -214,6 +237,7 @@ test.describe('임무 도구', () => {
     await page.reload()
     await expect(page.getByRole('button', { name: 'AEHF-1 (USA 214) 관심 위성 표시' })).toHaveAttribute('aria-pressed', 'true')
     await page.getByRole('tab', { name: '일정' }).click()
+    // 일정 탭에는 추적 중인 위성과 관심 위성이 함께 나옵니다.
     await expect(page.locator('.schedule__row')).toHaveCount(2)
   })
 
@@ -223,6 +247,7 @@ test.describe('임무 도구', () => {
     await expect(chart).toBeVisible()
     await expect(page.locator('.gallery')).toHaveCount(0)
     const mark = page.locator('.scatter__mark').first()
+    // force: 점이 서로 겹쳐 있어도 그 점에 눌림을 보냅니다.
     await mark.click({ force: true })
     await expect(page).toHaveURL(/sat=\d+/)
     await expect(page.getByRole('dialog')).toBeVisible()
@@ -235,13 +260,13 @@ test.describe('임무 도구', () => {
     await expect(page.locator('.gallery')).toHaveCount(0)
     const zoomIn = page.getByRole('button', { name: '가까이' })
     await expect(zoomIn).toBeEnabled()
-    // 그려진 화면에 바탕색이 아닌 화소(눈금선과 궤도)가 있는지 확인합니다.
+    // WebGL 그림은 요소로 확인할 수 없으므로, 조작 전후의 화면을 찍어 달라졌는지로 확인합니다.
     const before = await canvas.screenshot()
     await zoomIn.click()
     await page.getByRole('button', { name: '오른쪽으로 돌리기' }).click()
-    // 큰 WebGL 화면은 한 장을 찍는 데 몇 초가 걸릴 수 있어 넉넉히 기다린다.
+    // 큰 WebGL 화면은 한 장을 찍는 데 몇 초가 걸릴 수 있어 넉넉히 기다립니다.
     await expect.poll(async () => Buffer.compare(before, await canvas.screenshot()), { timeout: 20_000 }).not.toBe(0)
-    // 플레이트 보기로 돌아가면 주소에서 view가 빠진다.
+    // 플레이트 보기(기본값)로 돌아가면 주소에서 view가 빠집니다.
     await page.getByRole('button', { name: '플레이트' }).click()
     await expect(page).not.toHaveURL(/view=/)
   })
@@ -253,18 +278,21 @@ test.describe('홈 진행 바', () => {
   test('첫 화면에서는 숨어 있고, 구역에 들어오면 현재 위치를 표시하며 링크로 이동한다', async ({ page }) => {
     await page.goto('/')
     const nav = page.getByRole('navigation', { name: '홈 구역 진행' })
+    // 첫 화면에서는 진행 바를 숨깁니다.
     await expect(nav).not.toHaveClass(/progress--shown/)
 
     await page.locator('#stop-assets').scrollIntoViewIfNeeded()
     await expect(nav).toHaveClass(/progress--shown/)
     await expect(nav.locator('[aria-current="location"]')).toHaveCount(1)
 
+    // 진행 바의 링크를 누르면 그 구역으로 스크롤하고 초점도 옮깁니다.
     await nav.getByRole('link', { name: '상황판' }).click()
     await expect(page.locator('#stop-board')).toBeFocused()
     await expect.poll(() => page.locator('#stop-board').evaluate((node) => Math.abs(node.getBoundingClientRect().top))).toBeLessThan(5)
     await expect(nav.getByRole('link', { name: '상황판' })).toHaveAttribute('aria-current', 'location')
   })
 
+  // 숨겨진 상태에서도 키보드 초점이 들어오면 보여야 합니다(보이지 않는 요소에 초점이 가면 안 됨).
   test('키보드로 들어오면 첫 화면에서도 보인다', async ({ page }) => {
     await page.goto('/')
     const link = page.getByRole('navigation', { name: '홈 구역 진행' }).getByRole('link').first()
@@ -277,6 +305,7 @@ test.describe('홈 진행 바', () => {
 test.describe('홈 진행 바와 모션', () => {
   test.use({ reducedMotion: 'no-preference', locale: 'ko-KR' })
 
+  // 스크롤 연출이 화면을 붙잡는(pin) 구역은 문서 높이가 늘어나 위치 계산이 어렵습니다. 그래도 정확히 가는지 봅니다.
   test('화면을 붙잡는 구역으로도 정확히 이동한다', async ({ page }) => {
     await page.goto('/')
     const nav = page.getByRole('navigation', { name: '홈 구역 진행' })
@@ -297,9 +326,11 @@ test.describe('스크롤 연출(모션 켬)', () => {
   // 셰이더·고정 구역이 있는 무거운 화면이라, 동시에 여러 테스트가 돌 때도 버티게 넉넉히 기다립니다.
   test.describe.configure({ timeout: 90_000 })
   test.beforeEach(async ({ page }) => {
+    // 프리로더는 건너뜁니다(이미 본 것으로 표시).
     await page.addInitScript(() => sessionStorage.setItem('btq:intro-seen', '1'))
-    // 스크롤 연출만 확인하므로 WebGL을 막아 셰이더 대신 정적 대체 화면으로 돌립니다. GPU가 있는 로컬에서 여러 창이
-    // 동시에 무거운 셰이더를 그리면 메인 스레드가 막혀 시간이 초과되므로, GPU가 없는 CI와 같은 조건으로 맞춥니다.
+    // 스크롤 연출만 확인하므로 WebGL을 막아 셰이더 대신 정적 대체 화면으로 돌립니다.
+    // GPU가 있는 로컬에서 여러 창이 동시에 무거운 셰이더를 그리면 메인 스레드가 막혀 시간이 초과되므로, GPU가 없는 CI와 같은 조건으로 맞춥니다.
+    // 방법: canvas.getContext를 바꿔 치워, 'webgl'을 달라고 하면 null(지원 안 함)을 돌려줍니다.
     await page.addInitScript(() => {
       const getContext = HTMLCanvasElement.prototype.getContext as unknown as (
         this: HTMLCanvasElement,
@@ -315,6 +346,7 @@ test.describe('스크롤 연출(모션 켬)', () => {
     })
   })
 
+  // 도우미: 요소의 투명도, 요소를 화면 맨 위(+여유)로 스크롤
   const opacity = (locator: import('@playwright/test').Locator) => locator.evaluate((node) => Number(getComputedStyle(node).opacity))
   const scrollToTop = (locator: import('@playwright/test').Locator, offset = 0) =>
     locator.evaluate((node, extra) => window.scrollTo(0, node.getBoundingClientRect().top + window.scrollY + extra), offset)
@@ -322,6 +354,7 @@ test.describe('스크롤 연출(모션 켬)', () => {
   test('홈 구역을 지나가면 숨어 있던 내용이 모두 드러난다', async ({ page }) => {
     test.setTimeout(60_000)
     await page.goto('/')
+    // 바닥글 큰 글자가 세로로 밀려 있는 양(변환 행렬의 m42 = translateY)
     const footerShift = () =>
       page
         .locator('.footer__letter')
@@ -369,6 +402,7 @@ test.describe('카탈로그 임무 도식', () => {
     await page.getByRole('button', { name: /AEHF-1 .* 상세 정보/ }).click()
     const dialog = page.getByRole('dialog')
     await expect(dialog.getByText('실제 형상 아님')).toBeVisible()
+    // 도식의 선(path)이 실제로 그려졌는지(d 속성이 M으로 시작)
     await expect(dialog.locator('figure svg path')).toHaveAttribute('d', /^M/)
   })
 })
@@ -376,6 +410,7 @@ test.describe('카탈로그 임무 도식', () => {
 test.describe('실시간 별자리', () => {
   test.use({ reducedMotion: 'reduce', locale: 'ko-KR' })
 
+  // 홈의 밤하늘: 캔버스 그림 대신 읽을 수 있는 별자리 목록을 펼칩니다.
   test('설명을 열어 보이는 별자리 목록을 본다', async ({ page }) => {
     await page.goto('/')
     const sky = page.locator('#stop-sky')
@@ -402,6 +437,7 @@ test.describe('이벤트 화면', () => {
   test('일정 네 칸을 보여 주고 목차로 구역을 옮긴다', async ({ page, isMobile }) => {
     await page.goto('/event')
     await expect(page.locator('.tile')).toHaveCount(4)
+    // 여기서부터는 넓은 화면에서만: 목차 링크로 구역을 옮기면 초점과 현재 위치 표시가 따라갑니다.
     test.skip(isMobile, '좁은 화면에서는 목차를 숨깁니다')
     await page.getByRole('navigation', { name: '이벤트 구역' }).getByRole('link', { name: '지평선' }).click()
     await expect(page.locator('#event-horizon')).toBeFocused()
@@ -435,7 +471,7 @@ test.describe('우주에서 지구를 보다', () => {
     // 새 화면은 지연 로딩하므로 부하가 큰 환경에서도 버티게 넉넉히 기다립니다.
     await expect(page).toHaveURL(/\/earth$/, { timeout: 15_000 })
     await expect(page.getByRole('heading', { level: 1, name: /우주에서\s*지구를\s*내려다보다/ })).toBeVisible({ timeout: 15_000 })
-    // 모바일 메뉴는 닫히며 메뉴 단추로 초점을 돌려주므로 본문 초점은 넓은 화면에서만 봅니다.
+    // 모바일 메뉴는 닫히며 메뉴 단추로 초점을 돌려주므로, 본문 초점은 넓은 화면에서만 봅니다.
     if (!isMobile) await expect(page.locator('main')).toBeFocused()
   })
 
@@ -453,6 +489,7 @@ test.describe('우주에서 지구를 보다', () => {
     await expect(page.locator('#earth-legacy')).toBeFocused()
     await expect(rail.getByRole('link', { name: '유산' })).toHaveAttribute('aria-current', 'location')
     await expect(page.getByRole('heading', { level: 2, name: /그리고\s*내일의\s*지도를\s*그리다/ })).toBeVisible()
+    // 장이 바뀌면 첫 장의 제목(h1)은 보이지 않습니다.
     await expect(page.getByRole('heading', { level: 1 })).toBeHidden()
   })
 
@@ -468,6 +505,7 @@ test.describe('우주에서 지구를 보다', () => {
 test.describe('Histoire 바로가기', () => {
   test.use({ reducedMotion: 'no-preference', locale: 'ko-KR' })
 
+  // 문서 사이트(/histoire/)는 E2E 서버에 없으므로 가짜 응답으로 바꿉니다.
   const stubDocs = async (page: import('@playwright/test').Page): Promise<void> => {
     await page.route('**/histoire/index.html', (route) => route.fulfill({ contentType: 'text/html', body: '<title>docs</title>' }))
   }
@@ -476,11 +514,13 @@ test.describe('Histoire 바로가기', () => {
     await stubDocs(page)
     await page.goto('/catalog')
     await page.getByRole('link', { name: 'Histoire 컴포넌트 문서로 이동' }).click()
+    // 워프 전환 연출이 보인 뒤 이동합니다.
     await expect(page.locator('.warp')).toBeVisible()
     await page.waitForURL('**/histoire/index.html')
   })
 
   test('동작 줄이기에서는 연출 없이 바로 이동한다', async ({ browser, baseURL }) => {
+    // 이 테스트만 동작 줄이기를 켠 새 브라우저 문맥으로 엽니다.
     const context = await browser.newContext({ reducedMotion: 'reduce', locale: 'ko-KR', baseURL })
     const page = await context.newPage()
     await stubDocs(page)
@@ -516,7 +556,7 @@ test.describe('우주 위협', () => {
     await page.goto('/observatory')
     const panel = page.getByRole('region', { name: '우주 위협' })
     await panel.scrollIntoViewIfNeeded()
-    // 등급 1 이상은 앰버로 표시합니다.
+    // 등급 1 이상은 경고색으로 표시합니다.
     await expect(panel.locator('.hazards__value--alert', { hasText: 'G2' })).toBeVisible()
     await expect(panel.locator('.hazards__value--alert', { hasText: '6.3' })).toBeVisible()
     // 소행성 접근은 저장소의 주간 스냅샷에서 읽습니다(지난 접근은 빠질 수 있어 표 또는 '없음' 안내).
@@ -532,6 +572,7 @@ test.describe('우주 위협', () => {
 test.describe('일식·월식 망원경 시야', () => {
   test.use({ reducedMotion: 'reduce', locale: 'ko-KR' })
 
+  // 이벤트의 일식 칸에서 관측 화면으로 넘어가면, 그 시각과 사건 종류가 주소에 실려 망원경 시야가 뜹니다.
   test('이벤트 일정의 일식에서 관측 화면의 망원경 시야로 이어진다', async ({ page }) => {
     await page.goto('/event')
     const tile = page.locator('.tile').filter({ hasText: '일식' })
@@ -542,6 +583,7 @@ test.describe('일식·월식 망원경 시야', () => {
     await expect(panel.locator('.eclipse__badge')).toContainText('이 관측지에서')
   })
 
+  // 시각 막대(slider)는 키보드 화살표로 움직이고, 값은 "절정 0:05 후"처럼 읽을 수 있는 글로 알립니다.
   test('시각 막대를 움직이면 절정 기준 시각이 바뀐다', async ({ page }) => {
     await page.goto('/observatory?at=2028-12-31T16:52:00.000Z&event=lunarEclipse')
     const slider = page.locator('.observatory__eclipse').getByRole('slider')
@@ -562,8 +604,10 @@ test.describe('배포 직후', () => {
     await page.goto('/observatory')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await page.waitForLoadState('networkidle')
+    // 아직 받지 않은 JS 조각 요청은 실패시킵니다(새 배포로 이전 파일이 사라진 상황).
     await page.route(/\/assets\/.+\.js$/, (route) => (loaded.has(route.request().url()) ? route.continue() : route.abort()))
 
+    // 콘솔 경고를 모읍니다(더 새로 고침하지 않는다는 안내를 확인하려고).
     const warnings: string[] = []
     page.on('console', (message) => {
       if (message.type() === 'warning') warnings.push(message.text())
@@ -576,7 +620,7 @@ test.describe('배포 직후', () => {
     })
     await reloaded
     await expect(page).toHaveURL(/\/catalog$/)
-    // 새로고침 뒤 앱은 다시 뜨고, 카탈로그 조각을 또 받지 못하면 복구 처리까지 가지만 더 새로고침하지 않습니다(무한 새로고침 방지).
+    // 새로 고침 뒤 앱은 다시 뜨고, 카탈로그 조각을 또 받지 못하면 복구 처리까지 가지만 더 새로 고침하지 않습니다(무한 새로 고침 방지).
     await expect.poll(() => warnings.some((text) => text.includes('[chunk-reload]')), { timeout: 5000 }).toBe(true)
     const again = await page.waitForEvent('load', { timeout: 3000 }).then(
       () => true,

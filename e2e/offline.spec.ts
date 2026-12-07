@@ -1,18 +1,23 @@
+// 오프라인 E2E 검사입니다. 포트폴리오 화면은 외부 서비스가 끊겨도 내용과 함께 떠야 합니다.
+// localhost 밖으로 나가는 요청을 모두 끊고(오프라인·차단과 같은 상황), .env 없이 만든 빌드로 모든 화면을 돌아봅니다.
+
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page, type Route } from '@playwright/test'
 
-// 포트폴리오 화면은 외부 서비스가 끊겨도 내용과 함께 떠야 합니다.
-// localhost 밖으로 나가는 요청을 모두 끊고(오프라인·차단과 같은 상황), .env 없이 만든 빌드로 모든 화면을 돌아봅니다.
+// 이 컴퓨터로 가는 요청인지
 const isLocal = (url: URL) => url.hostname === 'localhost' || url.hostname === '127.0.0.1'
 // 색 대비는 프로젝트 방침(디자인 우선)으로 accessibility.spec.ts와 같이 뺍니다.
 const axe = (page: Page) => new AxeBuilder({ page }).disableRules(['color-contrast'])
+// axe 위반을 "규칙 이름: 걸린 요소" 목록으로
 const violations = async (page: Page) => (await axe(page).analyze()).violations.map((item) => `${item.id}: ${item.nodes[0]?.target}`)
 
 test.use({ reducedMotion: 'reduce', locale: 'ko-KR' })
 
+// 막은 요청 주소와, 페이지에서 난 처리되지 않은 오류를 테스트마다 모읍니다.
 let blocked: string[]
 let pageErrors: string[]
 
+// 모든 테스트 앞에서: 밖으로 나가는 요청을 "인터넷 끊김"으로 실패시키고, 페이지 오류를 듣습니다.
 test.beforeEach(async ({ context, page }) => {
   blocked = []
   pageErrors = []
@@ -26,14 +31,17 @@ test.beforeEach(async ({ context, page }) => {
   page.on('pageerror', (error) => pageErrors.push(error.message))
 })
 
+// 모든 테스트 뒤에서: 처리되지 않은 오류가 하나도 없어야 합니다.
 test.afterEach(() => {
   expect(pageErrors, '처리하지 못한 오류').toEqual([])
 })
 
 // 실행 중 외부 요청은 우주 기상(NOAA SWPC)뿐입니다. 궤도(CelesTrak)·소행성(NASA/JPL)은 저장소 스냅샷만 씁니다.
 const LIVE_HOSTS = new Set(['services.swpc.noaa.gov'])
+// NOAA 말고 밖으로 나가려던 요청의 호스트 목록(비어 있어야 함)
 const externalHosts = () => [...new Set(blocked.map((url) => new URL(url).hostname))].filter((host) => !LIVE_HOSTS.has(host))
 
+// 돌아볼 화면과 기대하는 문서 제목
 const SCREENS = [
   { path: '/', heading: /Beyond the Quasar|쿼사르/ },
   { path: '/control?sat=25544', heading: /위성 관제/ },
@@ -57,6 +65,7 @@ for (const { path, heading } of SCREENS) {
   })
 }
 
+// 없는 주소도 오프라인에서 404 화면이 뜨고 홈으로 돌아갈 수 있어야 합니다.
 test('오프라인 없는 주소: 404 화면이 홈 링크와 함께 뜬다', async ({ page }) => {
   await page.goto('/no-such-orbit')
   await expect(page).toHaveTitle(/페이지를 찾을 수 없음/)
@@ -67,6 +76,7 @@ test('오프라인 없는 주소: 404 화면이 홈 링크와 함께 뜬다', as
   expect(await violations(page)).toEqual([])
 })
 
+// 지구 화면: WebGL 없이도 보이는 글과 단추
 test('오프라인 우주에서 지구를 보다: 첫 장 제목·본문·이동 단추가 보인다', async ({ page }) => {
   await page.goto('/earth')
   await expect(page.getByRole('heading', { level: 1, name: /우주에서\s*지구를\s*내려다보다/ })).toBeVisible()
@@ -74,6 +84,7 @@ test('오프라인 우주에서 지구를 보다: 첫 장 제목·본문·이동
   await expect(page.getByRole('link', { name: '위성 관제 보기' })).toBeVisible()
 })
 
+// 관제: 스냅샷만으로 위성 위치와 통과 예측을 계산합니다(SGP4는 브라우저 안에서 돎).
 test('오프라인 관제: 궤도 스냅샷으로 위성을 추적하고 통과 예측을 계산한다', async ({ page }) => {
   await page.goto('/control?sat=25544')
   await expect(page.getByRole('region', { name: '원격 측정' })).toContainText('ISS')
@@ -85,6 +96,7 @@ test('오프라인 관제: 궤도 스냅샷으로 위성을 추적하고 통과 
   await expect(page.getByRole('table').filter({ hasText: '24시간 이내 통과' }).locator('tbody tr').first()).toBeVisible()
 })
 
+// 카탈로그: 필터 → 상세 대화상자 → Escape로 닫기 → 결과 없는 검색 → 초기화 → 보기 전환
 test('오프라인 카탈로그: 필터·검색·보기 전환과 위성 상세가 스냅샷으로 동작한다', async ({ page }) => {
   await page.goto('/catalog')
   const count = page.getByRole('status').filter({ hasText: /기 표시/ })
@@ -106,11 +118,13 @@ test('오프라인 카탈로그: 필터·검색·보기 전환과 위성 상세�
   await expect(views.getByRole('button', { name: '궤도 분포' })).toHaveAttribute('aria-pressed', 'true')
 })
 
+// 공유 받은 주소(?sat=번호)로 열어도 상세가 바로 뜹니다.
 test('오프라인 카탈로그: 주소의 위성 번호로 상세가 바로 열린다', async ({ page }) => {
   await page.goto('/catalog?sat=25544')
   await expect(page.getByRole('dialog').getByRole('heading', { name: /ISS/ })).toBeVisible()
 })
 
+// 관측: 천체 위치 계산(Astronomy Engine)도 브라우저 안에서 돕니다.
 test('오프라인 관측: 대상을 고르면 고도 곡선이 다시 그려진다', async ({ page }) => {
   await page.goto('/observatory')
   await page.getByRole('button', { name: /M45 Pleiades/ }).click()
@@ -118,12 +132,14 @@ test('오프라인 관측: 대상을 고르면 고도 곡선이 다시 그려진
   await expect(page.locator('.brief__time').first()).toHaveText(/\d/)
 })
 
+// 이벤트: 다음 일식·월식 등 일정 네 칸이 연도와 함께 보입니다.
 test('오프라인 이벤트: 일정 네 칸이 계산되어 보인다', async ({ page }) => {
   await page.goto('/event')
   await expect(page.locator('.tile')).toHaveCount(4)
   for (const tile of await page.locator('.tile').all()) await expect(tile).toContainText(/\d{4}/)
 })
 
+// 우주 기상: NOAA에 닿지 못하면 스냅샷으로 대신 보여 주고, 그 사실을 알립니다(오류 안내가 아니라 상태 안내로).
 test('오프라인 관측: 우주 기상은 NOAA 대신 스냅샷으로 보이고 그렇다고 알린다', async ({ page }) => {
   await page.goto('/observatory')
   const hazards = page.locator('.observatory__hazards')
@@ -140,8 +156,8 @@ test('오프라인 관측: 우주 기상은 NOAA 대신 스냅샷으로 보이�
   expect(await violations(page)).toEqual([])
 })
 
+// 주간 갱신이 오래 멈춘 저장소를 몇 달 뒤에 받아 띄운 상황: 시계를 미래로 고정해 스냅샷의 접근이 모두 지난 때를 만듭니다.
 test('오프라인 관측: 스냅샷의 소행성 접근이 모두 지난 뒤에 열어도 표가 비지 않는다', async ({ page }) => {
-  // 주간 갱신이 오래 멈춘 저장소를 몇 달 뒤에 받아 띄운 상황
   await page.clock.setFixedTime(new Date('2027-06-01T12:00:00Z'))
   await page.goto('/observatory')
   const neo = page.locator('.hazards__neo')
@@ -153,6 +169,7 @@ test('오프라인 관측: 스냅샷의 소행성 접근이 모두 지난 뒤에
 
 // 배포본에서 NOAA만 끊기거나 이상하게 답하는 경우(localhost 요청은 그대로 둠)
 test.describe('NOAA 장애', () => {
+  // NOAA가 실패하는 세 가지 방식: 서버 오류, JSON이 아닌 본문, 형식이 바뀐 JSON
   const FAILURES = [
     { name: '503을 돌려줌', handle: (route: Route) => route.fulfill({ status: 503, body: 'Service Unavailable' }) },
     {
@@ -167,6 +184,7 @@ test.describe('NOAA 장애', () => {
 
   for (const { name, handle } of FAILURES) {
     test(`${name}: 우주 기상을 스냅샷으로 보여 준다`, async ({ page }) => {
+      // beforeEach가 건 "모두 끊기" 규칙을 풀고, NOAA만 정해 둔 방식으로 답하게 다시 겁니다.
       await page.unrouteAll({ behavior: 'ignoreErrors' })
       await page.context().unrouteAll({ behavior: 'ignoreErrors' })
       await page.context().route(
@@ -183,10 +201,11 @@ test.describe('NOAA 장애', () => {
     })
   }
 
+  // NOAA가 아무 답도 하지 않는 경우: 끝나지 않는 약속을 돌려줘 요청을 붙잡아 둡니다(차단된 방화벽처럼).
+  // 앱의 시간 제한(8초)이 끊고 스냅샷으로 넘어가야 합니다.
   test('답이 없음: 시간 제한(8초) 뒤 스냅샷으로 넘어간다', async ({ page, isMobile }) => {
     test.skip(isMobile, '시간 제한 동작은 화면 크기와 관계없으므로 한 번만 봅니다')
     await page.context().unrouteAll({ behavior: 'ignoreErrors' })
-    // 응답하지 않는 요청(차단된 방화벽처럼 끝없이 기다림)
     await page.context().route(
       (url) => !isLocal(url),
       (route) =>
