@@ -40,6 +40,8 @@
 
 Histoire 1.0 beta가 Vite 7만 지원해 `vite`를 7.3으로 고정하고 `overrides`로 하나로 맞췄습니다. Dependabot은 `devDependencies`만 올리고 `overrides`는 그대로 두므로, Vite를 올릴 때는 `overrides`도 같은 버전으로 맞춥니다. 둘이 어긋나면 `scripts/vite-pin.test.mjs`가 실패합니다. 같은 이유로 `@quasar/vite-plugin`은 1.x, Cypress는 15를 씁니다(Cypress 16의 컴포넌트 테스트는 Vite 8만 지원). Histoire의 Vite 8 지원은 저장소 main에만 있고 아직 배포 전이라(2026-11 기준), 배포되면 Vite 8·`@quasar/vite-plugin` 2·Cypress 16을 함께 올립니다. `vitest` 5는 Vite 7을 지원해 올렸습니다.
 
+관제 화면의 통과 예측·통과 일정·근접 위성 계산은 웹 워커(`entities/satellite/lib/orbit.worker.ts`)가 합니다. 화면 쪽은 `useOrbitJob(일감, 계산 함수, 처음 값)`으로 computed처럼 쓰고, 일감에는 복사할 수 있는 값만 담습니다(`toTle`·`toSite`로 반응형 객체에서 값만 뽑음). Worker가 없거나 실패하면 같은 계산 함수(`lib/jobs.ts`)를 메인 스레드에서 돌립니다. `jobs.ts`는 워커 조각에 통째로 들어가므로 `astronomy-engine`을 가져오지 않습니다. `vite.config.ts`의 `worker.plugins`에도 아래 플러그인을 넣어 둡니다.
+
 `satellite.js` 7은 하나뿐인 진입점에서 WASM 대량 계산 모듈(pthreads 워커·최상위 await)까지 내보내, 그대로 두면 Vite가 워커를 iife로 묶다가 빌드가 실패합니다. 앱은 `propagate` 같은 JS 계산만 쓰므로 `vite.config.ts`의 `satelliteJsWithoutWasm` 플러그인이 그 모듈을 빈 모듈로 바꾸고, 개발 서버의 의존성 미리 묶기(`optimizeDeps`)에서도 뺍니다. 대량 계산이 필요해지면 플러그인을 빼고 `worker.format`을 `'es'`로 바꿉니다.
 
 ## 3D 궤도
