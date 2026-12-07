@@ -142,7 +142,7 @@ jobs:
     runs-on: ubuntu-latest
     # 기준 이미지를 만든 것과 같은 Linux 이미지에서 비교합니다(로컬은 scripts/visual-docker.sh).
     container:
-      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
       options: --ipc=host
     steps:
       - uses: actions/checkout@v7
