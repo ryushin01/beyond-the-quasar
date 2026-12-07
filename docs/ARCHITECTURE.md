@@ -12,7 +12,7 @@
 | `/observatory` | 관측(하늘 지도, 일식·월식, 우주 위협) |
 | `/earth`       | 우주에서 지구를 보다                  |
 | `/event`       | 이벤트 일정                           |
-| `/galaxy`      | 커밋 은하수(머리글 메뉴 밖)           |
+| `/galaxy`      | 커밋 은하수                           |
 
 `scripts/route-html.mjs`가 빌드 끝에 화면별 HTML(제목·설명·OG가 다름)과 `404.html`을 만듭니다.
 

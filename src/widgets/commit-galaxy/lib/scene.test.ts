@@ -60,8 +60,15 @@ const bodies: GalaxyBody[] = COMMIT_FIXTURES.map((system, index) => {
   }
 })
 
-// 다음 프레임이 그려질 때까지 기다립니다.
-const frames = (ms = 60) => new Promise((resolve) => setTimeout(resolve, ms))
+// 잠깐 쉽니다.
+const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+// 새 프레임이 실제로 그려질 때까지 기다립니다. 정해진 시간만 기다리면 컴퓨터가 바쁠 때 아직 그려지지 않았을 수 있어,
+// 그린 횟수가 count만큼 늘 때까지(최대 3초) 확인합니다.
+async function frames(count = 1): Promise<void> {
+  const goal = fake.renders + count
+  const deadline = Date.now() + 3000
+  while (fake.renders < goal && Date.now() < deadline) await pause(10)
+}
 // 장면 안의 물체에서 꼭짓점 수를 읽습니다.
 const vertexCount = (object: Object3D | undefined): number =>
   object && 'geometry' in object
@@ -131,13 +138,13 @@ describe('createGalaxyScene', () => {
     await frames()
     const start = camera().position.clone()
     scene.focus(0, true)
-    await frames(40)
+    await frames(2)
     const center = bodies[0]!.center
     const distance = () => Math.hypot(camera().position.x - center[0], camera().position.y - center[1], camera().position.z - center[2])
     const early = distance()
     // 아직 도착하지 않았지만 출발한 자리에서는 움직였습니다.
     expect(camera().position.distanceTo(start)).toBeGreaterThan(0)
-    await frames(200)
+    await frames(8)
     expect(distance()).toBeLessThan(early)
     scene.dispose()
   })
@@ -190,7 +197,7 @@ describe('createGalaxyScene', () => {
     const before = fake.renders
     scene.setColors({ ink: '#000000', muted: '#5a5a5a', signal: '#1a3fe0', alert: '#8a5200' })
     scene.setAutoRotate(true)
-    await frames(120)
+    await frames(4)
     // 자동 회전 중에는 프레임마다 계속 그립니다.
     expect(fake.renders).toBeGreaterThan(before + 2)
     scene.setAutoRotate(false)
@@ -203,7 +210,7 @@ describe('createGalaxyScene', () => {
     await frames()
     scene.dispose()
     const after = fake.renders
-    await frames(80)
+    await pause(120)
     expect(fake.renders).toBe(after)
     expect(fake.disposed).toBe(1)
     expect(fake.contextLost).toBe(1)

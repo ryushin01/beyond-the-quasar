@@ -23,6 +23,7 @@ const links = [
   { to: ROUTES.observatory, key: 'nav.observatory', code: '03' },
   { to: ROUTES.earth, key: 'nav.earth', code: '04' },
   { to: ROUTES.event, key: 'nav.event', code: '05' },
+  { to: ROUTES.galaxy, key: 'nav.galaxy', code: '06' },
 ]
 
 // 안내 띠에 보일 UTC 시각(1초마다 갱신)
@@ -288,8 +289,9 @@ function onMenuShow(): void {
   color: var(--ink);
 }
 
-/* 좁은 화면: 주 메뉴를 숨기고 메뉴 단추를 보입니다. */
-@media (width <= 860px) {
+/* 좁은 화면: 주 메뉴를 숨기고 메뉴 단추를 보입니다.
+   메뉴가 여섯 개라 1200px보다 좁으면 한 줄에 들어가지 않고 글자가 접히므로, 그 아래에서는 접이식 메뉴를 씁니다. */
+@media (width < 1200px) {
   .nav {
     display: none;
   }
