@@ -173,7 +173,8 @@ function buildScene(renderer: WebGLRenderer, canvas: HTMLCanvasElement, initialC
   // 옆으로 밀기(pan)는 막고 돌리기·확대만 둡니다.
   controls.enablePan = false
   controls.minDistance = 3
-  controls.maxDistance = 160
+  // 세로로 긴 화면에서 은하 전체를 보려고 물러나는 거리까지 허용합니다.
+  controls.maxDistance = 260
   controls.autoRotateSpeed = 0.25
 
   // 점 재질: 모든 점(커밋·별·먼지)이 같은 셰이더를 씁니다.
