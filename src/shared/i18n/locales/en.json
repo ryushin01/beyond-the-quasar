@@ -416,6 +416,7 @@
     "east": "E",
     "south": "S",
     "west": "W",
+    "trackLegend": "Solid: path so far · Dashed: path ahead (LEO satellites)",
     "showSatellites": "Show satellites"
   },
   "kinds": { "quasar": "Quasar", "galaxy": "Galaxy", "nebula": "Nebula", "cluster": "Cluster" },

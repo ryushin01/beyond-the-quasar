@@ -156,6 +156,26 @@ test.describe('천체 관측', () => {
     await expect(page.getByLabel('망원경 초점거리')).toHaveValue('400')
   })
 
+  test('하늘 지도는 지나가는 저궤도 위성의 궤적을 그리고, 위성 표시를 끄면 범례와 함께 지운다', async ({ page }) => {
+    await page.goto('/observatory')
+    const tracks = page.locator('.dome__track')
+    const legend = page.getByText('실선: 지나온 길 · 점선: 갈 길(저궤도 위성)')
+    await expect(legend).toBeVisible()
+    // 저궤도 위성 약 70기 가운데 지금 지나가는 것이 없을 수도 있으므로, 없으면 시각을 한 시간씩 옮겨 가며 찾습니다.
+    await expect
+      .poll(async () => {
+        const count = await tracks.count()
+        if (count === 0) await page.getByRole('slider', { name: '관측 시각' }).press('ArrowRight')
+        return count
+      })
+      .toBeGreaterThan(0)
+    // 궤적 하나는 지나온 길과 갈 길, 두 선입니다.
+    await expect(tracks.first().locator('path')).toHaveCount(2)
+    await page.getByRole('button', { name: '위성 표시' }).click()
+    await expect(tracks).toHaveCount(0)
+    await expect(legend).toBeHidden()
+  })
+
   test('관측지를 바꾸면 브리핑이 다시 계산된다', async ({ page }) => {
     await page.goto('/observatory')
     const before = await page.locator('.brief__time').first().textContent()

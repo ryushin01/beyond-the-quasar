@@ -12,6 +12,7 @@ import {
   orbitPath,
   predictPasses,
   scenePosition,
+  skyTrack,
   stateAt,
   tleEpoch,
   toSatrec,
@@ -156,5 +157,44 @@ describe('3D 궤도', () => {
     const path = orbitPath(satrec, EPOCH, 240)
     const top = Math.max(...path.map((point) => point[1]))
     expect(top / radius(path[0]!)).toBeCloseTo(Math.sin((51.64 * Math.PI) / 180), 1)
+  })
+})
+
+describe('skyTrack', () => {
+  const satrec = toSatrec(LINE1, LINE2)
+  // 다음 통과의 한가운데 시각
+  const pass = predictPasses(satrec, DAEJEON, EPOCH, { minElevation: 0 })[0]!
+  const middle = new Date((pass.aos.getTime() + pass.los.getTime()) / 2)
+
+  it('통과 중인 위성의 길은 지평선에서 시작해 지평선에서 끝난다', () => {
+    const runs = skyTrack(satrec, DAEJEON, middle)
+    const run = runs.find((points) => points[0]!.time <= middle.getTime() && middle.getTime() <= points.at(-1)!.time)!
+    expect(run).toBeDefined()
+    expect(run[0]!.elevation).toBe(0)
+    expect(run.at(-1)!.elevation).toBe(0)
+    // 가운데는 지평선 위이고, 시각은 차례로 늘어납니다.
+    expect(Math.max(...run.map((point) => point.elevation))).toBeGreaterThan(0)
+    const times = run.map((point) => point.time)
+    expect(times).toEqual([...times].sort((a, b) => a - b))
+  })
+
+  it('길의 시작·끝 시각은 통과 예측의 시작·끝과 20초 안으로 맞는다', () => {
+    const run = skyTrack(satrec, DAEJEON, middle).find((points) => points[0]!.time <= middle.getTime())!
+    expect(Math.abs(run[0]!.time - pass.aos.getTime())).toBeLessThan(20_000)
+    expect(Math.abs(run.at(-1)!.time - pass.los.getTime())).toBeLessThan(20_000)
+  })
+
+  it('방위각은 0~360° 안에 있다(북쪽을 넘어가는 길도)', () => {
+    const points = skyTrack(satrec, DAEJEON, middle, { spanMin: 60 }).flat()
+    expect(points.every((point) => point.azimuth >= 0 && point.azimuth < 360)).toBe(true)
+  })
+
+  it('그 사이 떠오르지 않으면 빈 배열이다', () => {
+    // 통과가 끝나고 20분 뒤의 앞뒤 2분
+    expect(skyTrack(satrec, DAEJEON, new Date(pass.los.getTime() + 20 * 60_000), { spanMin: 2 })).toEqual([])
+  })
+
+  it('계산할 수 없는 궤도 요소는 빈 배열이다', () => {
+    expect(skyTrack(toSatrec('x', 'y'), DAEJEON, middle)).toEqual([])
   })
 })

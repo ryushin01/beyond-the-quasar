@@ -100,6 +100,15 @@ export interface LookAngle {
   rangeKm: number
 }
 
+// 하늘에서 위성이 지나가는 길의 한 점
+export interface SkyTrackPoint {
+  // 시각(밀리초)
+  time: number
+  // 방위각·고도각(도)
+  azimuth: number
+  elevation: number
+}
+
 // 관측지 상공 통과 한 번
 export interface Pass {
   // 나타나는 시각(Acquisition of Signal)

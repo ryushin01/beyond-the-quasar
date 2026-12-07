@@ -4,9 +4,9 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useObserver } from '@/entities/observer'
-import { lookAngleAt, toSatrec, type Satellite } from '@/entities/satellite'
+import { lookAngleAt, skyTracksJob, toSatrec, toSite, toTle, useOrbitJob, type Satellite } from '@/entities/satellite'
 import { bodyPosition, BRIGHT_STARS, equatorialToHorizontal, PLANETS, projectHorizontal, TARGETS, type SkyBodyName } from '@/entities/sky'
-import { formatUtc } from '@/shared/lib'
+import { formatUtc, MINUTE_MS } from '@/shared/lib'
 
 // date: 그릴 시각, selectedId: 고른 관측 대상, satellites: 함께 찍을 위성들, highlight: 강조할 천체(이벤트 화면에서 씀)
 // 기본값이 배열·객체여도 구조 분해에서는 그대로 적습니다(예전 withDefaults는 함수로 감싸야 했음).
@@ -64,6 +64,56 @@ const overhead = computed(() =>
   }),
 )
 
+// ── 위성 통과 궤적 ──
+// 저궤도 위성은 몇 분 만에 하늘을 가로지릅니다. 지금 떠 있는 저궤도 위성이 지평선에서 떠서 질 때까지의 길을 선으로 그립니다
+// (중궤도·정지궤도 위성은 거의 움직이지 않아 선을 그리지 않습니다).
+// [성능] 길은 시각이 1분 바뀔 때만 웹 워커에서 다시 계산합니다(useOrbitJob). 길 자체는 그대로이고 "지금 어디쯤인지"만 매번 다시 나눕니다.
+const minuteKey = computed(() => Math.floor(date.getTime() / MINUTE_MS))
+const { result: trackRows } = useOrbitJob(
+  () => {
+    const tles = satellites.filter((satellite) => satellite.orbit === 'LEO').map(toTle)
+    return tles.length ? { kind: 'skyTracks' as const, tles, site: toSite(observer.site), atMs: minuteKey.value * MINUTE_MS } : null
+  },
+  skyTracksJob,
+  [],
+)
+// 점들을 SVG 경로 글자("M x y L x y …")로 바꿉니다.
+const toPath = (points: { x: number; y: number }[]): string =>
+  points.map((point, index) => `${index ? 'L' : 'M'}${point.x.toFixed(4)} ${point.y.toFixed(4)}`).join('')
+// 그릴 궤적: 지금 지나가는 중인 길만 골라, 지나온 부분(실선)과 갈 부분(점선)으로 나눕니다.
+const tracks = computed(() => {
+  const now = date.getTime()
+  const military = new Set(satellites.filter((satellite) => satellite.category === 'military').map((satellite) => satellite.noradId))
+  return trackRows.value.flatMap((row) =>
+    row.runs.flatMap((run) => {
+      // 지금 시각이 이 길의 시작과 끝 사이에 있어야 합니다(시각을 크게 옮긴 직후의 옛 계산 결과도 여기서 걸러짐).
+      const first = run[0]
+      const last = run.at(-1)
+      if (!first || !last || now < first.time || now > last.time) return []
+      // 지도 좌표로 바꿉니다(시각은 남겨 둠).
+      const points = run.flatMap((point) => {
+        const xy = projectHorizontal({ altitude: point.elevation, azimuth: point.azimuth })
+        return xy ? [{ ...xy, time: point.time }] : []
+      })
+      // 지금 시각 바로 다음 점의 자리. 그 앞 점과의 사이를 시각 비율로 나눠 "지금 위치"를 구합니다.
+      const next = points.findIndex((point) => point.time > now)
+      const before = points[next - 1]
+      const after = points[next]
+      if (!before || !after) return []
+      const ratio = (now - before.time) / (after.time - before.time)
+      const here = { x: before.x + (after.x - before.x) * ratio, y: before.y + (after.y - before.y) * ratio }
+      return [
+        {
+          key: `${row.noradId}-${first.time}`,
+          military: military.has(row.noradId),
+          past: toPath([...points.slice(0, next), here]),
+          future: toPath([here, ...points.slice(next)]),
+        },
+      ]
+    }),
+  )
+})
+
 // 화면 낭독기용 요약: 관측지, 시각, 떠 있는 위성 수와 대상 수
 const summary = computed(() =>
   t('a11y.skySummary', {
@@ -106,6 +156,14 @@ const summary = computed(() =>
       <template v-for="star in stars" :key="`${star.name}-label`">
         <text v-if="star.label" :x="star.x + 0.022" :y="star.y + 0.01" class="dome__star-label">{{ star.name }}</text>
       </template>
+    </g>
+
+    <!-- 위성 통과 궤적: 지나온 길은 실선, 갈 길은 점선. 위성 표시 아래에 깔리도록 먼저 그립니다. -->
+    <g>
+      <g v-for="track in tracks" :key="track.key" class="dome__track" :class="{ 'dome__track--mil': track.military }">
+        <path :d="track.past" />
+        <path :d="track.future" class="dome__track-future" />
+      </g>
     </g>
 
     <!-- 위성: 군사는 마름모(45° 돌린 네모), 나머지는 원 -->
@@ -175,6 +233,25 @@ const summary = computed(() =>
   fill: none;
   stroke: var(--line);
   stroke-width: 0.003;
+}
+
+/* 위성 통과 궤적(지나온 길). 별·천체를 가리지 않게 반투명한 가는 선 */
+.dome__track {
+  fill: none;
+  stroke: var(--signal-text);
+  stroke-width: 0.004;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+/* 군사 위성의 궤적은 경고색 */
+.dome__track--mil {
+  stroke: var(--alert);
+}
+
+/* 갈 길은 점선 */
+.dome__track-future {
+  stroke-dasharray: 0.012 0.014;
 }
 
 /* 방위 글자 */
