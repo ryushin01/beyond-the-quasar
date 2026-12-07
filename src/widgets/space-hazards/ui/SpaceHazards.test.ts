@@ -1,3 +1,6 @@
+// SpaceHazards 컴포넌트 테스트입니다(Vitest + Vue Test Utils, jsdom). 구현 세부가 아니라 사용자가 만나는 것(글자, 역할, aria 상태, 이벤트)을 확인합니다.
+// 우주 위협 패널: 실시간·스냅샷·실패 상태의 표시, 화면에 들어올 때만 요청하는지, 지난 접근 처리를 확인합니다.
+
 import { QueryClient, VueQueryPlugin } from '@tanstack/vue-query'
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'

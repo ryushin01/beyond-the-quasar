@@ -1,3 +1,6 @@
+// catalog 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 궤도 스냅샷 받기의 실패 처리: 처음 실패는 오류로, 받은 뒤의 실패는 받아 둔 것을 계속 보여 주는지 확인합니다.
+
 import { QueryClient, VueQueryPlugin } from '@tanstack/vue-query'
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'

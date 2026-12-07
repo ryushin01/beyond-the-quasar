@@ -1,3 +1,6 @@
+// refresh-on-fonts 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 글꼴을 다 받은 뒤 스크롤 연출 위치를 한 번 다시 계산하는지 확인합니다.
+
 import { mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h } from 'vue'

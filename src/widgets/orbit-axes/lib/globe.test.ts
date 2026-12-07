@@ -1,3 +1,6 @@
+// globe 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 점으로 그리는 지구본의 투영과 육지 점 배치를 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { landDots, projectToView } from './globe'

@@ -1,3 +1,6 @@
+// format 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 좌표·시각·기간을 글자로 바꾸는 서식 함수를 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { formatDms, formatDuration, formatLatitude, formatLongitude, formatNumber, formatUtc } from './format'

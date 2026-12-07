@@ -1,3 +1,6 @@
+// paint 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 지도 그리기 함수: 위성 모양(군사는 마름모), 추적 표식, 지구본 뒤쪽 숨기기, 테마 색 읽기를 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { FIXTURES, ISS_FIXTURE, stateAt, toSatrec } from '@/entities/satellite'

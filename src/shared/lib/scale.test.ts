@@ -1,3 +1,6 @@
+// scale 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 값 → 화면 좌표 변환(일차·로그 눈금)과 시간 눈금 고르기를 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { linearScale, logScale, utcHourTicks } from './scale'

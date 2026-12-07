@@ -1,3 +1,6 @@
+// OrbitAxes 컴포넌트 테스트입니다(Vitest + Vue Test Utils, jsdom). 구현 세부가 아니라 사용자가 만나는 것(글자, 역할, aria 상태, 이벤트)을 확인합니다.
+// 확인하는 것: 두 축과 제목을 글로 제공한다 / 다른 위젯 없이도 임무 시계를 켜고, 사라지면 끈다 / 지구본의 내용을 글로 요약하고 색이 아닌 범례 글자로도 구분한다
+
 import { mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'

@@ -1,3 +1,6 @@
+// constellations 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 별자리 자료의 좌표 범위와 선 구성을 검사합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { CONSTELLATIONS } from './constellations'

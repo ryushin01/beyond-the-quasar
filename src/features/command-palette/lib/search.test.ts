@@ -1,3 +1,6 @@
+// search 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 검색 팔레트의 찾기 규칙(번호·이름·화면·지상국, 정렬)을 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { AEHF_FIXTURE, FIXTURES, ISS_FIXTURE } from '@/entities/satellite'

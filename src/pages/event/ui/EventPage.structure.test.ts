@@ -1,3 +1,6 @@
+// EventPage 컴포넌트 테스트입니다(Vitest + Vue Test Utils, jsdom). 구현 세부가 아니라 사용자가 만나는 것(글자, 역할, aria 상태, 이벤트)을 확인합니다.
+// 이벤트 화면의 문서 구조(HTML)를 스냅샷으로 고정합니다. 리팩터링으로 구조나 글이 뜻하지 않게 바뀌면 잡습니다.
+
 import { flushPromises, mount, RouterLinkStub } from '@vue/test-utils'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 

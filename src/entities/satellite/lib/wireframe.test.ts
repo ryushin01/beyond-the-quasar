@@ -1,3 +1,6 @@
+// wireframe 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 임무별 위성 선 도식의 형상과 3D → 2D 투영을 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { MISSIONS } from '../model/types'

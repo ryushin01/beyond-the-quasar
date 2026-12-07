@@ -1,3 +1,6 @@
+// chunk-reload 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 새 배포 뒤 화면 조각을 받지 못했을 때의 새로 고침 로직: 오류 판별, 무한 새로 고침 방지(10초·10분 한도), 열린 리다이렉트 방지, 라우터 연결을 확인합니다.
+
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { createMemoryHistory, createRouter } from 'vue-router'

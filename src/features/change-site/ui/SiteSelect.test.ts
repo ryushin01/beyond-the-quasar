@@ -1,3 +1,6 @@
+// SiteSelect 컴포넌트 테스트입니다(Vitest + Vue Test Utils, jsdom). 구현 세부가 아니라 사용자가 만나는 것(글자, 역할, aria 상태, 이벤트)을 확인합니다.
+// 관측지 선택과 "내 위치" 사용: 늦게 도착한 위치가 그 사이의 선택을 덮어쓰지 않는지(경쟁 상태)까지 확인합니다.
+
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'

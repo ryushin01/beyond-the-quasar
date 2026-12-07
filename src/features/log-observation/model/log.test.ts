@@ -1,3 +1,6 @@
+// log 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 관측 일지 저장소: 더하기·지우기와, 저장된 값이 깨졌을 때 그 줄만 버리는지 확인합니다.
+
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
 

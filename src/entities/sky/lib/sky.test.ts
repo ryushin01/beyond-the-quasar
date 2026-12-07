@@ -1,3 +1,6 @@
+// sky 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 해·달·별의 위치 계산을 알려진 사실(춘분의 직하점, 북극성 고도 ≈ 위도 등)로 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { altitudeCurve, bodyPosition, equatorialToHorizontal, moonInfo, nightBrief, projectHorizontal, subsolarPoint } from './sky'

@@ -1,3 +1,6 @@
+// index 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// Sentry 주소(DSN)가 없을 때 지표·오류 보고가 조용히 넘어가는지, 개발 모드에서 콘솔에 남기는지 확인합니다.
+
 import type { Metric } from 'web-vitals'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 

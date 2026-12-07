@@ -1,3 +1,6 @@
+// sky-scene 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 그 시각·관측지의 하늘에 놓을 별자리·행성을 고르는 계산을 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { CONSTELLATIONS, PLANETS } from '@/entities/sky'

@@ -1,3 +1,6 @@
+// ConstellationSky Cypress 컴포넌트 테스트입니다. jsdom은 캔버스·WebGL을 그리지 못하므로, 실제 브라우저에 컴포넌트를 띄워 정말 그려지는지 확인합니다.
+// 홈 하늘이 실제로 그려지고 끌면 돌아가는지 확인합니다.
+
 import { canvasPrint } from '../../../../cypress/support/canvas'
 
 import { defineComponent, h } from 'vue'

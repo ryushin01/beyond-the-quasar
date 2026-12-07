@@ -1,3 +1,6 @@
+// storage 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// localStorage를 안전하게 읽는 도우미(깨진 값·이전 형식이면 기본값)를 확인합니다.
+
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import {

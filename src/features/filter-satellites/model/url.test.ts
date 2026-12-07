@@ -1,3 +1,6 @@
+// url 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 필터 ↔ 주소 쿼리 변환: 왕복해도 같은 값인지, 허용되지 않은 값을 버리는지 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { EMPTY_FILTER } from '@/entities/satellite'

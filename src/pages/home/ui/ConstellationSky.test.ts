@@ -1,3 +1,6 @@
+// ConstellationSky 컴포넌트 테스트입니다(Vitest + Vue Test Utils, jsdom). 구현 세부가 아니라 사용자가 만나는 것(글자, 역할, aria 상태, 이벤트)을 확인합니다.
+// 홈 하늘의 글 대안(캔버스 내용을 글로), 설명 패널, 이벤트 화면 링크를 확인합니다.
+
 import { flushPromises, mount, RouterLinkStub } from '@vue/test-utils'
 import { createPinia } from 'pinia'
 import { beforeAll, describe, expect, it } from 'vitest'

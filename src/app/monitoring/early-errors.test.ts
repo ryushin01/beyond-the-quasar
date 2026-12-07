@@ -1,3 +1,6 @@
+// early-errors 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// Sentry를 늦게 받는 동안의 동작: 받는 시점(load·한가할 때·10초 기한), 그 사이 난 오류의 보관과 전송, 꺼 둔 연동을 확인합니다.
+
 import { afterEach, expect, it, vi } from 'vitest'
 
 type SentryEvent = { exception?: { values?: { mechanism?: unknown }[] } }

@@ -1,3 +1,6 @@
+// pinned-time 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 주소로 받은 시각(at=…)을 걸러 읽는 함수를 확인합니다(외부 입력은 믿지 않음).
+
 import { describe, expect, it } from 'vitest'
 
 import { parsePinnedTime } from './pinned-time'

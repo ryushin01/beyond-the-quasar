@@ -1,3 +1,6 @@
+// ics 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 달력 파일(iCalendar)과 CSV 만들기: 이스케이프, 줄 접기, 수식 주입 방지를 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { toCsv } from './csv'

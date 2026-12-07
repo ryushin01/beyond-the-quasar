@@ -1,3 +1,6 @@
+// SatelliteGallery 컴포넌트 테스트입니다(Vitest + Vue Test Utils, jsdom). 구현 세부가 아니라 사용자가 만나는 것(글자, 역할, aria 상태, 이벤트)을 확인합니다.
+// 확인하는 것: 필터에 맞는 플레이트만 보여 주고 개수를 알린다 / 상세에서 추적을 누르면 추적 위성을 바꾸고 관제로 이동한다 / 주소에 위성 번호가 있으면 상세를 바로 연다
+
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'

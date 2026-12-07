@@ -1,3 +1,6 @@
+// watchlist 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 관심 위성 목록의 추가·제거·저장과, 저장된 값이 깨졌을 때의 복구를 확인합니다.
+
 import { createPinia, setActivePinia } from 'pinia'
 import { nextTick } from 'vue'
 import { beforeEach, describe, expect, it } from 'vitest'

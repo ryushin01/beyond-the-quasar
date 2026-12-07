@@ -1,3 +1,6 @@
+// schedule 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 여러 위성의 24시간 통과 일정을 모으고 정렬하는 로직을 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { AEHF_FIXTURE, ISS_FIXTURE } from '../model/fixtures'

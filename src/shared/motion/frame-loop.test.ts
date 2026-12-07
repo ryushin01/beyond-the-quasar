@@ -1,3 +1,6 @@
+// frame-loop 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 매 프레임 그리기 루프가 화면에 보이고 탭이 열려 있을 때만 도는지 확인합니다(배터리·성능).
+
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { effectScope, nextTick, ref } from 'vue'
 

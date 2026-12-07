@@ -1,3 +1,6 @@
+// filter 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 위성 필터(분류·궤도·운영 주체·검색어·겸용)와 개수 세기를 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import type { Satellite } from '../model/types'

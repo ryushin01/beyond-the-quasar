@@ -1,3 +1,6 @@
+// stats 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 카탈로그 첫 화면의 숫자 요약(위성·군사·운영 주체·궤도 종류)을 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { AEHF_FIXTURE, ISS_FIXTURE } from '@/entities/satellite'

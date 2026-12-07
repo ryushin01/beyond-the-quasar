@@ -1,3 +1,6 @@
+// snapshot 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 저장소에 들어 있는 궤도 스냅샷 파일 자체를 검사합니다(주간 갱신이 깨진 자료를 올리면 여기서 잡힘).
+
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 

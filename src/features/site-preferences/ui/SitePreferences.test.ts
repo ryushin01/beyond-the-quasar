@@ -1,3 +1,6 @@
+// SitePreferences 컴포넌트 테스트입니다(Vitest + Vue Test Utils, jsdom). 구현 세부가 아니라 사용자가 만나는 것(글자, 역할, aria 상태, 이벤트)을 확인합니다.
+// 언어·테마·모션 설정 단추가 상태를 반영하고 저장하는지 확인합니다.
+
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
 

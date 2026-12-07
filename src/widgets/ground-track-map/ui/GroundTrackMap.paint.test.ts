@@ -1,3 +1,6 @@
+// GroundTrackMap 그리기 지문 테스트입니다. 캔버스에 보낸 그리기 호출을 기록용 가짜 문맥(recording-canvas.ts)으로 적어 스냅샷과 비교합니다.
+// 그리는 코드를 정리한 뒤에도 같은 그림인지 확인하는 용도이고, 일부러 그림을 바꿨다면 bunx vitest -u로 갱신합니다.
+
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
