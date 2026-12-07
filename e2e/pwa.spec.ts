@@ -32,6 +32,12 @@ test.describe('오프라인 저장(서비스 워커)', () => {
   test('한 번 방문하면 네트워크가 끊겨도 가 본 적 없는 화면까지 모두 뜬다', async ({ page, context }) => {
     const pageErrors: string[] = []
     page.on('pageerror', (error) => pageErrors.push(error.message))
+    // 네트워크를 끊은 뒤 받지 못한 앱 파일(JS·CSS·글꼴). 화면에 쓰이는 것은 모두 미리 받아 두었어야 합니다.
+    const missing: string[] = []
+    page.on('requestfailed', (request) => {
+      const { pathname } = new URL(request.url())
+      if (pathname.startsWith('/assets/')) missing.push(pathname)
+    })
     await installServiceWorker(page)
     // 여기서부터 서버에 닿지 않습니다.
     await context.setOffline(true)
@@ -44,6 +50,7 @@ test.describe('오프라인 저장(서비스 워커)', () => {
       await expect.poll(async () => (await page.locator('main').innerText()).trim().length, { message: path }).toBeGreaterThan(100)
     }
     expect(pageErrors, '처리하지 못한 오류').toEqual([])
+    expect(missing, '오프라인에서 받지 못한 앱 파일').toEqual([])
   })
 
   test('네트워크가 끊긴 채 없는 주소를 열면 앱의 404 화면이 뜬다', async ({ page, context }) => {
