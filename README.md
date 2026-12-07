@@ -1,7 +1,7 @@
 # 🔵 Beyond the Quasar
 
 [![CI](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.7.0-1a3fe0)
+![version](https://img.shields.io/badge/version-1.7.1-1a3fe0)
 ![Histoire](https://img.shields.io/badge/Histoire-1.0_beta-34D399)
 
 군사·항법·기상·통신 위성을 추적하고 오늘 밤의 하늘을 관측하는 위성 관제·천체 관측 웹 앱입니다.
@@ -150,7 +150,7 @@ bun run build && bun run preview   # 오프라인에서도 http://localhost:4173
 | `bun run test:coverage`                   | 단위 테스트 + v8 커버리지(로직 계층 80%, 전체 기준선)                                                                                                                                                                  |
 | `bun run test:visual:docker`              | 시각 회귀(주요 화면·Histoire 스토리)를 CI와 같은 Linux Docker 이미지에서 비교 (먼저 `build`·`story:build`, 갱신은 `-- --update-snapshots`)                                                                             |
 | `bun run data:tle`                        | CelesTrak에서 궤도 스냅샷 갱신                                                                                                                                                                                         |
-| `bun run data:commits`                    | GitHub API에서 공개 저장소의 커밋 스냅샷 갱신(`GH_TOKEN`이나 `GITHUB_TOKEN`이 있으면 씀, 수동 실행)                                                                                                                    |
+| `bun run data:commits`                    | GitHub API에서 공개 저장소의 커밋 스냅샷 갱신(`GH_TOKEN`이나 `GITHUB_TOKEN`이 있으면 씀, 주간 워크플로가 함께 받음)                                                                                                    |
 | `bun run data:neo` / `data:space-weather` | NASA/JPL 소행성 접근 / NOAA 우주 기상 스냅샷 갱신 (주간 워크플로가 함께 받음)                                                                                                                                          |
 | `bun run fonts`                           | 한글 화면 글자 파일 다시 만들기(화면 글자를 바꾼 뒤, 확인만은 `bun run fonts --check`)                                                                                                                                 |
 | `bun run screenshots`                     | README 화면과 링크 공유 미리보기(`public/og.jpg`) 다시 찍기 (먼저 `build:site` 뒤 `preview` 실행)                                                                                                                      |

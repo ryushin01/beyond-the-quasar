@@ -1,7 +1,7 @@
 // 커밋 은하수 화면이 읽는 스냅샷을 만듭니다. GitHub REST API에서 공개 저장소들의 커밋 기록을 받아
 // public/data/commits-snapshot.json으로 저장합니다. 앱은 실행 중에 GitHub를 부르지 않고 이 파일만 읽습니다
 // (오프라인에서도 화면이 뜨고, API 한도나 토큰이 방문자 브라우저에 필요하지 않게).
-// 사용: bun run data:commits
+// 사용: bun run data:commits (주간 워크플로 refresh-tle.yml이 궤도와 함께 실행)
 // 토큰: GITHUB_TOKEN 또는 GH_TOKEN 환경 변수가 있으면 씁니다(한도 시간당 5,000회). 없어도 되지만 시간당 60회라 모자랄 수 있습니다.
 //       토큰은 요청 머리글에만 쓰고 파일에 남기지 않습니다. 공개 저장소의 공개 정보만 받습니다.
 import { writeFile } from 'node:fs/promises'

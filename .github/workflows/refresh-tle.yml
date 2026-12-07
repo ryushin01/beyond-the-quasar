@@ -34,13 +34,20 @@ jobs:
       - name: 우주 기상 스냅샷
         continue-on-error: true
         run: bun run data:space-weather
+      # 커밋 은하수(/galaxy)가 읽는 공개 저장소의 커밋 기록. 실패해도 궤도 갱신을 막지 않고 기존 스냅샷을 둡니다.
+      # 워크플로의 토큰은 요청 머리글에만 쓰이고(시간당 한도를 넉넉히 하려고), 공개 정보만 받습니다.
+      - name: 커밋 스냅샷
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bun run data:commits
       - name: 변경 내용 커밋
         id: commit
         run: |
           git diff --quiet public/data/ && exit 0
           git config user.name 'ryushin0'
           git config user.email '141554987+ryushin01@users.noreply.github.com'
-          git add public/data/tle-snapshot.json public/data/neo-snapshot.json public/data/space-weather-snapshot.json
+          git add public/data/tle-snapshot.json public/data/neo-snapshot.json public/data/space-weather-snapshot.json public/data/commits-snapshot.json
           git commit -m "궤도·소행성·우주 기상 스냅샷 갱신"
           git pull --rebase origin main
           git push

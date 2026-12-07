@@ -10,7 +10,7 @@ Beyond the Quasar는 서버 없이 동작합니다. 공개 자료의 스냅샷�
 sequenceDiagram
     participant 스케줄 as GitHub Actions<br/>(refresh-tle.yml, 매주 월 03:17 UTC)
     participant 스크립트 as scripts/fetch-*.mjs
-    participant 원본 as CelesTrak · NASA/JPL · NOAA
+    participant 원본 as CelesTrak · NASA/JPL · NOAA · GitHub
     participant 저장소 as GitHub main
     participant 배포 as deploy.yml<br/>(Cloudflare Pages)
 
@@ -25,7 +25,7 @@ sequenceDiagram
         스케줄->>저장소: "궤도 스냅샷 갱신 실패" 이슈 열기 또는 댓글
     end
     스케줄->>스케줄: bun run test:snapshot (스냅샷 검사)
-    스케줄->>스크립트: bun run data:neo, data:space-weather (실패해도 계속)
+    스케줄->>스크립트: bun run data:neo, data:space-weather, data:commits (실패해도 계속)
     alt 바뀐 내용 없음
         스케줄-->>스케줄: 종료
     else 바뀜
@@ -177,7 +177,7 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     actor 사용자
-    participant 스크립트 as scripts/fetch-commits.mjs<br/>(bun run data:commits, 수동)
+    participant 스크립트 as scripts/fetch-commits.mjs<br/>(bun run data:commits, 주간 워크플로)
     participant 깃허브 as GitHub REST API
     participant 정적 as /data/commits-snapshot.json
     participant 화면 as 커밋 은하수 화면<br/>(pages/galaxy)

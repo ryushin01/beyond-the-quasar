@@ -19,7 +19,7 @@
 - 패키지 매니저: Bun(`packageManager` `bun@1.4.4`), CI의 Node.js는 `.nvmrc`(26)
 - `bun install` → `bun run dev`(http://localhost:5173) / `bun run preview`(`:4173`) / `bun run story:dev`(Histoire)
 - 환경 변수(이름만): `VITE_SENTRY_DSN`, `VITE_HISTOIRE_URL`(선택), 빌드용 `HISTOIRE_BASE`
-- 데이터·자산: `bun run data:tle`, `bun run data:neo`, `bun run data:space-weather`, `bun run data:commits`(커밋 은하수 스냅샷, GitHub API·수동), `bun run fonts`(화면 글자를 바꾼 뒤), `bun run screenshots`(먼저 `build:site` 뒤 `preview`)
+- 데이터·자산: `bun run data:tle`, `bun run data:neo`, `bun run data:space-weather`, `bun run data:commits`(커밋 은하수 스냅샷, GitHub API, 주간 워크플로가 함께 받음), `bun run fonts`(화면 글자를 바꾼 뒤), `bun run screenshots`(먼저 `build:site` 뒤 `preview`)
 
 ## 4. 검사·테스트 명령
 
