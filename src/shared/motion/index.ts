@@ -11,6 +11,8 @@ export { useRefreshOnDocumentWidth } from './refresh-on-width'
 export { useRefreshOnFontsLoaded } from './refresh-on-fonts'
 // 보일 때만 도는 requestAnimationFrame 루프
 export { useVisibleFrameLoop, type FrameLoopOptions } from './frame-loop'
+// 전체 화면 WebGL 셰이더 배경 관리
+export { useShaderStage, type ShaderStageOptions } from './shader-stage'
 // 컴포넌트 단위 GSAP 연출 관리
 export { useGsapContext, type GsapContextOptions } from './gsap-context'
 // 글자 뒤섞기 효과
