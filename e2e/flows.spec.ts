@@ -632,6 +632,22 @@ test.describe('커밋 은하수', () => {
     await expect(item).toHaveAttribute('aria-pressed', 'false')
   })
 
+  test('머리글 메뉴 06으로 들어온다', async ({ page, isMobile }) => {
+    await page.goto('/catalog')
+    if (isMobile) {
+      await page.getByRole('button', { name: '메뉴 열기' }).click()
+      const menu = page.getByRole('dialog', { name: '주요 메뉴' })
+      await expect(menu.getByRole('listitem').nth(5)).toContainText(/06\s*커밋 은하수/)
+      await menu.getByRole('link', { name: '커밋 은하수' }).click()
+    } else {
+      const nav = page.getByRole('navigation', { name: '주요 메뉴' })
+      await expect(nav.getByRole('listitem').nth(5)).toContainText(/06\s*커밋 은하수/)
+      await nav.getByRole('link', { name: '커밋 은하수' }).click()
+    }
+    await expect(page).toHaveURL(/\/galaxy$/, { timeout: 15_000 })
+    await expect(page.getByRole('heading', { level: 1, name: '커밋 은하수' })).toBeVisible({ timeout: 15_000 })
+  })
+
   test('검색 팔레트에서 화면 이름으로 찾아 들어온다', async ({ page }) => {
     await page.goto('/catalog')
     await page.keyboard.press('Control+k')

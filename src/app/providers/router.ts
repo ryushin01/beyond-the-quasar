@@ -44,7 +44,7 @@ const routes: RouteRecordRaw[] = [
   },
   // 위 어느 것에도 맞지 않는 모든 주소 → 404 화면
   {
-    // 커밋 은하수. 머리글 메뉴에는 넣지 않고 홈의 시스템 목록·검색 팔레트·바닥글에서 들어옵니다.
+    // 커밋 은하수(머리글 메뉴 06)
     path: ROUTES.galaxy,
     name: 'galaxy',
     component: () => import('@/pages/galaxy'),

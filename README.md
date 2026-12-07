@@ -1,7 +1,7 @@
 # 🔵 Beyond the Quasar
 
 [![CI](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.7.3-1a3fe0)
+![version](https://img.shields.io/badge/version-1.8.0-1a3fe0)
 ![Histoire](https://img.shields.io/badge/Histoire-1.0_beta-34D399)
 
 군사·항법·기상·통신 위성을 추적하고 오늘 밤의 하늘을 관측하는 위성 관제·천체 관측 웹 앱입니다.
@@ -96,7 +96,7 @@
 | (카탈로그 디자인)    | 레퍼런스: [EnduroSat Space Service](https://www.endurosat.com/space-service/)([CSS Design Awards](https://www.cssdesignawards.com/sites/endurosat-space-service/50293/)). 검은 바탕, 큰 대문자 제목, 파란 선 도식, 아래 단계 막대(보기 전환)와 오른쪽 아래 이동 단추                                                                                                                  |
 | 우주에서 지구를 보다 | 관측 위성의 시선을 따라가는 여섯 장(궤도·관측·연결·정밀·목적·유산). 사진 없이 셰이더로 그린 수면 위의 지구·협곡의 강·궤도 빛줄기·도시 불빛, 블록 글리치 장면 전환, 글자마다 깜박이며 켜지는 제목, 왼쪽 목차와 아래 띠(모션 정지·진행 막대·모바일 '다음' 단추). 레퍼런스: [Hubtown](https://hubtown.co.in/)([CSS Design Awards](https://www.cssdesignawards.com/sites/hubtown/49408/)) |
 | 이벤트               | 다음 보름달·절기·월식·일식 계산 일정과 그날 하늘 보기(관측 화면 `?at=`), 일식·월식 망원경 시야와 5분 단위 시각 이동, 광선 적분으로 그린 WebGL 블랙홀, 스크롤로 이어지는 네 구역                                                                                                                                                                                                       |
-| 커밋 은하수          | 공개 저장소 25개의 커밋·가지 기록을 3D 은하로(three.js). 저장소 하나가 행성계 하나: 본선 커밋은 별 둘레의 나선, 병합된 가지는 본선에서 솟았다 돌아오는 호. 끌어서 돌리기·확대, 별이나 목록을 눌러 그 행성계로 다가가기, 커밋·가지·종류별 수와 최근 커밋. GitHub API로 받은 스냅샷만 읽어 오프라인에서도 동작(`/galaxy`, 홈 시스템 목록·검색·바닥글에서 진입)                          |
+| 커밋 은하수          | 공개 저장소 25개의 커밋·가지 기록을 3D 은하로(three.js). 저장소 하나가 행성계 하나: 본선 커밋은 별 둘레의 나선, 병합된 가지는 본선에서 솟았다 돌아오는 호. 끌어서 돌리기·확대, 별이나 목록을 눌러 그 행성계로 다가가기, 커밋·가지·종류별 수와 최근 커밋. GitHub API로 받은 스냅샷만 읽어 오프라인에서도 동작(`/galaxy`, 머리글 메뉴 06)                                               |
 | 공통                 | Histoire 문서로 가는 워프 전환 버튼, `Ctrl/⌘ K` 검색 팔레트, 관심 위성, 필터·위성이 담긴 공유 링크, 한국어·영어, 밝은·어두운 화면, 모션 정지 버튼과 동작 줄이기 대응, 궤도 데이터가 10일 넘게 오래되면 관제·카탈로그에 경고, 홈 화면에 설치(웹 앱 매니페스트)                                                                                                                         |
 
 **위성 분류:** 군사(군 위성통신, 미사일 조기경보, 정찰·감시, 우주 상황 인식 등), 항법, 지구 관측, 기상, 통신, 과학, 유인. 비공개 위성은 공개 카탈로그에 없으므로 나오지 않습니다.

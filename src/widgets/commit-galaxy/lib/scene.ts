@@ -368,6 +368,8 @@ function buildScene(renderer: WebGLRenderer, canvas: HTMLCanvasElement, initialC
     },
     pick(clientX, clientY) {
       const rect = canvas.getBoundingClientRect()
+      // 카메라의 행렬은 보통 그릴 때 갱신됩니다. 옮긴 직후(아직 그리기 전)에 눌러도 지금 자리로 계산하도록 여기서 갱신합니다.
+      camera.updateMatrixWorld()
       let best: number | null = null
       let bestDistance = PICK_RADIUS
       bodies.forEach((body, index) => {
