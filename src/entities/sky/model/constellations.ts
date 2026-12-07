@@ -1,13 +1,16 @@
-/** [적경(시), 적위(도)], J2000 */
+// 하늘의 한 점: [적경(시), 적위(도)]. 지도의 경도·위도에 해당하는 하늘 좌표이며 기준은 J2000(2000년 기준 좌표)입니다.
+// readonly: 좌표를 실수로 바꾸지 못하게 합니다.
 export type SkyPoint = readonly [ra: number, dec: number]
 
+// 별자리 하나
 export interface Constellation {
-  /** 국제천문연맹의 라틴어 이름 */
+  // 국제천문연맹의 라틴어 이름
   name: string
-  /** 잇는 순서대로 나열한 별자리선 */
+  // 별자리선 여러 가닥. 가닥마다 잇는 순서대로 점을 나열합니다.
   paths: readonly (readonly SkyPoint[])[]
 }
 
+// 여러 선에 되풀이해 나오는 별은 이름을 붙여 두고 씁니다(같은 좌표를 두 번 적다가 틀리지 않게).
 const BETELGEUSE: SkyPoint = [5.919, 7.407]
 const BELLATRIX: SkyPoint = [5.419, 6.35]
 const ALNITAK: SkyPoint = [5.679, -1.943]
@@ -39,7 +42,7 @@ const MARKAB: SkyPoint = [23.079, 15.205]
 const UMI_ZETA: SkyPoint = [15.734, 77.795]
 const PHI_SGR: SkyPoint = [18.761, -26.991]
 
-/** 밝은 별의 공개 좌표를 소수 셋째 자리로 반올림해 잇습니다. 선을 잇는 방식은 흔히 쓰는 도형을 따랐습니다. */
+// 별자리 목록입니다. 밝은 별의 공개 좌표를 소수 셋째 자리로 반올림해 이었고, 선을 잇는 방식은 흔히 쓰는 도형을 따랐습니다.
 export const CONSTELLATIONS: readonly Constellation[] = [
   {
     name: 'Orion',

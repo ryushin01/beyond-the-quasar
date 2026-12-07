@@ -1,3 +1,6 @@
+// peak-offset 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 절정 기준 시각 차이를 "절정 0:05 후"처럼 읽을 수 있는 글로 바꾸는 함수를 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { describePeakOffset } from './peak-offset'

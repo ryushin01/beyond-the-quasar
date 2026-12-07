@@ -1,3 +1,6 @@
+// clock 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 임무 시계(배속·일시 정지·실시간 복귀)를 확인합니다.
+
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

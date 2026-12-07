@@ -1,7 +1,10 @@
+// 소행성 접근 자료 받기(fetch-neo.mjs)의 변환·확인 함수를 검사합니다. 실제 요청은 보내지 않고 응답 견본을 씁니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { findNeoProblem, toApproaches, TT_MINUS_UTC_S } from './fetch-neo.mjs'
 
+// API 응답 견본: 열 이름(fields)과 행(data). 값은 모두 글자로 옵니다.
 const response = {
   signature: { source: 'NASA/JPL SBDB Close Approach Data API', version: '1.5' },
   count: '2',
@@ -44,7 +47,7 @@ describe('toApproaches', () => {
     expect(first).toEqual({
       designation: '2026 VW15',
       name: '(2026 VW15)',
-      // JD 2461360.726327889 TDB = 05:25:54.729 TDB → 05:24:45.545 UTC
+      // JD 2461360.726327889 TDB = 05:25:54.729 TDB → 05:24:45.545 UTC(초 단위 반올림으로 :46)
       date: '2026-11-16T05:24:46.000Z',
       distanceAu: 0.0131392541619584,
       velocityKmS: 6.06068543422993,
@@ -55,6 +58,7 @@ describe('toApproaches', () => {
   })
 
   it('필드 순서가 바뀌어도 이름으로 찾는다', () => {
+    // 열과 값의 순서를 함께 뒤집어도 결과가 같아야 합니다.
     const reordered = { ...response, fields: [...response.fields].reverse(), data: response.data.map((row) => [...row].reverse()) }
     expect(toApproaches(reordered)).toEqual(toApproaches(response))
   })

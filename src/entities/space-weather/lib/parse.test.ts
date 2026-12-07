@@ -1,3 +1,6 @@
+// parse 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// NOAA 응답 해석: 현재·이전 형식 모두 읽기, 깨진 값 처리, Kp → G 등급 변환을 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { kpToG, parseKp, parseScales } from './parse'

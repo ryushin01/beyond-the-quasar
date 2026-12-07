@@ -1,3 +1,6 @@
+// http 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// JSON 요청 도우미: 실패 처리(스스로 다시 시도하지 않음), 요청 취소, 시간 제한을 확인합니다.
+
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { getJson, withTimeout } from './http'

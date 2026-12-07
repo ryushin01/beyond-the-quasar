@@ -1,3 +1,6 @@
+// track 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 지상 궤적 계산과 15초 캐시를 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { FIXTURES, ISS_FIXTURE } from '@/entities/satellite'

@@ -1,10 +1,12 @@
 <script setup lang="ts">
+// 화면 왼쪽의 장 목차입니다. 지금 장을 표시하고, 누르면 그 장으로 이동합니다(넓은 화면 전용).
 import { useI18n } from 'vue-i18n'
 
 import { goToSection } from '@/shared/motion'
 
 import { CHAPTERS, sectionId } from '../lib/chapters'
 
+// active: 지금 장의 순번
 defineProps<{ active: number }>()
 
 const { t } = useI18n()
@@ -14,6 +16,7 @@ const { t } = useI18n()
   <nav class="rail" :aria-label="t('earth.chaptersLabel')">
     <ol class="rail__list">
       <li v-for="(chapter, index) in CHAPTERS" :key="chapter">
+        <!-- 진짜 링크(#id)지만 누르면 부드러운 스크롤과 초점 이동을 직접 처리합니다. aria-current: "지금 여기" -->
         <a
           class="rail__link"
           :class="{ 'rail__link--active': active === index }"
@@ -29,6 +32,7 @@ const { t } = useI18n()
 </template>
 
 <style scoped>
+/* 목차: 화면 세로 가운데에 붙어 따라옵니다. 높이를 0으로 두어 문서 흐름에 자리를 차지하지 않습니다. */
 .rail {
   position: sticky;
   top: 50%;
@@ -38,6 +42,7 @@ const { t } = useI18n()
   margin-left: calc(var(--frame) - 3px);
 }
 
+/* 목록을 자기 높이의 절반만큼 올려 세로 가운데를 맞춥니다. */
 .rail__list {
   display: grid;
   margin: 0;
@@ -46,6 +51,7 @@ const { t } = useI18n()
   transform: translateY(-50%);
 }
 
+/* 목차 항목: 평소에는 흐리게 */
 .rail__link {
   position: relative;
   display: inline-flex;
@@ -60,11 +66,13 @@ const { t } = useI18n()
   transition: color 0.33s linear;
 }
 
+/* 호버하거나 지금 장이면 또렷하게 */
 .rail__link:hover,
 .rail__link--active {
   color: var(--earth-ink);
 }
 
+/* 항목 앞의 작은 네모: 평소에는 투명 */
 .rail__mark {
   width: 6px;
   height: 6px;
@@ -73,10 +81,12 @@ const { t } = useI18n()
   transition: opacity 0.33s linear;
 }
 
+/* 지금 장에만 네모가 보입니다. */
 .rail__link--active .rail__mark {
   opacity: 1;
 }
 
+/* 좁은 화면에서는 목차를 숨깁니다(글 위의 머리표가 대신함). */
 @media (width <= 767px) {
   .rail {
     display: none;

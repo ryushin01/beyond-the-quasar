@@ -1,3 +1,6 @@
+// OrbitGlobe Cypress 컴포넌트 테스트입니다. jsdom은 캔버스·WebGL을 그리지 못하므로, 실제 브라우저에 컴포넌트를 띄워 정말 그려지는지 확인합니다.
+// three.js 장면이 실제로 만들어지고, 조작·테마 전환·모션 정지·화면 닫기에서 올바르게 그리는지 확인합니다.
+
 import { FIXTURES } from '@/entities/satellite'
 import { useMotionPreference } from '@/shared/motion'
 

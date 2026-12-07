@@ -1,3 +1,6 @@
+// PassTimeline 컴포넌트 테스트입니다(Vitest + Vue Test Utils, jsdom). 구현 세부가 아니라 사용자가 만나는 것(글자, 역할, aria 상태, 이벤트)을 확인합니다.
+// 확인하는 것: 관심 위성이 없으면 추적 위성만 보여 주고 안내한다 / 관심 위성을 함께 보여 주고 이름을 누르면 추적을 바꾼다 / 막대가 없어도 다음 통과를 글로 알린다
+
 import { mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'

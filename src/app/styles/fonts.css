@@ -1,12 +1,13 @@
-/*
- * 웹 글꼴 선언. 영문 제목·본문 Saira Condensed(영문 글자만), 한글은 제목·본문 모두 에이투지체,
- * 좌표·시각 Roboto Mono(영문·숫자)·나눔고딕코딩(한글).
- * 「우주에서 지구를 보다」 화면만 Hanken Grotesk(제목·본문 영문)와 Commit Mono(작은 표시 글자)를 씁니다.
- * 에이투지체는 화면에 쓰는 글자만 담은 파일(a2z.css)과 나머지 글자 조각(a2z-rest.css)으로 나눴습니다(pnpm fonts로 만듦).
- * 나눔고딕코딩도 화면에 쓰는 글자만 담은 파일(btq-coding.css)을 먼저 씁니다. OFL 예약 이름("Nanum") 때문에 줄인 파일은
- * 'BTQ Coding'으로 이름을 바꿨고, 그 밖의 글자(사용자가 입력한 글자 등)는 원본 그대로인 fontsource 조각이 맡습니다.
- * 첫 화면을 막지 않게 main.ts가 화면을 그린 뒤 따로 받고, 그 사이에는 global.css의 대체 글꼴로 보입니다.
- */
+/* 웹 글꼴 선언 묶음입니다. 첫 화면을 막지 않도록 main.ts가 화면을 그린 뒤에 이 파일을 따로 받습니다.
+   그 사이에는 global.css에 적어 둔 대체 글꼴로 보입니다.
+
+   - 영문 제목·본문: Saira Condensed(영문 글자만, 굵기 300~800)
+   - 한글 제목·본문: 에이투지체. 화면에 쓰는 글자만 담은 파일(a2z.css)을 먼저 받고,
+     나머지 글자는 조각(a2z-rest.css)으로 나눠 그 글자가 쓰일 때만 받습니다(둘 다 bun run fonts로 만듦).
+   - 좌표·시각: Roboto Mono(영문·숫자)와 나눔고딕코딩(한글). 나눔고딕코딩도 화면에 쓰는 글자만 담은 파일(btq-coding.css)을 먼저 씁니다.
+     OFL 라이선스의 예약 이름("Nanum") 때문에 줄인 파일은 'BTQ Coding'으로 이름을 바꿨고,
+     그 밖의 글자(사용자가 입력한 글자 등)는 원본 그대로인 fontsource 조각이 맡습니다.
+   - 「우주에서 지구를 보다」와 카탈로그 화면: Hanken Grotesk(영문)와 Commit Mono(작은 표시 글자) */
 @import url('@fontsource/saira-condensed/latin-300.css');
 @import url('@fontsource/saira-condensed/latin-400.css');
 @import url('@fontsource/saira-condensed/latin-500.css');

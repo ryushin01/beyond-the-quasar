@@ -1,3 +1,6 @@
+// visibility 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 맨눈으로 보이는 통과인지 판단하는 로직(관측지는 어둡고 위성은 햇빛을 받아야 함)을 실제 천문 상황으로 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { AEHF_FIXTURE } from '../model/fixtures'

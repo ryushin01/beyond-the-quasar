@@ -1,3 +1,6 @@
+// sky-paint 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 홈 하늘 그리기의 규칙(이름표 겹침 피하기, 지평선 아래 생략, 모션 정지 때의 별)을 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { createRecordingContext } from '@/shared/lib/test/recording-canvas'

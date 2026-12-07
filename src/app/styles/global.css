@@ -1,9 +1,12 @@
+/* 전역 스타일입니다. 앱 전체가 쓰는 디자인 토큰(CSS 변수: 글꼴·색·간격)과 기본 요소 모양, 몇 가지 공용 클래스를 둡니다.
+   색은 모두 변수로 쓰고, 테마(어두운·밝은)는 변수 값만 바꿔 전환합니다. */
+
+/* 글꼴·크기 같은 "테마와 상관없는" 토큰입니다.
+   글꼴 목록의 뒤쪽은 대체 글꼴입니다. 웹 글꼴을 받기 전이나 받지 못해도 관제 화면 분위기가 남도록 고릅니다:
+   제목은 좁은 대문자(맥 Avenir Next Condensed, 윈도 Arial Narrow), 본문은 운영체제의 한글 고딕,
+   좌표·시각은 고정폭(맥 SF Mono·Menlo, 윈도 Consolas, 설치돼 있으면 D2Coding).
+   --chrome-height는 화면 위에 고정된 띠와 머리글의 높이(각 테두리 1px 포함)이고, --q-*는 Quasar가 읽는 색입니다. */
 :root {
-  /*
-   * 대체 글꼴: 웹 글꼴을 받기 전이나 받지 못해도 관제 화면 분위기가 남도록 고릅니다.
-   * 제목은 좁은 대문자(맥 Avenir Next Condensed, 윈도 Arial Narrow), 본문은 운영체제 한글 고딕,
-   * 좌표·시각은 고정폭(맥 SF Mono·Menlo, 윈도 Consolas, 설치돼 있으면 D2Coding)입니다.
-   */
   --font-display:
     'Saira Condensed', 'A2Z', 'Avenir Next Condensed', 'Arial Narrow', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR',
     sans-serif;
@@ -12,8 +15,6 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --header-height: 4.75rem;
   --banner-height: 1.625rem;
-
-  /* 위 띠와 헤더, 각 테두리 1px */
   --chrome-height: calc(var(--header-height) + var(--banner-height) + 2px);
   --q-primary: #1a3fe0;
   --q-dark: #0b0b0d;
@@ -22,7 +23,9 @@
   --margin: 1rem;
 }
 
-/* 어두운 화면이 기본입니다 */
+/* 어두운 테마의 색(기본값). :root에도 걸어 두어 data-theme가 붙기 전에도 어두운 화면으로 시작합니다.
+   .scope-dark는 테마와 상관없이 "이 구역은 늘 어둡게" 할 때 씁니다.
+   --ink 글자, --paper 바탕, --raised 살짝 띄운 바탕, --muted 흐린 글자, --line 선, --signal 강조색, --alert 경고색, --night 지도의 밤 지역 */
 :root,
 [data-theme='dark'],
 .scope-dark {
@@ -41,6 +44,7 @@
   color-scheme: dark;
 }
 
+/* 밝은 테마의 색. 경고색은 흰 바탕에서 읽히도록 어두운 갈색으로 바꿉니다. */
 [data-theme='light'],
 .scope-light {
   --ink: #000;
@@ -58,7 +62,7 @@
   color-scheme: light;
 }
 
-/* 현재 테마의 반대 색으로 뒤집는 구역 */
+/* .scope-invert: 지금 테마의 "반대" 색으로 뒤집는 구역입니다. 어두운 테마에서는 밝게, */
 [data-theme='dark'] .scope-invert {
   --ink: #000;
   --paper: #fff;
@@ -72,6 +76,7 @@
   --alert: #8a5200;
 }
 
+/* 밝은 테마에서는 어둡게 뒤집습니다. */
 [data-theme='light'] .scope-invert {
   --ink: #fff;
   --paper: #000;
@@ -85,18 +90,17 @@
   --alert: #ffb224;
 }
 
+/* 문서 전체. overflow-x: clip → 몇 픽셀의 넘침이 가로 스크롤바로 드러나지 않게 합니다(E2E는 scrollWidth로 실제 넘침을 계속 검사).
+   scroll-padding: 키보드 초점이나 #링크로 이동한 요소가 고정 머리글(위)과 홈 진행 표시(아래)에 가리지 않게 여백을 둡니다. */
 html {
-  /* 몇 픽셀의 넘침이 가로 스크롤바로 드러나지 않게 합니다. E2E는 scrollWidth로 실제 넘침을 계속 검사합니다 */
   overflow-x: clip;
   background: var(--paper);
-
-  /* 키보드 초점이 고정 헤더에 가리지 않게 합니다 */
   scroll-padding-top: 5rem;
-
-  /* 홈 하단의 진행 바에도 가리지 않게 합니다 */
   scroll-padding-bottom: 4rem;
 }
 
+/* 본문 기본 모양. Quasar가 body에 붙이는 테마 클래스보다 우선하도록 함께 적습니다.
+   word-break: keep-all → 한글을 낱말 단위로 줄바꿈합니다. */
 body,
 body.body--dark,
 body.body--light {
@@ -111,50 +115,58 @@ body.body--light {
   word-break: keep-all;
 }
 
+/* 제목의 자간을 기본으로(Quasar 기본 타이포그래피의 자간을 덮어씀) */
 h1,
 h2,
 h3 {
   letter-spacing: normal;
 }
 
+/* 링크는 주변 글자색을 따릅니다. */
 a {
   color: inherit;
 }
 
+/* 키보드 초점 테두리: 모든 요소에 굵은 강조색 테두리를 보여 줍니다(마우스 클릭에는 나타나지 않음). */
 :focus-visible {
   outline: 3px solid var(--signal);
   outline-offset: 2px;
 }
 
+/* 글자를 끌어 고른 부분의 색 */
 ::selection {
   background: var(--signal);
   color: var(--on-signal);
 }
 
+/* Quasar의 강조색 단추에 같은 색 테두리를 둘러 어두운 바탕에서 윤곽이 보이게 합니다. */
 .q-btn.bg-primary {
   box-shadow: 0 0 0 1px var(--signal-text);
 }
 
+/* Quasar 입력칸의 테두리 색 */
 .q-field--outlined .q-field__control::before {
   border-color: var(--line-strong);
 }
 
-/* 셀렉트 화살표: 24px 아이콘 안의 삼각형 둘레에 7px(아이콘의 7/24) 빈 공간이 있어 그만큼 오른쪽으로 옮깁니다.
-   그래야 화살표 오른쪽 간격이 글자 왼쪽 간격(안쪽 여백 12px)과 같습니다. */
+/* 선택 상자의 화살표: 24px 아이콘 안의 삼각형 둘레에 빈 공간(7/24)이 있어 그만큼 오른쪽으로 옮깁니다.
+   그래야 화살표 오른쪽 간격이 글자 왼쪽 간격과 같아 보입니다. */
 .q-select .q-select__dropdown-icon {
   margin-right: calc(-7em / 24);
 }
 
+/* Quasar 입력칸의 이름과 안내 글자색 */
 .q-field__label,
 .q-field__bottom {
   color: var(--muted);
 }
 
-/* 고정폭 글꼴의 한글 띄어쓰기가 너무 넓어 줄입니다 */
+/* 고정폭 글꼴에서는 한글 띄어쓰기가 너무 넓어 보여 줄입니다. */
 :lang(ko) .label-mono {
   word-spacing: -0.3em;
 }
 
+/* 큰 제목용 클래스: 넓고 굵은 대문자 */
 .display {
   font-family: var(--font-display);
   font-weight: 800;
@@ -164,12 +176,14 @@ a {
   text-transform: uppercase;
 }
 
+/* 12칸 격자 */
 .grid-12 {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gutter);
 }
 
+/* 넓은 화면에서는 칸 사이 간격과 좌우 여백을 넓힙니다. */
 @media (width >= 900px) {
   :root {
     --gutter: 1.5rem;
@@ -184,6 +198,7 @@ a {
   font-size: 0.8125rem;
 }
 
+/* 표 설명 */
 .table caption {
   padding: 0.625rem 1rem;
   color: var(--muted);
@@ -191,6 +206,7 @@ a {
   text-align: left;
 }
 
+/* 칸 공통 */
 .table th,
 .table td {
   padding: 0.4375rem 1rem;
@@ -199,11 +215,13 @@ a {
   font-weight: 400;
 }
 
+/* 열 제목 */
 .table thead th {
   color: var(--muted);
   font: 500 0.6875rem var(--font-mono);
 }
 
+/* 값 칸: 고정폭·같은 폭 숫자, 줄바꿈 없음 */
 .table tbody td {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -211,16 +229,19 @@ a {
   white-space: nowrap;
 }
 
+/* 행 제목(이름) */
 .table tbody th {
   font-weight: 600;
 }
 
+/* 군사 위성·경고 값은 경고색 */
 .table__mil,
 .table__alert {
   color: var(--alert);
 }
 
-/* 모션을 끄면 CSS 전환과 애니메이션도 멈춥니다 */
+/* 모션을 끄면(<html data-motion="off">) 모든 CSS 전환과 애니메이션을 즉시 끝냅니다.
+   연출 없이도 완성된 화면이 보이도록, 없애지 않고 길이를 0으로 만듭니다. */
 [data-motion='off'] *,
 [data-motion='off'] *::before,
 [data-motion='off'] *::after {

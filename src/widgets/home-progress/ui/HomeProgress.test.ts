@@ -1,3 +1,6 @@
+// HomeProgress 컴포넌트 테스트입니다(Vitest + Vue Test Utils, jsdom). 구현 세부가 아니라 사용자가 만나는 것(글자, 역할, aria 상태, 이벤트)을 확인합니다.
+// 확인하는 것: 구역을 순서 있는 링크 목록으로 제공한다 / 현재 구역을 표시하고 채움 정도를 넘긴다 / 링크를 누르면 해당 구역으로 이동하고 초점을 옮긴다
+
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 

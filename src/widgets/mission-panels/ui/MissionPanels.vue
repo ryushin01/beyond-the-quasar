@@ -1,24 +1,28 @@
 <script setup lang="ts">
+// 관제 화면 오른쪽 아래의 탭 패널입니다: 통과 예측 / 일정 / 명령 전송 / 상공 위성 / 근접 위성.
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { UplinkForm } from '@/features/send-command'
 import { useMissionClock } from '@/entities/clock'
 import { useObserver } from '@/entities/observer'
-import { isVisiblePass, lookAngleAt, predictPasses, separationKm, toSatrec, type Satellite } from '@/entities/satellite'
+import { isVisiblePass, lookAngleAt, predictPasses, separationKm, toSatrec, type LookAngle, type Satellite } from '@/entities/satellite'
 import { ExportPassesButton } from '@/features/export-passes'
-import { formatDuration, formatNumber, formatUtc } from '@/shared/lib'
+import { UplinkForm } from '@/features/send-command'
+import { formatDuration, formatNumber, formatUtc, MINUTE_MS } from '@/shared/lib'
 
 import PassTimeline from './PassTimeline.vue'
 
-const props = defineProps<{ satellite: Satellite; satellites: Satellite[] }>()
+// satellite: 추적 중인 위성, satellites: 전체 위성 목록(상공·근접 계산에 씀)
+const { satellite, satellites } = defineProps<{ satellite: Satellite; satellites: Satellite[] }>()
 
 const { t } = useI18n()
 const clock = useMissionClock()
 const observer = useObserver()
 
+// 지금 고른 탭
 const tab = ref<'passes' | 'schedule' | 'uplink' | 'overflight' | 'proximity'>('passes')
 
+// 탭 내용 영역의 이름(화면 낭독기용). 고른 탭의 이름과 같습니다.
 const tabLabel = computed(
   () =>
     ({
@@ -30,59 +34,77 @@ const tabLabel = computed(
     })[tab.value],
 )
 
-const satrec = computed(() => toSatrec(props.satellite.line1, props.satellite.line2))
+// 추적 위성의 계산용 레코드와 관측지 이름
+const satrec = computed(() => toSatrec(satellite.line1, satellite.line2))
 const siteName = computed(() => t(`sites.${observer.siteId}`))
+// 고도각이 이 값(도) 이상이면 "교신 가능·상공에 있음"으로 봅니다.
 const CONTACT_ELEVATION = 5
 
-/** 한 번 계산하면 1분(가상 시각 기준)마다 다시 계산합니다. */
-const minuteKey = computed(() => Math.floor(clock.now.getTime() / 60_000))
+// [성능] 통과 예측은 24시간을 훑는 비싼 계산이라, 임무 시각이 1분 바뀔 때만 다시 합니다.
+const minuteKey = computed(() => Math.floor(clock.now.getTime() / MINUTE_MS))
 const passes = computed(() =>
-  props.satellite.orbit === 'GEO'
+  // 정지궤도 위성은 하늘의 한 자리에 머물러 "통과"가 없습니다.
+  satellite.orbit === 'GEO'
     ? []
-    : predictPasses(satrec.value, observer.site, new Date(minuteKey.value * 60_000)).map((pass) => ({
+    : predictPasses(satrec.value, observer.site, new Date(minuteKey.value * MINUTE_MS)).map((pass) => ({
         ...pass,
-        // 가장 높을 때 위성은 햇빛을 받고 하늘은 어두우면 맨눈으로 보일 수 있습니다.
+        // 가장 높이 뜬 순간에 위성은 햇빛을 받고 하늘은 어두우면 맨눈으로 보일 수 있습니다.
         visible: isVisiblePass(satrec.value, pass, observer.site),
       })),
 )
+// 맨눈으로 보일 통과가 하나라도 있는지(표 설명에 안내를 덧붙임)
 const hasVisible = computed(() => passes.value.some((pass) => pass.visible))
+// 내려받을 파일 이름: 위성 이름을 소문자·줄표로 바꿉니다(파일 이름에 못 쓰는 글자 제거). 남는 글자가 없으면 번호를 씁니다.
 const exportName = computed(
   () =>
     `${
-      props.satellite.name
+      satellite.name
         .replace(/[^A-Za-z0-9]+/g, '-')
         .replace(/^-|-$/g, '')
-        .toLowerCase() || props.satellite.noradId
+        .toLowerCase() || satellite.noradId
     }-passes.ics`,
 )
 
+// 지금 교신할 수 있으면 위성까지의 거리(km), 아니면 null. 명령 전송 폼에 넘깁니다.
 const contactRange = computed(() => {
   const look = lookAngleAt(satrec.value, clock.now, observer.site)
   return look && look.elevation >= CONTACT_ELEVATION ? look.rangeKm : null
 })
 
-// 목록 계산은 시계 틱마다가 아니라 초 단위로 합니다.
+// [성능] 아래 두 목록은 위성 전체를 계산하므로, 시계 틱(0.25초)이 아니라 1초에 한 번만 다시 계산합니다.
 const secondKey = computed(() => Math.floor(clock.now.getTime() / 1000))
 
+// 지금 관측지 상공에 떠 있는 위성들(고도각이 높은 순서). 그 탭을 볼 때만 계산합니다.
 const overhead = computed(() => {
   if (tab.value !== 'overflight') return []
   const date = new Date(secondKey.value * 1000)
-  return props.satellites
-    .map((satellite) => ({ satellite, look: lookAngleAt(toSatrec(satellite.line1, satellite.line2), date, observer.site) }))
-    .filter((row) => row.look && row.look.elevation >= CONTACT_ELEVATION)
-    .sort((a, b) => b.look!.elevation - a.look!.elevation)
+  return (
+    satellites
+      // flatMap으로 "계산 + 거르기"를 한 번에: 기준에 못 미치면 빈 배열(= 제외)을 돌려줍니다.
+      // 이렇게 하면 결과의 look이 null이 아님을 타입 검사기가 알아, 템플릿에서 !를 붙일 필요가 없습니다.
+      .flatMap((item): { satellite: Satellite; look: LookAngle }[] => {
+        const look = lookAngleAt(toSatrec(item.line1, item.line2), date, observer.site)
+        return look && look.elevation >= CONTACT_ELEVATION ? [{ satellite: item, look }] : []
+      })
+      .sort((a, b) => b.look.elevation - a.look.elevation)
+  )
 })
 const overheadMilitary = computed(() => overhead.value.filter((row) => row.satellite.category === 'military').length)
 
+// 추적 위성에 가장 가까운 위성 8기. 그 탭을 볼 때만 계산합니다.
 const nearest = computed(() => {
   if (tab.value !== 'proximity') return []
   const date = new Date(secondKey.value * 1000)
-  return props.satellites
-    .filter((satellite) => satellite.noradId !== props.satellite.noradId)
-    .map((satellite) => ({ satellite, km: separationKm(satrec.value, toSatrec(satellite.line1, satellite.line2), date) }))
-    .filter((row): row is { satellite: Satellite; km: number } => row.km !== null)
-    .sort((a, b) => a.km - b.km)
-    .slice(0, 8)
+  return (
+    satellites
+      // 자기 자신은 뺍니다.
+      .filter((item) => item.noradId !== satellite.noradId)
+      .map((item) => ({ satellite: item, km: separationKm(satrec.value, toSatrec(item.line1, item.line2), date) }))
+      // 거리를 계산하지 못한 위성은 뺍니다(타입 가드로 km가 숫자임을 알려 줌).
+      .filter((row): row is { satellite: Satellite; km: number } => row.km !== null)
+      .sort((a, b) => a.km - b.km)
+      .slice(0, 8)
+  )
 })
 </script>
 
@@ -96,11 +118,14 @@ const nearest = computed(() => {
       <q-tab name="proximity" :label="t('control.tabProximity')" />
     </q-tabs>
 
+    <!-- 탭 내용. tabindex="0": 안에서 스크롤되는 영역이라 키보드로도 초점을 받아 스크롤할 수 있게 합니다. -->
     <div class="panels__body" role="tabpanel" tabindex="0" :aria-label="tabLabel">
+      <!-- ① 통과 예측 -->
       <template v-if="tab === 'passes'">
         <p v-if="satellite.orbit === 'GEO'" class="panels__note">{{ t('passes.geostationary') }}</p>
         <p v-else-if="!passes.length" class="panels__note">{{ t('passes.none') }}</p>
         <table v-else class="table">
+          <!-- caption: 표의 제목. 화면 낭독기가 표에 들어갈 때 읽습니다. -->
           <caption>
             {{
               t('passes.caption', { site: siteName })
@@ -108,6 +133,7 @@ const nearest = computed(() => {
           </caption>
           <thead>
             <tr>
+              <!-- scope="col": 이 칸이 "열의 제목"임을 알립니다. -->
               <th scope="col">{{ t('passes.aos') }}</th>
               <th scope="col">{{ t('passes.los') }}</th>
               <th scope="col">{{ t('passes.duration') }}</th>
@@ -134,10 +160,13 @@ const nearest = computed(() => {
         </div>
       </template>
 
+      <!-- ② 관심 위성들의 24시간 일정 -->
       <PassTimeline v-else-if="tab === 'schedule'" :satellite="satellite" :satellites="satellites" />
 
+      <!-- ③ 명령 전송(시뮬레이션) -->
       <UplinkForm v-else-if="tab === 'uplink'" :norad-id="satellite.noradId" :satellite-name="satellite.name" :range-km="contactRange" />
 
+      <!-- ④ 지금 상공에 있는 위성 -->
       <template v-else-if="tab === 'overflight'">
         <p class="panels__stats">
           <span>{{ t('overflight.total', { n: overhead.length }) }}</span>
@@ -158,13 +187,15 @@ const nearest = computed(() => {
           </thead>
           <tbody>
             <tr v-for="row in overhead" :key="row.satellite.noradId">
+              <!-- scope="row": 이 칸이 "행의 제목"(위성 이름)임을 알립니다. -->
               <th scope="row" :class="{ table__mil: row.satellite.category === 'military' }">{{ row.satellite.name }}</th>
-              <td>{{ formatNumber(row.look!.azimuth) }}° / {{ formatNumber(row.look!.elevation) }}°</td>
+              <td>{{ formatNumber(row.look.azimuth) }}° / {{ formatNumber(row.look.elevation) }}°</td>
             </tr>
           </tbody>
         </table>
       </template>
 
+      <!-- ⑤ 추적 위성에 가까운 위성 -->
       <template v-else>
         <table class="table">
           <caption>
@@ -192,12 +223,13 @@ const nearest = computed(() => {
 </template>
 
 <style scoped>
-/* 탭 다섯 개가 좁은 패널에서 잘리지 않게 합니다. */
+/* 탭 다섯 개가 좁은 패널에서 잘리지 않게 최소 폭과 여백을 줄입니다(:deep으로 Quasar 탭 안쪽에 적용). */
 .panels__tabs :deep(.q-tab) {
   min-width: 0;
   padding: 0 0.375rem;
 }
 
+/* 패널: 탭은 위에 고정, 내용은 남는 높이를 채움 */
 .panels {
   display: flex;
   flex-direction: column;
@@ -205,23 +237,27 @@ const nearest = computed(() => {
   flex: 1;
 }
 
+/* 탭 줄 */
 .panels__tabs {
   flex: none;
   border-bottom: 1px solid var(--line);
   color: var(--ink);
 }
 
+/* 고른 탭: 색 뒤집기 */
 .panels__tabs :deep(.q-tab--active) {
   color: var(--paper);
   background: var(--ink);
 }
 
+/* 내용 영역: 넘치면 안에서 스크롤 */
 .panels__body {
   flex: 1;
   min-height: 12rem;
   overflow-y: auto;
 }
 
+/* 안내 문구 */
 .panels__note {
   margin: 0;
   padding: 1rem;
@@ -230,6 +266,7 @@ const nearest = computed(() => {
   line-height: 1.5;
 }
 
+/* 상공 위성 수 요약 */
 .panels__stats {
   display: flex;
   gap: 1rem;
@@ -239,10 +276,12 @@ const nearest = computed(() => {
   font: 600 1rem var(--font-mono);
 }
 
+/* 군사 위성 수는 경고색 */
 .panels__mil {
   color: var(--alert);
 }
 
+/* "맨눈 관측" 표시(작은 테두리 글자) */
 .panels__visible {
   margin-left: 0.375rem;
   padding: 0 0.25rem;
@@ -251,6 +290,7 @@ const nearest = computed(() => {
   font-size: 0.625rem;
 }
 
+/* 내보내기 단추 줄 */
 .panels__actions {
   padding: 0.25rem 1rem 0.75rem;
   border-top: 1px solid var(--line);

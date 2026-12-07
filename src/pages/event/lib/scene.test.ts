@@ -1,3 +1,6 @@
+// scene 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 스크롤 진행에 따라 배경 장면 값(전환·낙하)이 어떻게 정해지는지 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { readScene } from './scene'

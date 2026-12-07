@@ -1,40 +1,49 @@
-// README 화면(docs/images/*.jpg)과 링크 공유 미리보기(public/og.jpg)를 다시 찍습니다.
+// README 화면(docs/images/*.jpg)과 링크 공유 미리보기(public/og.jpg)를 다시 찍는 스크립트입니다.
 // 먼저 사이트를 빌드해 띄워 두세요: bun run build:site && bun run preview
 // 사용: BASE_URL=http://localhost:4173 bun run screenshots
 // 일부만: ONLY=event-horizon,mobile-event bun run screenshots (이름은 docs/images의 파일 이름, 공유 미리보기는 og)
+
+// Playwright의 크롬 브라우저를 코드로 조종합니다.
 import { chromium } from '@playwright/test'
 
+// 찍을 사이트 주소, 저장 폴더, 일부만 찍을 때의 이름 집합
 const BASE = process.env.BASE_URL ?? 'http://localhost:4173'
 const OUT = 'docs/images'
 const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(',')) : null
+// 이 이름을 찍어야 하는지(ONLY가 없으면 모두)
 const wanted = (name) => !ONLY || ONLY.has(name)
 // WebGL(블랙홀·궤도 지구본)이 그려지도록 소프트웨어 렌더러를 켭니다.
 // 「우주에서 지구를 보다」는 소프트웨어 렌더러에서 정적 대체 화면을 쓰므로, 그 화면은 GPU로 찍습니다(맥: GL=metal).
 const GL = process.env.GL ? [`--use-angle=${process.env.GL}`] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']
 const browser = await chromium.launch({ args: [...GL, '--ignore-gpu-blocklist'] })
 
+// 화면 크기: 데스크톱 1440×900, 모바일 393×800(2배 밀도, 터치)
 const DESKTOP = { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }
 const MOBILE = { viewport: { width: 393, height: 800 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }
 
+// 화면 하나를 엽니다. 한국어·어두운 테마로 맞추고, 관측 지점(site)이 있으면 저장소에 미리 넣습니다.
 async function open(path, device = DESKTOP, site) {
   const context = await browser.newContext({ ...device, locale: 'ko-KR', colorScheme: 'dark' })
   const page = await context.newPage()
+  // 페이지의 스크립트가 돌기 전에 실행됩니다. 앱이 localStorage에서 언어와 관측 지점을 읽기 때문입니다.
   await page.addInitScript((id) => {
     localStorage.setItem('btq:locale', JSON.stringify('ko'))
     if (id) localStorage.setItem('btq:site', JSON.stringify(id))
   }, site)
+  // 통신이 잠잠해질 때까지 기다린 뒤, 등장 연출이 끝나도록 2.5초 더 기다립니다.
   await page.goto(BASE + path, { waitUntil: 'networkidle' })
   await page.waitForTimeout(2500)
   return { page, context }
 }
 
+// 화면(또는 요소)을 JPEG로 저장합니다.
 const shot = async (target, name) => {
   if (!wanted(name)) return
   await target.screenshot({ path: `${OUT}/${name}.jpg`, type: 'jpeg', quality: 82 })
   console.log('저장', name)
 }
 
-/** 홈의 구역(#stop-*) 진행도(0~1)에 맞춰 스크롤합니다. */
+// 홈의 구역(#stop-*) 진행도(0~1)에 맞춰 스크롤합니다. 홈은 스크롤에 따라 장면이 바뀌기 때문입니다.
 async function stop(page, id, ratio) {
   await page.evaluate(
     ([sid, r]) => {
@@ -47,7 +56,7 @@ async function stop(page, id, ratio) {
   await page.waitForTimeout(2200)
 }
 
-/** 카탈로그의 탐색 구역 제목을 헤더 바로 아래에 둡니다. */
+// 카탈로그의 탐색 구역 제목을 머리글 바로 아래에 둡니다.
 async function toStep(page) {
   await page.evaluate(() => {
     const step = document.querySelector('.catalog__step')
@@ -56,7 +65,7 @@ async function toStep(page) {
   await page.waitForTimeout(2500)
 }
 
-/** 이벤트 화면의 장(#event-*)을 화면 맨 위에 둡니다. */
+// 이벤트·지구 화면의 장(#event-*, #earth-*)을 화면 맨 위에 둡니다.
 async function chapter(page, id) {
   await page.evaluate((cid) => {
     const el = document.getElementById(cid)
@@ -74,8 +83,8 @@ if (wanted('og')) {
   await context.close()
 }
 
-// 홈
 {
+  // 홈: 첫 화면, 밤하늘, 위성 플레이트, 궤도 축
   const { page, context } = await open('/')
   await shot(page, 'home-hero')
   await stop(page, 'stop-sky', 0)
@@ -92,8 +101,8 @@ if (wanted('og')) {
   await context.close()
 }
 
-// 이벤트: 입구와 사건의 지평선
 {
+  // 이벤트: 입구와 사건의 지평선
   const { page, context } = await open('/event')
   await shot(page, 'event-entrance')
   await chapter(page, 'event-horizon')
@@ -101,8 +110,8 @@ if (wanted('og')) {
   await context.close()
 }
 
-// 우주에서 지구를 보다: 궤도(수면 위의 지구)와 유산(도시 불빛) 장
 {
+  // 우주에서 지구를 보다: 궤도(수면 위의 지구)와 유산(도시 불빛) 장
   const { page, context } = await open('/earth')
   await page.waitForTimeout(2000)
   await shot(page, 'earth-orbit')
@@ -111,10 +120,10 @@ if (wanted('og')) {
   await context.close()
 }
 
-// 관측소: 하늘 지도, 일식·월식 망원경 시야
 {
+  // 관측소: 하늘 지도
   const { page, context } = await open('/observatory')
-  // 하늘 지도와 대상 목록이 화면을 채우게
+  // 하늘 지도와 대상 목록이 화면을 채우게 스크롤합니다.
   await page.evaluate(() => {
     const sky = document.querySelector('.observatory__sky')
     window.scrollTo({ top: sky.getBoundingClientRect().top + window.scrollY - 16, behavior: 'instant' })
@@ -123,8 +132,8 @@ if (wanted('og')) {
   await shot(page, 'observatory')
   await context.close()
 }
-// 관측소: 우주 위협 패널(NOAA 실시간 + JPL 주간 스냅샷)
 {
+  // 관측소: 우주 위협 패널(NOAA 실시간 + JPL 주간 스냅샷)
   const { page, context } = await open('/observatory')
   const panel = page.locator('.observatory__hazards')
   await panel.scrollIntoViewIfNeeded()
@@ -132,6 +141,7 @@ if (wanted('og')) {
   await shot(panel, 'hazards')
   await context.close()
 }
+// 관측소: 일식·월식의 망원경 시야. 주소로 그 사건의 시각을 넘기고, 보이는 관측 지점을 고릅니다.
 for (const [name, query, site] of [
   ['eclipse-solar', 'event=solarEclipse&at=2027-02-06T16:00:00Z', 'atacama'],
   ['eclipse-lunar', 'event=lunarEclipse&at=2028-12-31T16:00:00Z', 'daejeon'],
@@ -141,8 +151,8 @@ for (const [name, query, site] of [
   await context.close()
 }
 
-// 관제: 군사 필터 + 추적 중인 위성, 지구본
 {
+  // 관제: 군사 필터 + 추적 중인 위성, 지구본
   const { page, context } = await open('/control')
   const roster = page.getByRole('region', { name: '위성 목록' })
   await roster.getByRole('button', { name: /^군사/ }).click()
@@ -160,8 +170,8 @@ for (const [name, query, site] of [
   await context.close()
 }
 
-// 관제: 통과 예측(맨눈 표시와 달력 내보내기). 대전의 저녁(18시)으로 시계를 맞춰 맨눈으로 보이는 통과가 나오게 합니다.
 {
+  // 관제: 통과 예측(맨눈 표시와 달력 내보내기). 대전의 저녁(18시)으로 시계를 맞춰 맨눈으로 보이는 통과가 나오게 합니다.
   const context = await browser.newContext({ ...DESKTOP, viewport: { width: 1440, height: 1300 }, locale: 'ko-KR', colorScheme: 'dark' })
   const page = await context.newPage()
   await page.addInitScript(() => {
@@ -169,6 +179,7 @@ for (const [name, query, site] of [
     // 시계를 고정하면 첫 방문 프리로더가 끝나지 않으므로 건너뜁니다.
     sessionStorage.setItem('btq:intro-seen', '1')
   })
+  // UTC 9시 = 한국 18시
   const evening = new Date()
   evening.setUTCHours(9, 0, 0, 0)
   await page.clock.setFixedTime(evening)
@@ -189,8 +200,8 @@ for (const [name, query, site] of [
   await context.close()
 }
 
-// 카탈로그: 군사 위성 플레이트, 상세, 궤도 분포도, 3D 궤도
 {
+  // 카탈로그: 군사 위성 플레이트, 상세, 궤도 분포도, 3D 궤도
   const { page, context } = await open('/catalog?category=military')
   await shot(page, 'catalog-hero')
   // 첫 화면 아래 탐색 구역(타일 목록과 조건 선택 패널)이 화면을 채우게
@@ -212,14 +223,15 @@ for (const [name, query, site] of [
   await context.close()
 }
 {
+  // 3D 궤도
   const { page, context } = await open('/catalog?category=military&view=globe')
   await page.waitForTimeout(3000)
   await shot(page, 'orbit-globe')
   await context.close()
 }
 
-// 모바일
 {
+  // 모바일: 홈, 관제, 지구, 이벤트
   const { page, context } = await open('/', MOBILE)
   await shot(page, 'mobile-home')
   await stop(page, 'stop-sky', 0)
@@ -228,7 +240,7 @@ for (const [name, query, site] of [
 }
 {
   const { page, context } = await open('/control', MOBILE)
-  // 지상 궤적 지도가 위에 오게
+  // 지상 궤적 지도가 화면 위쪽에 오게 스크롤합니다.
   await page
     .getByText('지상 궤적 지도')
     .first()
@@ -252,4 +264,5 @@ for (const [name, query, site] of [
   await context.close()
 }
 
+// 브라우저를 닫습니다.
 await browser.close()

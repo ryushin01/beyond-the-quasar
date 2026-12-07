@@ -1,3 +1,6 @@
+// events 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 다음 천문 현상 네 가지를 찾는 계산을 공개된 천문력 날짜와 맞춰 봅니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { daysUntil, upcomingSkyEvents } from './events'

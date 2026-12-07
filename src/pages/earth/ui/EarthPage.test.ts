@@ -1,3 +1,6 @@
+// EarthPage 컴포넌트 테스트입니다(Vitest + Vue Test Utils, jsdom). 구현 세부가 아니라 사용자가 만나는 것(글자, 역할, aria 상태, 이벤트)을 확인합니다.
+// 「우주에서 지구를 보다」 화면의 문서 구조(목차, 제목 단계, 지금 장만 읽히는지)와 모션 단추를 확인합니다.
+
 import { flushPromises, mount, RouterLinkStub } from '@vue/test-utils'
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
 

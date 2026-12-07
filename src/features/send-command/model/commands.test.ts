@@ -1,3 +1,6 @@
+// commands 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 모의 명령의 지연 계산, 수신·대기 판정, 기록 저장(30개 한도, 깨진 값 복구)을 확인합니다.
+
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
 

@@ -1,3 +1,6 @@
+// OrbitScatter 컴포넌트 테스트입니다(Vitest + Vue Test Utils, jsdom). 구현 세부가 아니라 사용자가 만나는 것(글자, 역할, aria 상태, 이벤트)을 확인합니다.
+// 확인하는 것: 글 요약을 제공하고 군사 위성을 다른 모양으로 그린다 / 필터에서 빠진 위성은 지우지 않고 흐리게 둔다 / 궤도 값이 없는 위성은 건너뛴다
+
 import { mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'

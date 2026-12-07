@@ -3,6 +3,7 @@ dist/
 .histoire/
 coverage/
 playwright-report/
+playwright-report-visual/
 test-results/
 .lighthouseci/
 .vercel/

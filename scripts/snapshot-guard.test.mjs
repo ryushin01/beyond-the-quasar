@@ -1,7 +1,10 @@
+// 궤도 스냅샷 안전장치(snapshot-guard.mjs)를 검사합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { findSnapshotProblem } from './snapshot-guard.mjs'
 
+// 충분한 수(120기)의 견본. 첫 번째만 군사 위성입니다.
 const enough = Array.from({ length: 120 }, (_, index) => ({ category: index === 0 ? 'military' : 'science' }))
 
 describe('findSnapshotProblem', () => {

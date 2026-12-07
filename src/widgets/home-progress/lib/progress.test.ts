@@ -1,3 +1,6 @@
+// progress 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 스크롤 위치로 구역별 채움 정도를 구하는 계산을 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { readProgress } from './progress'

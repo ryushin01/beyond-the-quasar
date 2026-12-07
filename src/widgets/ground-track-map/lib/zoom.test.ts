@@ -1,3 +1,6 @@
+// zoom 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 지도가 받아들일 휠·마우스 동작의 조건을 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { acceptsMapGesture } from './zoom'

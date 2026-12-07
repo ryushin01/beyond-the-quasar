@@ -1,3 +1,6 @@
+// EarthStage Cypress 컴포넌트 테스트입니다. jsdom은 캔버스·WebGL을 그리지 못하므로, 실제 브라우저에 컴포넌트를 띄워 정말 그려지는지 확인합니다.
+// 여섯 장면이 모두 WebGL로 그려지는지, 화면을 닫으면 그리기를 멈추는지 확인합니다.
+
 import { defineComponent, h } from 'vue'
 
 import { CHAPTERS } from '../lib/chapters'

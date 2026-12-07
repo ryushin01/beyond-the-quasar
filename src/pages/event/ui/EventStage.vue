@@ -1,177 +1,53 @@
 <script setup lang="ts">
-import { useEventListener, useResizeObserver } from '@vueuse/core'
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+// 이벤트 화면의 배경 장면입니다. WebGL 셰이더로 "입구(빛의 고리)"와 "사건의 지평선(블랙홀)" 두 장면을 섞어 그립니다.
+// 문맥 준비·크기 맞추기·해상도 낮추기·정리 같은 공통 일은 useShaderStage가 맡습니다.
+import { useTemplateRef, watch } from 'vue'
 
-import { createFullscreenShader } from '@/shared/lib'
-import { useMotionPreference, useVisibleFrameLoop } from '@/shared/motion'
+import { useShaderStage } from '@/shared/motion'
 
 import { FRAGMENT_SHADER, VERTEX_SHADER } from '../lib/shader'
 
-const props = withDefaults(defineProps<{ mix?: number; fall?: number; dim?: number; allowSoftware?: boolean }>(), {
-  mix: 0,
-  fall: 0,
-  dim: 0,
-  allowSoftware: false,
-})
+// mix: 두 장면의 비율(0 입구 ~ 1 지평선), fall: 블랙홀로 떨어지는 정도, dim: 글을 읽는 구역의 어둡기
+// allowSoftware: GPU 없는 소프트웨어 렌더러도 허용할지(테스트용)
+const {
+  mix = 0,
+  fall = 0,
+  dim = 0,
+  allowSoftware = false,
+} = defineProps<{ mix?: number; fall?: number; dim?: number; allowSoftware?: boolean }>()
 
-const UNIFORMS = ['uResolution', 'uTime', 'uMix', 'uFall', 'uDim'] as const
-/** 모션을 멈췄을 때 고정해 두는 장면 시각 */
-const STILL_TIME = 21
-const TIME_WRAP_SECONDS = 3600
-const SLOW_FRAME_MS = 34
-const SAMPLE_FRAMES = 40
-const MIN_QUALITY = 0.45
+const canvas = useTemplateRef<HTMLCanvasElement>('canvas')
 
-const { enabled } = useMotionPreference()
-const canvas = ref<HTMLCanvasElement>()
-const unsupported = ref(false)
-/** 셰이더가 준비되어 그릴 수 있는 상태. WebGL 맥락을 잃으면 false가 됩니다. */
-const ready = ref(false)
-
-let gl: WebGLRenderingContext | null = null
-let uniforms: Partial<Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>> = {}
-let pendingDraw = 0
-let startedAt = 0
-let quality = 1
-let lastFrameAt = 0
-let frameSum = 0
-let frameCount = 0
-let disposed = false
-
-function setup(): boolean {
-  // GPU 가속이 없으면 광선 적분이 CPU에서 돌아 화면이 멈추므로 정적 대체 화면을 씁니다.
-  gl =
-    canvas.value?.getContext('webgl', {
-      antialias: false,
-      powerPreference: 'high-performance',
-      failIfMajorPerformanceCaveat: !props.allowSoftware,
-    }) ?? null
-  if (!gl) return false
-  const found = createFullscreenShader(gl, VERTEX_SHADER, FRAGMENT_SHADER, UNIFORMS)
-  if (!found) return false
-  uniforms = found
-  return true
-}
-
-function resize(): void {
-  if (!canvas.value || !gl) return
-  const scale = Math.min(window.devicePixelRatio || 1, 1) * quality
-  const width = Math.max(1, Math.round(canvas.value.clientWidth * scale))
-  const height = Math.max(1, Math.round(canvas.value.clientHeight * scale))
-  if (canvas.value.width === width && canvas.value.height === height) return
-  canvas.value.width = width
-  canvas.value.height = height
-  gl.viewport(0, 0, width, height)
-  draw(performance.now())
-}
-
-function draw(now: number): void {
-  if (!gl || !ready.value) return
-  gl.uniform2f(uniforms.uResolution!, gl.drawingBufferWidth, gl.drawingBufferHeight)
-  gl.uniform1f(uniforms.uTime!, enabled.value ? ((now - startedAt) / 1000) % TIME_WRAP_SECONDS : STILL_TIME)
-  gl.uniform1f(uniforms.uMix!, props.mix)
-  gl.uniform1f(uniforms.uFall!, props.fall)
-  gl.uniform1f(uniforms.uDim!, props.dim)
-  gl.drawArrays(gl.TRIANGLES, 0, 3)
-}
-
-/** 프레임이 밀리는 기기에서는 내부 해상도만 낮춰 움직임을 유지합니다. */
-function adaptQuality(now: number): void {
-  if (lastFrameAt) {
-    frameSum += now - lastFrameAt
-    frameCount += 1
-  }
-  lastFrameAt = now
-  if (frameCount < SAMPLE_FRAMES) return
-  const average = frameSum / frameCount
-  frameSum = 0
-  frameCount = 0
-  if (average > SLOW_FRAME_MS && quality > MIN_QUALITY) {
-    quality = Math.max(MIN_QUALITY, quality * 0.8)
-    resize()
-  }
-}
-
-// 화면에 보이고 탭이 열려 있고 모션이 허용될 때만 매 프레임 그리고, 아니면 정지 화면 한 장을 그립니다.
-const loop = useVisibleFrameLoop(canvas, {
-  onFrame: (now) => {
-    draw(now)
-    adaptQuality(now)
+const { unsupported, drawOnce } = useShaderStage(canvas, {
+  vertex: VERTEX_SHADER,
+  fragment: FRAGMENT_SHADER,
+  uniforms: ['uResolution', 'uTime', 'uMix', 'uFall', 'uDim'],
+  // 매 프레임: 스크롤 위치로 정해진 세 값을 셰이더에 넘깁니다.
+  write: (gl, uniforms) => {
+    gl.uniform1f(uniforms.uMix, mix)
+    gl.uniform1f(uniforms.uFall, fall)
+    gl.uniform1f(uniforms.uDim, dim)
   },
-  onStill: draw,
-  // 멈춰 있던 시간을 프레임 간격으로 세지 않도록 다시 시작할 때 비웁니다.
-  onPlay: () => (lastFrameAt = 0),
-  active: () => enabled.value && ready.value,
+  // 모션을 멈췄을 때 고정해 두는 장면 시간
+  stillTime: 21,
+  // GPU 가속이 없으면 광선 적분이 CPU에서 돌아 화면이 멈추므로, 그런 환경에서는 문맥을 받지 않고 정적인 대신 그림을 씁니다.
+  allowSoftware: () => allowSoftware,
 })
 
-/** 멈춘 상태에서도 장면 값이 바뀌면 한 장만 다시 그립니다. */
-function drawOnce(): void {
-  if (loop.isRunning() || pendingDraw) return
-  pendingDraw = requestAnimationFrame((now) => {
-    pendingDraw = 0
-    draw(now)
-  })
-}
-
-useResizeObserver(canvas, resize)
-watch(() => [props.mix, props.fall, props.dim], drawOnce)
-
-// 휴대폰에서 탭을 오래 숨기거나 GPU가 초기화되면 WebGL 맥락을 잃습니다. 기본 동작을 막아야 브라우저가 맥락을 되돌려 주고,
-// 되돌아오면 셰이더를 다시 준비해 이어 그립니다(그러지 않으면 검은 화면으로 남음).
-useEventListener(canvas, 'webglcontextlost', (event: Event) => {
-  if (disposed) return
-  event.preventDefault()
-  ready.value = false
-})
-useEventListener(canvas, 'webglcontextrestored', () => {
-  if (disposed) return
-  if (!setup()) {
-    unsupported.value = true
-    return
-  }
-  ready.value = true
-  // 모션이 꺼져 있으면 활성 조건이 그대로라 루프가 다시 정해지지 않으므로, 직접 불러 정지 화면이라도 한 장 그립니다.
-  loop.play()
-})
-
-let idle = 0
-
-function start(): void {
-  if (disposed) return
-  startedAt = performance.now()
-  if (!setup()) {
-    unsupported.value = true
-    return
-  }
-  ready.value = true
-  resize()
-}
-
-// 셰이더 컴파일이 첫 화면 글자를 늦추지 않도록, 글자가 그려진 뒤 한가할 때 켭니다.
-onMounted(() => {
-  idle = typeof requestIdleCallback === 'function' ? requestIdleCallback(start, { timeout: 600 }) : window.setTimeout(start, 60)
-})
-
-onBeforeUnmount(() => {
-  disposed = true
-  ready.value = false
-  if (typeof cancelIdleCallback === 'function') cancelIdleCallback(idle)
-  clearTimeout(idle)
-  cancelAnimationFrame(pendingDraw)
-  gl?.getExtension('WEBGL_lose_context')?.loseContext()
-  gl = null
-  uniforms = {}
-})
+// 모션이 꺼져 루프가 돌지 않을 때도, 스크롤로 장면 값이 바뀌면 한 장만 다시 그립니다.
+watch(() => [mix, fall, dim], drawOnce)
 </script>
 
 <template>
   <div class="stage" aria-hidden="true">
+    <!-- 장식용 배경이라 낭독기에서 숨깁니다. WebGL을 못 쓰면 아래 CSS 그림이 대신합니다. -->
     <canvas v-show="!unsupported" ref="canvas" class="stage__canvas" />
     <div v-if="unsupported" class="stage__fallback" />
   </div>
 </template>
 
 <style scoped>
+/* 배경: 부모를 가득 채웁니다. */
 .stage {
   position: absolute;
   inset: 0;
@@ -179,12 +55,14 @@ onBeforeUnmount(() => {
   background: #00030c;
 }
 
+/* 캔버스는 배경을 가득 채웁니다. */
 .stage__canvas {
   display: block;
   width: 100%;
   height: 100%;
 }
 
+/* WebGL을 쓸 수 없을 때의 대신 그림: 빛의 고리와 그 아래 수면의 빛 */
 .stage__fallback {
   width: 100%;
   height: 100%;

@@ -1,3 +1,6 @@
+// sky-view 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 하늘 좌표 → 화면 좌표 투영과 보조 함수를 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { equatorialToHorizontal, localSiderealHours } from '@/entities/sky'

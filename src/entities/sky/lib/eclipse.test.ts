@@ -1,3 +1,6 @@
+// eclipse 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 일식·월식 계산을 실제 사건(2027년 금환일식, 2028년 개기월식)으로 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { eclipseWindow, eyepieceScene, isEclipseId } from './eclipse'

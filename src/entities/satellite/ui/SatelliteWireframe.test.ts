@@ -1,3 +1,6 @@
+// SatelliteWireframe 컴포넌트 테스트입니다(Vitest + Vue Test Utils, jsdom). 구현 세부가 아니라 사용자가 만나는 것(글자, 역할, aria 상태, 이벤트)을 확인합니다.
+// 확인하는 것: 실제 형상이 아니라는 설명을 글로 보여 주고 그림은 보조 기술에서 숨긴다 / 군사 위성은 앰버로 구분하고 임무에 따라 형상이 달라진다
+
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 

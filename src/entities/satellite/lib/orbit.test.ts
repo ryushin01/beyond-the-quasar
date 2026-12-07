@@ -1,3 +1,6 @@
+// orbit 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 궤도 계산의 핵심: TLE 해석, SGP4 전파(ISS 고도·속도가 물리적으로 맞는지), 통과 예측의 경계 시각, 3D 궤도 좌표를 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import {

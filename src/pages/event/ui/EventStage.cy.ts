@@ -1,3 +1,6 @@
+// EventStage Cypress 컴포넌트 테스트입니다. jsdom은 캔버스·WebGL을 그리지 못하므로, 실제 브라우저에 컴포넌트를 띄워 정말 그려지는지 확인합니다.
+// 블랙홀 배경이 WebGL로 그려지는지, 모션 정지·화면 닫기·WebGL 문맥을 잃었다 되찾는 상황에서의 동작을 확인합니다.
+
 import { defineComponent, h } from 'vue'
 
 import { useMotionPreference } from '@/shared/motion'

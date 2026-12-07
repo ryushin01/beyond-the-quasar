@@ -1,3 +1,6 @@
+// UplinkForm 컴포넌트 테스트입니다(Vitest + Vue Test Utils, jsdom). 구현 세부가 아니라 사용자가 만나는 것(글자, 역할, aria 상태, 이벤트)을 확인합니다.
+// 명령 양식: 시뮬레이션 안내와, 빠르게 여러 번 제출해도 한 번만 보내는지(중복 전송 방지)를 확인합니다.
+
 import { VueQueryPlugin } from '@tanstack/vue-query'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'

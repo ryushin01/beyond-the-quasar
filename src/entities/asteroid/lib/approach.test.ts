@@ -1,3 +1,6 @@
+// approach 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 소행성 접근 자료의 단위 변환(AU → 달 거리), 지름 어림, 앞으로·지난 접근 고르기, 깨진 줄 버리기를 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { estimateDiameterM, recentApproaches, toCloseApproach, toLunarDistances, upcomingApproaches, type CloseApproach } from './approach'

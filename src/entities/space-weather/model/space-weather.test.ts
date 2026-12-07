@@ -1,3 +1,6 @@
+// space-weather 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// NOAA가 실패하면 스냅샷으로 넘어가는지, 요청 취소가 전달되는지 확인합니다.
+
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { fetchSpaceWeather } from './space-weather'

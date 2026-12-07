@@ -1,3 +1,6 @@
+// chapters 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 스크롤 위치로 지금 장(章)을 고르는 계산, 글자 나누기, 장 구성을 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { activeChapter, CHAPTER_LINKS, CHAPTERS, sectionId, splitWords } from './chapters'

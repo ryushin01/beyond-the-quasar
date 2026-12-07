@@ -1,3 +1,6 @@
+// GroundTrackMap Cypress 컴포넌트 테스트입니다. jsdom은 캔버스·WebGL을 그리지 못하므로, 실제 브라우저에 컴포넌트를 띄워 정말 그려지는지 확인합니다.
+// 지도가 캔버스에 실제로 그려지고 단추가 그림을 바꾸는지 확인합니다.
+
 import { useMissionClock } from '@/entities/clock'
 import { FIXTURES, ISS_FIXTURE } from '@/entities/satellite'
 

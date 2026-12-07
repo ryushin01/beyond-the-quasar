@@ -1,3 +1,6 @@
+// EventPage 컴포넌트 테스트입니다(Vitest + Vue Test Utils, jsdom). 구현 세부가 아니라 사용자가 만나는 것(글자, 역할, aria 상태, 이벤트)을 확인합니다.
+// 이벤트 화면의 목차·제목 단계와, 계산값·근사 그림이라는 안내를 확인합니다.
+
 import { flushPromises, mount, RouterLinkStub } from '@vue/test-utils'
 import { beforeAll, describe, expect, it } from 'vitest'
 

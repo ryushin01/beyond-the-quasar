@@ -1,3 +1,6 @@
+// projection 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 지도 투영(평면·지구본), 회전·끌기 계산, 가까운 점 찾기를 확인합니다.
+
 import { describe, expect, it } from 'vitest'
 
 import { buildProjection, dragRotation, nearestPoint, rotationToward } from './projection'

@@ -1,3 +1,6 @@
+// heading-drag 단위 테스트입니다(Vitest). 화면 없이 계산·상태 로직만 확인합니다.
+// 하늘을 끌어 방위를 돌리는 포인터 처리(처음 누른 포인터만 따라감, 포인터 붙잡기)를 확인합니다.
+
 import { describe, expect, it, vi } from 'vitest'
 import { ref } from 'vue'
 
