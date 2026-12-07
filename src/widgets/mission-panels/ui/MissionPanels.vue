@@ -6,15 +6,16 @@ import { useI18n } from 'vue-i18n'
 import { useMissionClock } from '@/entities/clock'
 import { useObserver } from '@/entities/observer'
 import {
-  isVisiblePass,
   lookAngleAt,
   nearestJob,
+  passBrightness,
   passesJob,
   toSatrec,
   toSite,
   toTle,
   useOrbitJob,
   type LookAngle,
+  type PassBrightness,
   type Satellite,
 } from '@/entities/satellite'
 import { ExportPassesButton } from '@/features/export-passes'
@@ -64,10 +65,18 @@ const { result: predicted, ready: passesReady } = useOrbitJob(
   passesJob,
   [],
 )
-// 가장 높이 뜬 순간에 위성은 햇빛을 받고 하늘은 어두우면 맨눈으로 보일 수 있습니다(통과마다 한 번이라 가벼워 여기서 계산).
-const passes = computed(() => predicted.value.map((pass) => ({ ...pass, visible: isVisiblePass(satrec.value, pass, observer.site) })))
-// 맨눈으로 보일 통과가 하나라도 있는지(표 설명에 안내를 덧붙임)
-const hasVisible = computed(() => passes.value.some((pass) => pass.visible))
+// 가장 높이 뜬 순간에 위성은 햇빛을 받고 하늘은 어두우면 보일 수 있고, 그때의 밝기(겉보기 등급)를 어림합니다(통과마다 한 번이라 가벼워 여기서 계산).
+// brightness: 보일 수 없으면 null. visible: 맨눈으로 볼 수 있는 밝기인지(달력 내보내기의 제목 표시에도 씀)
+const passes = computed(() =>
+  predicted.value.map((pass) => {
+    const brightness = passBrightness(satellite, satrec.value, pass, observer.site)
+    return { ...pass, brightness, visible: brightness?.nakedEye ?? false }
+  }),
+)
+// 등급 표시(표 칸이 좁아 숫자만): 분류별 대푯값으로 어림한 것은 믿을 만한 자리가 적어 정수로, 나머지는 소수 첫째 자리까지
+const magnitudeLabel = (brightness: PassBrightness): string => formatNumber(brightness.magnitude, brightness.source === 'typical' ? 0 : 1)
+// 보일 수 있는 통과가 하나라도 있는지(표 설명에 안내를 덧붙임)
+const hasVisible = computed(() => passes.value.some((pass) => pass.brightness))
 // 내려받을 파일 이름: 위성 이름을 소문자·줄표로 바꿉니다(파일 이름에 못 쓰는 글자 제거). 남는 글자가 없으면 번호를 씁니다.
 const exportName = computed(
   () =>
@@ -169,8 +178,14 @@ const nearest = computed(() => {
               <td>{{ formatUtc(pass.aos) }}</td>
               <td>{{ formatUtc(pass.los) }}</td>
               <td>{{ formatDuration((pass.los.getTime() - pass.aos.getTime()) / 1000) }}</td>
-              <td>
-                {{ formatNumber(pass.maxElevation, 0) }}°<span v-if="pass.visible" class="panels__visible">{{ t('passes.visible') }}</span>
+              <!-- 맨눈·쌍안경 표시가 붙으면 길어지므로 이 칸만 줄바꿈을 허용합니다. -->
+              <td class="panels__max">
+                {{ formatNumber(pass.maxElevation, 0) }}°<span
+                  v-if="pass.brightness"
+                  class="panels__visible"
+                  :class="{ 'panels__visible--faint': !pass.brightness.nakedEye }"
+                  >{{ pass.brightness.nakedEye ? t('passes.visible') : t('passes.faint') }} {{ magnitudeLabel(pass.brightness) }}</span
+                >
               </td>
             </tr>
           </tbody>
@@ -312,6 +327,18 @@ const nearest = computed(() => {
   border: 1px solid var(--signal-text);
   color: var(--signal-text);
   font-size: 0.625rem;
+  white-space: nowrap;
+}
+
+/* 최고 고도각 칸: 표시가 길면 다음 줄로 넘깁니다(표가 패널 밖으로 밀리지 않게). 표시 자체는 한 덩어리입니다(.panels__visible의 nowrap). */
+.table tbody td.panels__max {
+  white-space: normal;
+}
+
+/* 맨눈으로는 어두운 통과(쌍안경): 눈에 덜 띄게 */
+.panels__visible--faint {
+  border-color: var(--line-strong);
+  color: var(--muted);
 }
 
 /* 내보내기 단추 줄 */
