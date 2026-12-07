@@ -5,7 +5,18 @@ import { useI18n } from 'vue-i18n'
 
 import { useMissionClock } from '@/entities/clock'
 import { useObserver } from '@/entities/observer'
-import { buildPassSchedule, isVisiblePass, toSatrec, useTracking, useWatchlist, type Pass, type Satellite } from '@/entities/satellite'
+import {
+  isVisiblePass,
+  scheduleJob,
+  toSatrec,
+  toSite,
+  toTle,
+  useOrbitJob,
+  useTracking,
+  useWatchlist,
+  type Pass,
+  type Satellite,
+} from '@/entities/satellite'
 import { ExportPassesButton } from '@/features/export-passes'
 import { formatUtc, HOUR_MS, linearScale, MINUTE_MS, utcHourTicks } from '@/shared/lib'
 
@@ -33,8 +44,20 @@ const subjects = computed(() => {
   const watched = satellites.filter((item) => watchlist.ids.includes(item.noradId))
   return (watched.some((item) => item.noradId === satellite.noradId) ? watched : [satellite, ...watched]).slice(0, MAX_ROWS)
 })
-// 일정표의 줄들(다음 통과가 빠른 순서)
-const rows = computed(() => buildPassSchedule(subjects.value, observer.site, new Date(startMs.value), HOURS))
+// [성능] 위성 여러 기의 24시간 예측은 웹 워커가 계산합니다(useOrbitJob). 워커에는 번호와 궤도 요소만 보냅니다.
+const { result: scheduled } = useOrbitJob(
+  () => ({ kind: 'schedule' as const, tles: subjects.value.map(toTle), site: toSite(observer.site), fromMs: startMs.value, hours: HOURS }),
+  scheduleJob,
+  [],
+)
+// 일정표의 줄들(다음 통과가 빠른 순서). 돌아온 번호를 위성 정보로 바꿉니다(그 사이 목록에서 빠진 위성은 뺌).
+const rows = computed(() => {
+  const byId = new Map(subjects.value.map((item) => [item.noradId, item]))
+  return scheduled.value.flatMap((row) => {
+    const item = byId.get(row.satellite.noradId)
+    return item ? [{ ...row, satellite: item }] : []
+  })
+})
 
 // 달력으로 내려받을 일정. 맨눈으로 보일 수 있는 통과는 제목에 표시되도록 visible을 붙입니다.
 const exportItems = computed(() =>

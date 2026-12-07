@@ -27,6 +27,9 @@ export {
 } from './lib/orbit'
 // 여러 위성의 통과 일정표
 export { buildPassSchedule, type PassScheduleRow } from './lib/schedule'
+// 오래 걸리는 계산을 웹 워커에 맡기는 컴포저블과 그 일감들
+export { useOrbitJob } from './model/useOrbitJob'
+export { nearestJob, passesJob, scheduleJob, toSite, toTle, type OrbitJob } from './lib/jobs'
 // 맨눈 관측 가능 여부
 export { isSunlit, isVisiblePass, sunAltitude } from './lib/visibility'
 // 표시용 컴포넌트

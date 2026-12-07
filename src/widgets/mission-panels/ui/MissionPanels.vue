@@ -5,7 +5,18 @@ import { useI18n } from 'vue-i18n'
 
 import { useMissionClock } from '@/entities/clock'
 import { useObserver } from '@/entities/observer'
-import { isVisiblePass, lookAngleAt, predictPasses, separationKm, toSatrec, type LookAngle, type Satellite } from '@/entities/satellite'
+import {
+  isVisiblePass,
+  lookAngleAt,
+  nearestJob,
+  passesJob,
+  toSatrec,
+  toSite,
+  toTle,
+  useOrbitJob,
+  type LookAngle,
+  type Satellite,
+} from '@/entities/satellite'
 import { ExportPassesButton } from '@/features/export-passes'
 import { UplinkForm } from '@/features/send-command'
 import { formatDuration, formatNumber, formatUtc, MINUTE_MS } from '@/shared/lib'
@@ -42,16 +53,19 @@ const CONTACT_ELEVATION = 5
 
 // [성능] 통과 예측은 24시간을 훑는 비싼 계산이라, 임무 시각이 1분 바뀔 때만 다시 합니다.
 const minuteKey = computed(() => Math.floor(clock.now.getTime() / MINUTE_MS))
-const passes = computed(() =>
-  // 정지궤도 위성은 하늘의 한 자리에 머물러 "통과"가 없습니다.
-  satellite.orbit === 'GEO'
-    ? []
-    : predictPasses(satrec.value, observer.site, new Date(minuteKey.value * MINUTE_MS)).map((pass) => ({
-        ...pass,
-        // 가장 높이 뜬 순간에 위성은 햇빛을 받고 하늘은 어두우면 맨눈으로 보일 수 있습니다.
-        visible: isVisiblePass(satrec.value, pass, observer.site),
-      })),
+// [성능] 계산은 웹 워커가 합니다(useOrbitJob). 그동안 화면(지구본·시계)이 멈추지 않습니다.
+const { result: predicted, ready: passesReady } = useOrbitJob(
+  () =>
+    // 정지궤도 위성은 하늘의 한 자리에 머물러 "통과"가 없습니다(일감 없음).
+    satellite.orbit === 'GEO'
+      ? null
+      : // 워커로 보낼 수 있게 반응형 객체에서 값만 뽑아 새 객체로 만듭니다.
+        { kind: 'passes' as const, tle: toTle(satellite), site: toSite(observer.site), fromMs: minuteKey.value * MINUTE_MS },
+  passesJob,
+  [],
 )
+// 가장 높이 뜬 순간에 위성은 햇빛을 받고 하늘은 어두우면 맨눈으로 보일 수 있습니다(통과마다 한 번이라 가벼워 여기서 계산).
+const passes = computed(() => predicted.value.map((pass) => ({ ...pass, visible: isVisiblePass(satrec.value, pass, observer.site) })))
 // 맨눈으로 보일 통과가 하나라도 있는지(표 설명에 안내를 덧붙임)
 const hasVisible = computed(() => passes.value.some((pass) => pass.visible))
 // 내려받을 파일 이름: 위성 이름을 소문자·줄표로 바꿉니다(파일 이름에 못 쓰는 글자 제거). 남는 글자가 없으면 번호를 씁니다.
@@ -91,20 +105,29 @@ const overhead = computed(() => {
 })
 const overheadMilitary = computed(() => overhead.value.filter((row) => row.satellite.category === 'military').length)
 
-// 추적 위성에 가장 가까운 위성 8기. 그 탭을 볼 때만 계산합니다.
+// 추적 위성에 가장 가까운 위성 8기. 그 탭을 볼 때만 계산합니다(웹 워커가 위성 전체와의 거리를 재고 번호와 거리만 돌려줌).
+const { result: nearestRows } = useOrbitJob(
+  () =>
+    tab.value === 'proximity'
+      ? {
+          kind: 'nearest' as const,
+          tle: toTle(satellite),
+          // 자기 자신은 뺍니다.
+          others: satellites.filter((item) => item.noradId !== satellite.noradId).map(toTle),
+          atMs: secondKey.value * 1000,
+          limit: 8,
+        }
+      : null,
+  nearestJob,
+  [],
+)
+// 돌아온 번호를 위성 정보로 바꿉니다(목록에 없는 번호는 뺌).
 const nearest = computed(() => {
-  if (tab.value !== 'proximity') return []
-  const date = new Date(secondKey.value * 1000)
-  return (
-    satellites
-      // 자기 자신은 뺍니다.
-      .filter((item) => item.noradId !== satellite.noradId)
-      .map((item) => ({ satellite: item, km: separationKm(satrec.value, toSatrec(item.line1, item.line2), date) }))
-      // 거리를 계산하지 못한 위성은 뺍니다(타입 가드로 km가 숫자임을 알려 줌).
-      .filter((row): row is { satellite: Satellite; km: number } => row.km !== null)
-      .sort((a, b) => a.km - b.km)
-      .slice(0, 8)
-  )
+  const byId = new Map(satellites.map((item) => [item.noradId, item]))
+  return nearestRows.value.flatMap(({ noradId, km }) => {
+    const item = byId.get(noradId)
+    return item ? [{ satellite: item, km }] : []
+  })
 })
 </script>
 
@@ -123,8 +146,9 @@ const nearest = computed(() => {
       <!-- ① 통과 예측 -->
       <template v-if="tab === 'passes'">
         <p v-if="satellite.orbit === 'GEO'" class="panels__note">{{ t('passes.geostationary') }}</p>
-        <p v-else-if="!passes.length" class="panels__note">{{ t('passes.none') }}</p>
-        <table v-else class="table">
+        <!-- passesReady: 계산이 끝난 뒤에만 "없음"을 알립니다(계산 중에 잠깐 비치지 않게). -->
+        <p v-else-if="!passes.length && passesReady" class="panels__note">{{ t('passes.none') }}</p>
+        <table v-else-if="passes.length" class="table">
           <!-- caption: 표의 제목. 화면 낭독기가 표에 들어갈 때 읽습니다. -->
           <caption>
             {{

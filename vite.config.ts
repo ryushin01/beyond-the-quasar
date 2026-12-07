@@ -54,6 +54,9 @@ export default defineConfig({
   // '@/…'를 src 폴더로 읽습니다.
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: { port: 5173 },
+  // 웹 워커(궤도 계산, entities/satellite/lib/orbit.worker.ts)는 따로 묶입니다. 워커도 satellite.js를 가져오므로 같은 플러그인을 거치게 하고,
+  // 조각을 나눌 수 있게 ES 모듈로 내보냅니다.
+  worker: { format: 'es', plugins: () => [satelliteJsWithoutWasm()] },
   // 개발 서버의 의존성 미리 묶기(esbuild)는 위 플러그인을 거치지 않으므로, ESM 전용인 satellite.js는 미리 묶지 않고 그대로 받습니다.
   optimizeDeps: { exclude: ['satellite.js'] },
   build: {

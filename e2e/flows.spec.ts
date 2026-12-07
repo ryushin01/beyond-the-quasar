@@ -60,6 +60,19 @@ test.describe('위성 관제', () => {
     await page.getByRole('button', { name: '실시간으로 복귀' }).click()
     await expect(page.getByText('실시간', { exact: true })).toBeVisible()
   })
+
+  test('통과 예측과 근접 위성은 웹 워커가 계산해 표로 보여 준다', async ({ page }) => {
+    // 궤도 계산 워커가 만들어지는지(계산을 화면을 그리는 스레드 밖에서 하는지) 기다립니다.
+    const worker = page.waitForEvent('worker', (item) => item.url().includes('orbit.worker'))
+    // 국제우주정거장은 하루에 여러 번 대전 상공을 지납니다.
+    await page.goto('/control?sat=25544')
+    await worker
+    // 제목 줄 + 통과가 한 줄 이상
+    await expect(page.getByRole('tabpanel', { name: '통과 예측' }).getByRole('row').nth(1)).toBeVisible()
+    await page.getByRole('tab', { name: '근접' }).click()
+    // 제목 줄 + 가까운 위성 8기
+    await expect(page.getByRole('tabpanel', { name: '근접' }).getByRole('row')).toHaveCount(9)
+  })
 })
 
 test.describe('위성 카탈로그', () => {
