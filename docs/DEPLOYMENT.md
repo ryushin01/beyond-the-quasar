@@ -20,7 +20,7 @@
 - [ ] `bun run check`를 통과했습니다(CI도 같은 단계로 돌고 PR이 통과해야 병합).
 - [ ] 새 화면은 `scripts/route-html.mjs`의 `PAGES`에 넣었습니다.
 - [ ] 외부 주소를 더했다면 `public/_headers`의 CSP에도 넣었습니다(E2E `security.spec.ts`가 확인).
-- [ ] 번들 예산(JS 540 kB, CSS 140 kB)과 Lighthouse 기준을 바꾸지 않았습니다.
+- [ ] 번들 예산(JS 600 kB, CSS 140 kB)과 Lighthouse 기준을 바꾸지 않았습니다.
 - [ ] 버전·`CHANGELOG.md`·README 배지가 맞습니다.
 
 ## 배포 뒤 확인

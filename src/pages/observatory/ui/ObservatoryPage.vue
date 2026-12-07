@@ -14,6 +14,7 @@ import { formatUtc, HOUR_MS, MINUTE_MS } from '@/shared/lib'
 import { EASE, gsap, useMotionPreference, useSmoothScroll } from '@/shared/motion'
 import { PanelFrame, ToggleChip } from '@/shared/ui'
 import { AltitudeChart } from '@/widgets/altitude-chart'
+import { FovSimulator } from '@/widgets/fov-simulator'
 import { NightBrief } from '@/widgets/night-brief'
 import { SkyDome } from '@/widgets/sky-dome'
 import { SpaceHazards } from '@/widgets/space-hazards'
@@ -162,6 +163,11 @@ onBeforeUnmount(() => {
     </PanelFrame>
 
     <!-- 우주 기상과 소행성 접근 -->
+    <!-- 화각 시뮬레이터: 위 목록에서 고른 대상이 내 장비로 얼마만 하게 찍히는지 미리 봅니다. -->
+    <PanelFrame :title="`${t('observatory.fov')} · ${selected.name}`" code="FOV" class="observatory__fov">
+      <FovSimulator :target="selected" />
+    </PanelFrame>
+
     <PanelFrame :title="t('hazards.title')" code="HAZ" class="observatory__hazards">
       <SpaceHazards />
     </PanelFrame>
@@ -240,6 +246,7 @@ onBeforeUnmount(() => {
 .observatory__eclipse,
 .observatory__sky,
 .observatory__chart,
+.observatory__fov,
 .observatory__hazards,
 .observatory__log {
   border: 1px solid var(--line);

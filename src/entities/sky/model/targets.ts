@@ -13,6 +13,8 @@ export interface DeepSkyTarget {
   dec: number
   // 겉보기 등급. 숫자가 작을수록 밝습니다.
   magnitude: number
+  // 겉보기 크기(각분: 1도의 60분의 1) [긴 축, 짧은 축]. 대략의 값이며, 점으로 보이는 천체(퀘이사)는 없습니다. 화각 시뮬레이터가 씁니다.
+  sizeArcmin?: readonly [number, number]
 }
 
 // 관측 대상 목록입니다. 좌표와 등급은 SIMBAD·Messier 목록의 공개 값을 반올림한 것입니다.
@@ -20,15 +22,15 @@ export const TARGETS: DeepSkyTarget[] = [
   { id: '3c273', name: '3C 273', kind: 'quasar', ra: 12.4853, dec: 2.052, magnitude: 12.9 },
   { id: '3c48', name: '3C 48', kind: 'quasar', ra: 1.6281, dec: 33.16, magnitude: 16.2 },
   { id: 'mkn421', name: 'Markarian 421', kind: 'quasar', ra: 11.0743, dec: 38.209, magnitude: 12.9 },
-  { id: 'm31', name: 'M31 Andromeda', kind: 'galaxy', ra: 0.7123, dec: 41.269, magnitude: 3.4 },
-  { id: 'm33', name: 'M33 Triangulum', kind: 'galaxy', ra: 1.5641, dec: 30.66, magnitude: 5.7 },
-  { id: 'm51', name: 'M51 Whirlpool', kind: 'galaxy', ra: 13.498, dec: 47.195, magnitude: 8.4 },
-  { id: 'm81', name: 'M81 Bode', kind: 'galaxy', ra: 9.9256, dec: 69.065, magnitude: 6.9 },
-  { id: 'm42', name: 'M42 Orion', kind: 'nebula', ra: 5.5881, dec: -5.391, magnitude: 4.0 },
-  { id: 'm57', name: 'M57 Ring', kind: 'nebula', ra: 18.8931, dec: 33.029, magnitude: 8.8 },
-  { id: 'm8', name: 'M8 Lagoon', kind: 'nebula', ra: 18.0603, dec: -24.387, magnitude: 6.0 },
-  { id: 'm45', name: 'M45 Pleiades', kind: 'cluster', ra: 3.7904, dec: 24.117, magnitude: 1.6 },
-  { id: 'm13', name: 'M13 Hercules', kind: 'cluster', ra: 16.6948, dec: 36.46, magnitude: 5.8 },
+  { id: 'm31', name: 'M31 Andromeda', kind: 'galaxy', ra: 0.7123, dec: 41.269, magnitude: 3.4, sizeArcmin: [190, 60] },
+  { id: 'm33', name: 'M33 Triangulum', kind: 'galaxy', ra: 1.5641, dec: 30.66, magnitude: 5.7, sizeArcmin: [70, 42] },
+  { id: 'm51', name: 'M51 Whirlpool', kind: 'galaxy', ra: 13.498, dec: 47.195, magnitude: 8.4, sizeArcmin: [11, 7] },
+  { id: 'm81', name: 'M81 Bode', kind: 'galaxy', ra: 9.9256, dec: 69.065, magnitude: 6.9, sizeArcmin: [27, 14] },
+  { id: 'm42', name: 'M42 Orion', kind: 'nebula', ra: 5.5881, dec: -5.391, magnitude: 4.0, sizeArcmin: [85, 60] },
+  { id: 'm57', name: 'M57 Ring', kind: 'nebula', ra: 18.8931, dec: 33.029, magnitude: 8.8, sizeArcmin: [1.4, 1] },
+  { id: 'm8', name: 'M8 Lagoon', kind: 'nebula', ra: 18.0603, dec: -24.387, magnitude: 6.0, sizeArcmin: [90, 40] },
+  { id: 'm45', name: 'M45 Pleiades', kind: 'cluster', ra: 3.7904, dec: 24.117, magnitude: 1.6, sizeArcmin: [110, 110] },
+  { id: 'm13', name: 'M13 Hercules', kind: 'cluster', ra: 16.6948, dec: 36.46, magnitude: 5.8, sizeArcmin: [20, 20] },
 ]
 
 // 배경 별 하나
