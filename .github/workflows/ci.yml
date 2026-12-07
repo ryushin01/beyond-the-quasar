@@ -6,8 +6,9 @@ on:
   push:
     branches: [main]
     paths-ignore: ['**.md', 'docs/**', 'LICENSE', '.github/ISSUE_TEMPLATE/**']
+  # PR은 문서만 바뀌어도 돌립니다. main에 필수 검사 보호 규칙을 켰을 때 결과가 없어 병합이 막히지 않게 하려는 것입니다.
+  # 문서만 바뀐 PR이면 아래 changes 작업이 알려 주어 무거운 작업을 건너뛰고, 마지막 verify만 성공으로 끝납니다.
   pull_request:
-    paths-ignore: ['**.md', 'docs/**', 'LICENSE', '.github/ISSUE_TEMPLATE/**']
 
 # 같은 브랜치에 새로 푸시하면 앞선 실행을 멈춥니다(main은 병합마다 끝까지 돌립니다).
 concurrency:
@@ -21,8 +22,28 @@ env:
   BUN_VERSION: 1.4.4
 
 jobs:
+  changes:
+    name: 바뀐 범위
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.code.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # 문서(.md·docs/·LICENSE·이슈 템플릿)만 바뀐 PR이면 run=false. main 푸시는 늘 검사합니다.
+      - id: code
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ] && ! git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -v -E '(\.md$|^docs/|^LICENSE$|^\.github/ISSUE_TEMPLATE/)' | grep -q .; then
+            echo "run=false" >> "$GITHUB_OUTPUT"; echo "문서만 바뀌어 검사를 건너뜁니다."
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   static:
     name: 린트·타입·단위 테스트
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -56,6 +77,8 @@ jobs:
 
   build:
     name: 빌드·Histoire·번들 예산
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -214,6 +237,8 @@ jobs:
 
   component:
     name: Cypress 컴포넌트
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -250,11 +275,12 @@ jobs:
           retention-days: 7
 
   # 모든 작업의 결과를 하나로 모읍니다(예전 단일 작업 이름 verify를 그대로 씁니다).
+  # 필수 검사로 걸 작업입니다. 앞선 작업이 실패·취소되면 실패하고, 건너뛴 것(문서만 바뀐 PR)은 통과로 봅니다.
   verify:
     if: always()
-    needs: [static, build, e2e, visual, lighthouse, component]
+    needs: [changes, static, build, e2e, visual, lighthouse, component]
     runs-on: ubuntu-latest
     steps:
       - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
         run: exit 1
-      - run: echo '모든 검사를 통과했습니다.'
+      - run: echo '모든 검사를 통과했습니다(문서만 바뀐 PR은 검사를 건너뜁니다).'

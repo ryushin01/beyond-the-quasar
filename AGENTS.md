@@ -38,7 +38,7 @@
 | `bun run test:visual:docker`            | 시각 회귀(화면 데스크톱·모바일 + Histoire 스토리), Linux Docker에서만. 갱신은 `-- --update-snapshots` |
 | `bun run check [단계…]`                 | CI와 같은 검사 전체(`static`·`build`·`e2e`·`visual`·`lighthouse`·`component`), CI도 이것을 부름       |
 
-- CI(`.github/workflows/ci.yml`)는 `bun run check <단계>`를 작업으로 나눠 동시에 돌립니다: static·build·component가 먼저, build 결과(dist·.histoire/dist)를 받아 E2E(2개로 샤딩)·시각 회귀(Playwright 컨테이너)·Lighthouse(데스크톱 주소 3묶음 + 모바일)가 이어서. 마지막 `verify`가 결과를 모읍니다. 문서만 바뀌면 돌지 않습니다.
+- CI(`.github/workflows/ci.yml`)는 `bun run check <단계>`를 작업으로 나눠 동시에 돌립니다: static·build·component가 먼저, build 결과(dist·.histoire/dist)를 받아 E2E(2개로 샤딩)·시각 회귀(Playwright 컨테이너)·Lighthouse(데스크톱 주소 3묶음 + 모바일)가 이어서. 마지막 `verify`가 결과를 모읍니다. 문서만 바뀐 PR은 `changes` 작업이 가려 무거운 작업을 건너뛰고 `verify`만 성공으로 끝납니다(보호 규칙의 필수 검사는 `verify`로 겁니다).
 - 번들 예산(`.size-limit.json`)과 Lighthouse 기준(`lighthouserc*.json`)은 사용자 결정 없이 바꾸지 않습니다.
 - 그림을 일부러 바꿨다면 그리기 지문 스냅샷을 `bunx vitest -u`로 갱신합니다.
 - 테스트 원칙: 구현 세부가 아니라 사용자가 보는 동작을 검사하고, 요소는 되도록 역할·이름으로 찾습니다(Playwright `getByRole`). 표준과 다른 점: 컴포넌트 단위 테스트는 Testing Library가 아니라 Vue Test Utils(`@vue/test-utils`) + Vitest(jsdom)를 쓰고, 캔버스·WebGL은 Cypress 컴포넌트 테스트로 봅니다. 화면 흐름은 Playwright E2E, 접근성은 axe(`@axe-core/playwright`)로 검사합니다. 버그를 고치면 고치기 전에 실패하는 테스트를 함께 넣습니다.

@@ -28,9 +28,12 @@ test.describe('첫 화면', () => {
 
   // 첫 방문에는 프리로더가 떴다가 사라지고, 새로 고침하면(같은 탭) 다시 뜨지 않습니다.
   test('프리로더가 끝나면 제목이 보이고 다음 방문에는 생략한다', async ({ page }) => {
-    await page.goto('/')
-    await expect(page.locator('.loader')).toBeAttached()
-    await expect(page.locator('.loader')).toHaveCount(0, { timeout: 6000 })
+    // 문서를 받자마자 돌아옵니다. 기본값(load 이벤트까지 기다림)이면 부하가 높을 때 프리로더가 이미 끝난 뒤에야 확인하게 됩니다.
+    await page.goto('/', { waitUntil: 'commit' })
+    // 부하가 높으면 프리로더가 뜨기까지와 끝나기까지가 길어지므로 넉넉히 기다립니다(연출 자체는 약 2.5초).
+    test.slow()
+    await expect(page.locator('.loader')).toBeAttached({ timeout: 15_000 })
+    await expect(page.locator('.loader')).toHaveCount(0, { timeout: 20_000 })
     await expect(page.locator('.hero__char').first()).toBeInViewport()
     await page.reload()
     await expect(page.locator('.loader')).toHaveCount(0)

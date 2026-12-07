@@ -54,6 +54,8 @@ const SCREENS = [
 
 for (const { path, heading } of SCREENS) {
   test(`오프라인 ${path}: 내용과 함께 뜨고 axe 위반이 없다`, async ({ page }) => {
+    // 홈은 셰이더 화면이라 부하가 높을 때 오래 걸립니다(제한 시간 세 배).
+    test.slow(path === '/', '홈은 셰이더 화면이라 부하가 높을 때 오래 걸립니다')
     await page.goto(path)
     await expect(page.locator('h1')).toHaveCount(1)
     await expect(page).toHaveTitle(heading)

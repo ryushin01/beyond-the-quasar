@@ -1,5 +1,12 @@
 # 버전 기록
 
+## 1.7.3 (2026-12-08)
+
+검사 기반을 손봤습니다. 화면과 기능은 그대로입니다.
+
+- CI: PR의 `paths-ignore`를 빼고 `changes` 작업이 문서만 바뀐 PR인지 가림. 문서만 바뀌면 무거운 작업(정적 검사·빌드·E2E·시각 회귀·Lighthouse·Cypress)을 건너뛰고 `verify`만 성공으로 끝남. `main`에 필수 검사 보호 규칙을 켜도 문서 PR이 결과 없음으로 막히지 않음(필수 검사는 `verify`로 걸면 됨)
+- E2E: 홈 화면(화면 전체 셰이더)의 접근성·오프라인 검사만 제한 시간을 세 배로. 프리로더 검사는 문서를 받자마자 확인하도록(`waitUntil: 'commit'`) 바꿔, 부하가 높을 때 프리로더가 이미 끝난 뒤에 확인하던 문제를 없앰
+
 ## 1.7.2 (2026-12-08)
 
 - 의존성: Dependabot 갱신(#65, #63을 포함)을 같은 내용으로 반영 — `quasar` ^2.35.6 → ^2.36.0, `vue` ^3.5.46 → ^3.5.47, `vue-i18n` ^11.4.23 → ^11.4.25, `vue-router` ^5.5.1 → ^5.6.1, `unocss`·`@unocss/preset-wind4` ^66.13.0 → ^66.13.1, `@axe-core/playwright` ^4.14.0 → ^4.14.1, `@intlify/unplugin-vue-i18n` ^11.2.8 → ^11.2.9, `@playwright/test` ^1.65.1 → ^1.65.2, `@types/d3-selection` ^3.0.12 → ^3.0.13, `@types/node` ^26.6.6 → ^26.6.11, `@vitejs/plugin-vue` ^6.0.11 → ^6.1.1, `@vitest/coverage-v8` 5.1.1 → 5.1.2, `eslint` ^10.15.0 → ^10.16.0, `eslint-plugin-vue` ^10.12.1 → ^10.13.0, `subset-font` 2.9.0 → 2.10.0, `vue-eslint-parser` ^10.4.2 → ^10.5.1
