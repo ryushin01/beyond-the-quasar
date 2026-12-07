@@ -408,6 +408,7 @@
     "east": "동",
     "south": "남",
     "west": "서",
+    "trackLegend": "실선: 지나온 길 · 점선: 갈 길(저궤도 위성)",
     "showSatellites": "위성 표시"
   },
   "kinds": { "quasar": "퀘이사", "galaxy": "은하", "nebula": "성운", "cluster": "성단" },

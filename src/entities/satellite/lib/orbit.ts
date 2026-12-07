@@ -19,9 +19,9 @@ import {
   type SatRec,
 } from 'satellite.js'
 
-import { DAY_MS, HOUR_MS } from '@/shared/lib'
+import { DAY_MS, HOUR_MS, MINUTE_MS } from '@/shared/lib'
 
-import type { LookAngle, OrbitClass, Pass, SatelliteState } from '../model/types'
+import type { LookAngle, OrbitClass, Pass, SatelliteState, SkyTrackPoint } from '../model/types'
 
 // 지구 평균 반지름(km)
 const EARTH_RADIUS_KM = 6371
@@ -103,6 +103,56 @@ export function lookAngleAt(
   )
   // 화면에서는 도 단위를 쓰므로 되돌립니다.
   return { azimuth: look.azimuth / DEG, elevation: look.elevation / DEG, rangeKm: look.rangeSat }
+}
+
+// 지평선 아래의 점(below)과 위의 점(above) 사이에서 고도각이 0°가 되는 점을 어림합니다(두 점을 직선으로 이음).
+// 궤적이 지도 안쪽에서 뚝 끊기지 않고 지평선(테두리)에서 시작하고 끝나게 하려는 것입니다.
+function horizonBetween(below: SkyTrackPoint, above: SkyTrackPoint): SkyTrackPoint {
+  // below에서 above까지 가는 길의 몇 %에서 0°를 지나는지(0~1)
+  const ratio = -below.elevation / (above.elevation - below.elevation)
+  // 방위각은 359° → 1°처럼 0°를 넘어갈 수 있으므로, 가까운 쪽으로 도는 차이(-180~180)를 구해 더합니다.
+  const turn = ((above.azimuth - below.azimuth + 540) % 360) - 180
+  return {
+    time: below.time + (above.time - below.time) * ratio,
+    azimuth: (below.azimuth + turn * ratio + 360) % 360,
+    elevation: 0,
+  }
+}
+
+// 관측지 하늘에서 위성이 지나가는 길을 구합니다. date 앞뒤 spanMin분을 stepSec 간격으로 훑어,
+// 지평선 위에 있는 동안의 점들을 "한 번의 통과"마다 한 묶음으로 돌려줍니다(하늘 지도에 선으로 그림).
+// 묶음의 처음과 끝은 지평선(고도각 0°)에 닿은 점입니다. 훑는 범위의 끝에서 아직 떠 있으면 거기서 끊깁니다.
+export function skyTrack(
+  satrec: SatRec,
+  observer: { latitude: number; longitude: number; elevationM: number },
+  date: Date,
+  { spanMin = 16, stepSec = 20 } = {},
+): SkyTrackPoint[][] {
+  const runs: SkyTrackPoint[][] = []
+  // 지금 채우는 묶음(지평선 아래에 있는 동안은 null)
+  let run: SkyTrackPoint[] | null = null
+  // 바로 앞 시각의 점(계산하지 못했으면 null)
+  let previous: SkyTrackPoint | null = null
+  const end = date.getTime() + spanMin * MINUTE_MS
+  for (let time = date.getTime() - spanMin * MINUTE_MS; time <= end; time += stepSec * 1000) {
+    const look = lookAngleAt(satrec, new Date(time), observer)
+    const point = look ? { time, azimuth: look.azimuth, elevation: look.elevation } : null
+    if (point && point.elevation >= 0) {
+      // 지평선 위: 새 묶음을 시작하면서, 방금 떠올랐다면 지평선에 닿은 점부터 넣습니다.
+      if (!run) {
+        run = previous && previous.elevation < 0 ? [horizonBetween(previous, point)] : []
+        runs.push(run)
+      }
+      run.push(point)
+    } else {
+      // 지평선 아래로 내려갔다면 지평선에 닿은 점으로 묶음을 닫습니다.
+      if (run && point && previous) run.push(horizonBetween(point, previous))
+      run = null
+    }
+    previous = point
+  }
+  // 점이 하나뿐인 묶음은 선이 되지 않으므로 뺍니다.
+  return runs.filter((points) => points.length > 1)
 }
 
 // 두 위성 사이의 직선 거리(km)

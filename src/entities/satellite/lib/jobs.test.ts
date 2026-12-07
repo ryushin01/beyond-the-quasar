@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { AEHF_FIXTURE, FIXTURES, ISS_FIXTURE } from '../model/fixtures'
-import { nearestJob, passesJob, runOrbitJob, scheduleJob, toSite, toTle } from './jobs'
+import { nearestJob, passesJob, runOrbitJob, scheduleJob, skyTracksJob, toSite, toTle } from './jobs'
 import { predictPasses, toSatrec } from './orbit'
 
 const DAEJEON = { latitude: 36.35, longitude: 127.38, elevationM: 70 }
@@ -55,6 +55,19 @@ describe('nearestJob', () => {
     const broken = { noradId: 1, line1: 'x', line2: 'y' }
     const rows = nearestJob({ kind: 'nearest', tle: toTle(ISS_FIXTURE), others: [broken], atMs: FROM, limit: 8 })
     expect(rows).toEqual([])
+  })
+})
+
+describe('skyTracksJob', () => {
+  it('그 무렵 하늘을 지나가는 위성만 번호와 길로 돌려준다', () => {
+    // ISS가 대전 하늘을 지나는 때를 골라 그 한가운데로 묻습니다.
+    const pass = predictPasses(toSatrec(ISS_FIXTURE.line1, ISS_FIXTURE.line2), DAEJEON, new Date(FROM))[0]!
+    const atMs = (pass.aos.getTime() + pass.los.getTime()) / 2
+    const broken = { noradId: 1, line1: 'x', line2: 'y' }
+    const rows = skyTracksJob({ kind: 'skyTracks', tles: [toTle(ISS_FIXTURE), broken], site: DAEJEON, atMs })
+    expect(rows.map((row) => row.noradId)).toEqual([ISS_FIXTURE.noradId])
+    expect(rows[0]!.runs[0]!.length).toBeGreaterThan(1)
+    expect(runOrbitJob({ kind: 'skyTracks', tles: [toTle(ISS_FIXTURE)], site: DAEJEON, atMs })).toEqual(rows)
   })
 })
 

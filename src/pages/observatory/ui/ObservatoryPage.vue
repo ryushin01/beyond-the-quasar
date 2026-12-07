@@ -147,6 +147,8 @@ onBeforeUnmount(() => {
             />
           </div>
           <ToggleChip :label="t('observatory.showSatellites')" :pressed="showSatellites" @toggle="showSatellites = !showSatellites" />
+          <!-- 위성 통과 궤적의 범례(위성을 보일 때만) -->
+          <p v-if="showSatellites" class="label-mono observatory__legend">{{ t('observatory.trackLegend') }}</p>
         </div>
       </PanelFrame>
 
@@ -275,6 +277,12 @@ onBeforeUnmount(() => {
   gap: 0.75rem 1.5rem;
   padding: 0.75rem 1rem;
   border-top: 1px solid var(--line);
+}
+
+/* 위성 통과 궤적의 범례: 조작부 아래 한 줄을 통째로 씁니다. */
+.observatory__legend {
+  flex: 1 0 100%;
+  margin: 0;
 }
 
 /* 슬라이더: 남는 폭을 차지(최소 18rem쯤) */

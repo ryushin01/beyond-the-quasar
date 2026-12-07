@@ -7,7 +7,7 @@ export { useTracking } from './model/tracking'
 export { useWatchlist } from './model/watchlist'
 // 분류·임무·궤도의 허용 목록과 타입
 export { CATEGORIES, MISSIONS, ORBITS } from './model/types'
-export type { Category, LookAngle, Mission, OrbitClass, Pass, Satellite, SatelliteState, Snapshot } from './model/types'
+export type { Category, LookAngle, Mission, OrbitClass, Pass, Satellite, SatelliteState, SkyTrackPoint, Snapshot } from './model/types'
 // 목록 거르기와 개수 세기
 export { countBy, EMPTY_FILTER, filterSatellites, type SatelliteFilter } from './lib/filter'
 // 궤도 계산(위치, 방위·고도각, 통과 예측, 3D 좌표 등)
@@ -22,6 +22,7 @@ export {
   orbitalPeriodMin,
   predictPasses,
   separationKm,
+  skyTrack,
   stateAt,
   toSatrec,
 } from './lib/orbit'
@@ -29,7 +30,7 @@ export {
 export { buildPassSchedule, type PassScheduleRow } from './lib/schedule'
 // 오래 걸리는 계산을 웹 워커에 맡기는 컴포저블과 그 일감들
 export { useOrbitJob } from './model/useOrbitJob'
-export { nearestJob, passesJob, scheduleJob, toSite, toTle, type OrbitJob } from './lib/jobs'
+export { nearestJob, passesJob, scheduleJob, skyTracksJob, toSite, toTle, type OrbitJob, type SkyTrackRow } from './lib/jobs'
 // 맨눈 관측 가능 여부
 export { isSunlit, isVisiblePass, sunAltitude } from './lib/visibility'
 // 표시용 컴포넌트
