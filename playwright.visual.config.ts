@@ -23,7 +23,8 @@ export default defineConfig({
     toHaveScreenshot: { maxDiffPixelRatio: 0.002, threshold: 0.2, animations: 'disabled', caret: 'hide', scale: 'css' },
   },
   // 찍을 때마다 같은 결과가 나오도록 언어·시간대를 고정하고 연출을 끕니다.
-  use: { trace: 'retain-on-failure', locale: 'ko-KR', timezoneId: 'UTC', reducedMotion: 'reduce' },
+  // serviceWorkers: 'block' → 서비스 워커(오프라인 저장)가 저장해 둔 옛 응답이 끼어들지 않게 막습니다.
+  use: { trace: 'retain-on-failure', locale: 'ko-KR', timezoneId: 'UTC', reducedMotion: 'reduce', serviceWorkers: 'block' },
   // 화면은 데스크톱·모바일로, 스토리는 Histoire 서버에서 찍습니다.
   projects: [
     {

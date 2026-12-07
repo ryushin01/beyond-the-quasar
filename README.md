@@ -1,7 +1,7 @@
 # 🔵 Beyond the Quasar
 
 [![CI](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.9.0-1a3fe0)
+![version](https://img.shields.io/badge/version-1.10.0-1a3fe0)
 ![Histoire](https://img.shields.io/badge/Histoire-1.0_beta-34D399)
 
 군사·항법·기상·통신 위성을 추적하고 오늘 밤의 하늘을 관측하는 위성 관제·천체 관측 웹 앱입니다.
@@ -128,7 +128,7 @@ bun install
 bun run dev    # http://localhost:5173
 ```
 
-`.env` 없이 바로 동작합니다. 궤도(TLE)·소행성 접근·우주 기상 모두 저장소의 스냅샷(`public/data/`)이 있고 글꼴도 저장소·패키지에 들어 있어, 인터넷이 끊겨도 모든 화면이 내용과 함께 뜹니다. 실행 중 외부로 나가는 요청은 우주 기상(NOAA)과 Sentry(`VITE_SENTRY_DSN`이 있을 때만) 둘뿐이고, NOAA에 닿지 못하면(오프라인·차단·8초 시간 초과) 스냅샷으로 대신 보여 주며 "오프라인 데이터로 표시 중"이라고 알립니다. 소행성 스냅샷의 접근이 모두 지난 뒤에 열어도(주간 갱신이 오래 멈춘 경우) 표를 비우지 않고 가장 최근의 지난 접근을 "지난 접근"이라고 알리며 보여 줍니다.
+`.env` 없이 바로 동작합니다. 궤도(TLE)·소행성 접근·우주 기상 모두 저장소의 스냅샷(`public/data/`)이 있고 글꼴도 저장소·패키지에 들어 있어, 인터넷이 끊겨도 모든 화면이 내용과 함께 뜹니다. 운영 주소는 서비스 워커(`public/sw.js`)가 화면을 저장해 두어, 한 번 방문한 뒤에는 서버에 닿지 않아도 열립니다(홈 화면에 추가해 앱처럼 열어도 같음). 실행 중 외부로 나가는 요청은 우주 기상(NOAA)과 Sentry(`VITE_SENTRY_DSN`이 있을 때만) 둘뿐이고, NOAA에 닿지 못하면(오프라인·차단·8초 시간 초과) 스냅샷으로 대신 보여 주며 "오프라인 데이터로 표시 중"이라고 알립니다. 소행성 스냅샷의 접근이 모두 지난 뒤에 열어도(주간 갱신이 오래 멈춘 경우) 표를 비우지 않고 가장 최근의 지난 접근을 "지난 접근"이라고 알리며 보여 줍니다.
 
 ```bash
 bun run build && bun run preview   # 오프라인에서도 http://localhost:4173
@@ -163,7 +163,7 @@ Feature-Sliced Design을 따릅니다.
 public/data/     스냅샷: 궤도(tle-snapshot.json), 소행성 접근(neo-snapshot.json), 우주 기상(space-weather-snapshot.json),
                  커밋 기록(commits-snapshot.json)
 scripts/         스냅샷 받기, 한글 글꼴 줄이기, 화면별 HTML, 검사 묶음(check), README 화면 찍기
-e2e/             E2E 테스트(흐름·배치·접근성·오프라인·보안·성능)와 시각 회귀(e2e/visual)
+e2e/             E2E 테스트(흐름·배치·접근성·오프라인·서비스 워커·보안·성능)와 시각 회귀(e2e/visual)
 src/
 ├─ app/          진입점, 라우터, 모니터링, 전역 스타일, Histoire 설정
 ├─ pages/        홈, 관제, 카탈로그, 관측, 우주에서 지구를 보다, 이벤트, 커밋 은하수, 404

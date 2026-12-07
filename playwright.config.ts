@@ -15,7 +15,9 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: 'list',
   // page.goto('/control')처럼 상대 주소를 쓸 수 있게 기준 주소를 정하고, 실패하면 추적 기록을 남깁니다.
-  use: { baseURL, trace: 'retain-on-failure' },
+  // serviceWorkers: 'block' → 서비스 워커(오프라인 저장)를 막습니다. 저장해 둔 응답이 끼어들면 요청을 가로채는 테스트가 흔들리므로,
+  // 서비스 워커는 전용 테스트(e2e/pwa.spec.ts)에서만 켭니다.
+  use: { baseURL, trace: 'retain-on-failure', serviceWorkers: 'block' },
   // 같은 테스트를 데스크톱(1440×900)과 모바일(Pixel 7)로 돌립니다.
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },

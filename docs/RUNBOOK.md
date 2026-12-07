@@ -39,6 +39,11 @@
 
 - 새 배포로 이전 빌드의 화면 조각이 사라져 생깁니다. `app/providers/chunk-reload.ts`가 가려던 주소로 한 번 새로고침합니다(10초 안에 다시 실패하면 멈추고, 10분 동안 두 번까지만 함). 직접 새로고침하면 새 버전을 받습니다.
 
+### 배포했는데 옛 화면이 보임(서비스 워커)
+
+- 화면 이동(HTML)은 네트워크를 먼저 보므로 온라인이면 늘 새 배포를 받습니다. 옛 화면이 보이면 그 기기가 오프라인이거나 서버에 닿지 못한 것입니다.
+- 서비스 워커를 지우고 확인하려면 개발자 도구 Application → Service Workers → Unregister, Storage → Clear site data. 서비스 워커를 급히 끄려면 `src/app/main.ts`의 `registerOfflineCache()` 호출을 빼고, 이미 설치된 브라우저를 위해 `public/sw.js`를 "저장소를 지우고 스스로 등록 해제"하는 내용으로 바꿔 배포합니다.
+
 ### 뒤로 가기를 눌렀는데 스크롤이 맨 위로 감
 
 - `App.vue`의 import 순서가 바뀌었는지 봅니다. `./providers/router`가 `@/shared/motion`보다 먼저 와야 합니다([개발 가이드](development.md#코드-주석)). E2E `flows.spec.ts`의 "뒤로 가면 이전 스크롤 위치로 돌아온다"가 이 문제를 잡습니다.

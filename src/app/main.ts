@@ -8,6 +8,7 @@ import { createApp } from 'vue'
 
 import App from './App.vue'
 import { initMonitoring, reportError } from './monitoring'
+import { registerOfflineCache } from './offline'
 import { installProviders } from './providers'
 
 // 오류·성능 모니터링을 먼저 켭니다(화면을 그리는 중에 나는 오류도 잡으려고).
@@ -26,3 +27,6 @@ app.mount('#app')
 // [성능] 웹 글꼴 선언(styles/fonts.css)은 첫 화면을 막지 않게, 화면을 그린 뒤 따로 받습니다(동적 import).
 // 그 사이에는 global.css에 적어 둔 대체 글꼴로 보입니다.
 void import('./styles/fonts.css')
+
+// 오프라인 저장(서비스 워커)을 켭니다. 프로덕션 빌드에서만, 첫 화면을 다 받은 뒤에 등록됩니다.
+registerOfflineCache()
