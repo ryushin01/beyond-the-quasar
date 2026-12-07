@@ -43,7 +43,7 @@ const violations = (page: import('@playwright/test').Page) =>
 // 모든 화면을 돌며 위반이 없는지 보고, 외부 요청·대화상자·알림처럼 CSP에 걸리기 쉬운 조작도 해 봅니다.
 test('운영 CSP에서 화면과 주요 조작이 위반 없이 동작한다', async ({ page }) => {
   test.setTimeout(90_000)
-  for (const path of ['/', '/control', '/catalog?view=globe', '/observatory', '/earth', '/event', '/missing']) {
+  for (const path of ['/', '/control', '/catalog?view=globe', '/observatory', '/earth', '/event', '/galaxy', '/missing']) {
     await page.goto(path)
     await page.waitForLoadState('networkidle')
     expect(await violations(page), path).toEqual([])

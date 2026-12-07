@@ -3,7 +3,7 @@
 import { expect, test } from '@playwright/test'
 
 // 넘침을 볼 화면들
-const PATHS = ['/', '/control', '/catalog', '/observatory', '/earth', '/missing']
+const PATHS = ['/', '/control', '/catalog', '/observatory', '/earth', '/galaxy', '/missing']
 
 // 동작 줄이기를 켠 경우와 끈 경우를 모두 봅니다(연출 중에 넘치는 일도 잡으려고).
 for (const mode of ['reduce', 'no-preference'] as const) {

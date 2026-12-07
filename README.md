@@ -1,7 +1,7 @@
 # 🔵 Beyond the Quasar
 
 [![CI](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.6.0-1a3fe0)
+![version](https://img.shields.io/badge/version-1.7.0-1a3fe0)
 ![Histoire](https://img.shields.io/badge/Histoire-1.0_beta-34D399)
 
 군사·항법·기상·통신 위성을 추적하고 오늘 밤의 하늘을 관측하는 위성 관제·천체 관측 웹 앱입니다.
@@ -77,6 +77,10 @@
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | ![관측 화면의 화각 시뮬레이터. 왼쪽에 초점거리와 센서 입력, 가운데 검은 미리보기에 파란 화면 틀과 그 안의 오리온 대성운 도식·보름달 크기 점선 원, 오른쪽에 화각·대각선·대상 크기·차지하는 비율과 판정 문구](docs/images/fov.jpg) |
 
+| 커밋 은하수: 은하 전체                                                                                                                                        | 커밋 은하수: 행성계                                                                                                                                                                                     |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![검은 우주에 두 나선팔을 따라 저장소 25개가 작은 행성계로 놓인 3D 은하 지도. 오른쪽에 행성계 목록, 아래에 기능·수정·병합·그 밖 범례](docs/images/galaxy.jpg) | ![한 저장소의 행성계로 다가간 모습. 가운데 별 둘레에 커밋이 나선으로 놓이고 가지가 파란 호로 솟아 있다. 오른쪽에 커밋 202개·병합된 가지 53개·기간·종류별 수와 최근 커밋](docs/images/galaxy-system.jpg) |
+
 | 모바일                                                                                                                                                             |                                                                                                                                                                                                                                                                                                                      |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | <img src="docs/images/mobile-home.jpg" alt="모바일 첫 화면" width="200"> <img src="docs/images/mobile-control.jpg" alt="모바일 관제 지도와 임무 시계" width="200"> | <img src="docs/images/mobile-sky.jpg" alt="모바일 실시간 별자리" width="200"> <img src="docs/images/mobile-event.jpg" alt="모바일 이벤트 화면의 블랙홀과 제목" width="200"> <img src="docs/images/mobile-earth.jpg" alt="모바일 우주에서 지구를 보다 화면의 지구와 왼쪽 정렬 제목, 아래 띠의 다음 단추" width="200"> |
@@ -92,6 +96,7 @@
 | (카탈로그 디자인)    | 레퍼런스: [EnduroSat Space Service](https://www.endurosat.com/space-service/)([CSS Design Awards](https://www.cssdesignawards.com/sites/endurosat-space-service/50293/)). 검은 바탕, 큰 대문자 제목, 파란 선 도식, 아래 단계 막대(보기 전환)와 오른쪽 아래 이동 단추                                                                                                                  |
 | 우주에서 지구를 보다 | 관측 위성의 시선을 따라가는 여섯 장(궤도·관측·연결·정밀·목적·유산). 사진 없이 셰이더로 그린 수면 위의 지구·협곡의 강·궤도 빛줄기·도시 불빛, 블록 글리치 장면 전환, 글자마다 깜박이며 켜지는 제목, 왼쪽 목차와 아래 띠(모션 정지·진행 막대·모바일 '다음' 단추). 레퍼런스: [Hubtown](https://hubtown.co.in/)([CSS Design Awards](https://www.cssdesignawards.com/sites/hubtown/49408/)) |
 | 이벤트               | 다음 보름달·절기·월식·일식 계산 일정과 그날 하늘 보기(관측 화면 `?at=`), 일식·월식 망원경 시야와 5분 단위 시각 이동, 광선 적분으로 그린 WebGL 블랙홀, 스크롤로 이어지는 네 구역                                                                                                                                                                                                       |
+| 커밋 은하수          | 공개 저장소 25개의 커밋·가지 기록을 3D 은하로(three.js). 저장소 하나가 행성계 하나: 본선 커밋은 별 둘레의 나선, 병합된 가지는 본선에서 솟았다 돌아오는 호. 끌어서 돌리기·확대, 별이나 목록을 눌러 그 행성계로 다가가기, 커밋·가지·종류별 수와 최근 커밋. GitHub API로 받은 스냅샷만 읽어 오프라인에서도 동작(`/galaxy`, 홈 시스템 목록·검색·바닥글에서 진입)                          |
 | 공통                 | Histoire 문서로 가는 워프 전환 버튼, `Ctrl/⌘ K` 검색 팔레트, 관심 위성, 필터·위성이 담긴 공유 링크, 한국어·영어, 밝은·어두운 화면, 모션 정지 버튼과 동작 줄이기 대응, 궤도 데이터가 10일 넘게 오래되면 관제·카탈로그에 경고, 홈 화면에 설치(웹 앱 매니페스트)                                                                                                                         |
 
 **위성 분류:** 군사(군 위성통신, 미사일 조기경보, 정찰·감시, 우주 상황 인식 등), 항법, 지구 관측, 기상, 통신, 과학, 유인. 비공개 위성은 공개 카탈로그에 없으므로 나오지 않습니다.
@@ -145,6 +150,7 @@ bun run build && bun run preview   # 오프라인에서도 http://localhost:4173
 | `bun run test:coverage`                   | 단위 테스트 + v8 커버리지(로직 계층 80%, 전체 기준선)                                                                                                                                                                  |
 | `bun run test:visual:docker`              | 시각 회귀(주요 화면·Histoire 스토리)를 CI와 같은 Linux Docker 이미지에서 비교 (먼저 `build`·`story:build`, 갱신은 `-- --update-snapshots`)                                                                             |
 | `bun run data:tle`                        | CelesTrak에서 궤도 스냅샷 갱신                                                                                                                                                                                         |
+| `bun run data:commits`                    | GitHub API에서 공개 저장소의 커밋 스냅샷 갱신(`GH_TOKEN`이나 `GITHUB_TOKEN`이 있으면 씀, 수동 실행)                                                                                                                    |
 | `bun run data:neo` / `data:space-weather` | NASA/JPL 소행성 접근 / NOAA 우주 기상 스냅샷 갱신 (주간 워크플로가 함께 받음)                                                                                                                                          |
 | `bun run fonts`                           | 한글 화면 글자 파일 다시 만들기(화면 글자를 바꾼 뒤, 확인만은 `bun run fonts --check`)                                                                                                                                 |
 | `bun run screenshots`                     | README 화면과 링크 공유 미리보기(`public/og.jpg`) 다시 찍기 (먼저 `build:site` 뒤 `preview` 실행)                                                                                                                      |
@@ -154,16 +160,17 @@ bun run build && bun run preview   # 오프라인에서도 http://localhost:4173
 Feature-Sliced Design을 따릅니다.
 
 ```
-public/data/     스냅샷: 궤도(tle-snapshot.json), 소행성 접근(neo-snapshot.json), 우주 기상(space-weather-snapshot.json)
+public/data/     스냅샷: 궤도(tle-snapshot.json), 소행성 접근(neo-snapshot.json), 우주 기상(space-weather-snapshot.json),
+                 커밋 기록(commits-snapshot.json)
 scripts/         스냅샷 받기, 한글 글꼴 줄이기, 화면별 HTML, 검사 묶음(check), README 화면 찍기
 e2e/             E2E 테스트(흐름·배치·접근성·오프라인·보안·성능)와 시각 회귀(e2e/visual)
 src/
 ├─ app/          진입점, 라우터, 모니터링, 전역 스타일, Histoire 설정
-├─ pages/        홈, 관제, 카탈로그, 관측, 우주에서 지구를 보다, 이벤트, 404
+├─ pages/        홈, 관제, 카탈로그, 관측, 우주에서 지구를 보다, 이벤트, 커밋 은하수, 404
 ├─ widgets/      지도, 3D 궤도, 하늘 지도, 원격 측정, 임무 패널, 우주 위협, 화각 시뮬레이터, 퀘이사 셰이더 등
 ├─ features/     위성 필터, 검색 팔레트, 명령 전송, 통과 일정 내보내기, 관측 일지, 관측지 변경, 임무 시계,
 │                관심 위성, 링크 복사, 환경 설정, Histoire 바로가기
-├─ entities/     satellite, sky, asteroid, space-weather, observer, clock
+├─ entities/     satellite, sky, asteroid, space-weather, commit, observer, clock
 └─ shared/       UI, 모션(GSAP·그리기 루프·WebGL 무대), 다국어, 요청, 유틸리티
 ```
 

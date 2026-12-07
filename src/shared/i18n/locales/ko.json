@@ -31,6 +31,7 @@
     "motionPlay": "모션 재생"
   },
   "titles": {
+    "galaxy": "커밋 은하수 · Beyond the Quasar",
     "home": "Beyond the Quasar — 위성 관제와 천체 관측",
     "control": "위성 관제 · Beyond the Quasar",
     "catalog": "위성 카탈로그 · Beyond the Quasar",
@@ -40,6 +41,7 @@
     "notFound": "페이지를 찾을 수 없음 · Beyond the Quasar"
   },
   "descriptions": {
+    "galaxy": "공개 저장소의 커밋과 가지 기록을 저장소마다 행성계 하나로 그린 3D 은하",
     "home": "인공위성을 추적·관제하고 오늘 밤의 하늘을 관측하는 웹 앱, Beyond the Quasar",
     "control": "공개 궤도 데이터로 위성의 지상 궤적, 원격 측정, 통과 예측을 한 화면에서 보는 시뮬레이션 관제 콘솔",
     "catalog": "군사·항법·기상·통신 위성을 임무, 궤도, 운영 주체로 걸러 보는 위성 카탈로그",
@@ -49,6 +51,9 @@
     "notFound": "요청한 페이지를 찾을 수 없습니다."
   },
   "home": {
+    "systemGalaxy": "커밋 은하수",
+    "systemGalaxyDesc": "공개 저장소의 커밋과 가지를 3D 행성계로",
+    "footerGalaxy": "커밋 은하수 (이 프로젝트들의 개발 기록)",
     "tagline": "궤도 위의 자산을 지휘하고, 그 너머의 빛을 관측합니다.",
     "scroll": "아래로 스크롤",
     "heroMeta": "주시 대상 3C 273 · 적경 12h 29m 06s · 적위 +02° 03′",
@@ -617,5 +622,35 @@
     "summary": "{name} 화각 미리보기: 가로 {width}, 세로 {height}. {verdict}",
     "legend": "파란 틀: 사진에 담기는 범위 · 점선 원: 보름달(0.5°)",
     "note": "대상 크기는 대략의 겉보기 크기이고, 하늘에서의 방향(위치각)은 반영하지 않은 도식입니다."
+  },
+  "galaxy": {
+    "title": "커밋 은하수",
+    "lead": "공개 저장소의 개발 기록을 은하로 그렸습니다. 저장소 하나가 행성계 하나이고, 본선의 커밋은 별 둘레의 나선에, 병합된 가지는 본선에서 솟았다 돌아오는 호에 놓입니다.",
+    "snapshot": "{date} 스냅샷 · 저장소 {systems}개 · 커밋 {commits}개 · 가지 {branches}개",
+    "map": "은하 지도",
+    "detail": "행성계",
+    "systems": "행성계 목록",
+    "summary": "커밋 은하수 3D 그림. 저장소 {systems}개의 커밋 {commits}개와 가지 {branches}개를 행성계로 그렸습니다. 같은 내용을 옆의 목록에서 볼 수 있습니다.",
+    "selectPrompt": "그림이나 아래 목록에서 행성계를 고르면 그 저장소의 커밋과 가지를 가까이에서 봅니다.",
+    "commits": "커밋",
+    "branches": "병합된 가지",
+    "period": "기간",
+    "truncated": "최근 300개만",
+    "kinds": {
+      "feat": "기능",
+      "fix": "수정",
+      "merge": "병합",
+      "other": "그 밖"
+    },
+    "recent": "최근 커밋",
+    "openRepo": "GitHub에서 저장소 보기 (새 탭)",
+    "itemMeta": "커밋 {commits} · 가지 {branches}",
+    "reset": "전체 보기",
+    "tools": "은하 지도 조작",
+    "hint": "끌어서 돌리고 휠이나 두 손가락으로 확대합니다. 별을 누르면 그 행성계로 갑니다.",
+    "unsupported": "이 브라우저에서는 3D 화면을 그릴 수 없습니다. 아래 목록에서 같은 내용을 볼 수 있습니다.",
+    "loading": "커밋 기록을 읽는 중입니다.",
+    "error": "커밋 기록을 읽지 못했습니다.",
+    "retry": "다시 시도"
   }
 }

@@ -12,6 +12,7 @@ export const ROUTES = {
   earth: '/earth',
   // 이벤트
   event: '/event',
+  galaxy: '/galaxy',
   // as const: 값을 "그냥 string"이 아니라 '/control' 같은 정확한 글자 타입으로 고정합니다(실수로 바꾸는 것도 막음).
 } as const
 

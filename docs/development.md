@@ -25,6 +25,17 @@
 - 근지구 소행성 접근(`entities/asteroid`): NASA/JPL SBDB Close Approach Data API는 브라우저에서 부를 수 없어(CORS 없음) `bun run data:neo`가 `public/data/neo-snapshot.json`으로 받습니다. 주간 갱신 워크플로가 TLE와 함께 받되, 실패해도 궤도 갱신은 막지 않습니다. 앞으로 60일 안에 0.05 AU 안으로 오는 접근을 받고, 화면은 지금 이후의 접근만 날짜순으로 보입니다. 거리는 달 거리(LD) 배수이고 달보다 가까우면 앰버로, 크기는 절대 등급과 반사율 0.05~0.25로 어림한 범위입니다.
 - 경보 서비스가 아니며 공개 자료를 그대로 보여 줍니다.
 
+## 커밋 은하수
+
+`/galaxy` 화면은 공개 저장소들의 커밋·가지 기록을 3D 은하로 그립니다. 머리글 메뉴에는 넣지 않고 홈의 시스템 목록, 검색 팔레트, 바닥글에서 들어옵니다.
+
+- 자료: `bun run data:commits`(`scripts/fetch-commits.mjs`)가 GitHub REST API에서 `ryushin01`의 공개 저장소(포크·보관 제외)마다 최근 300개 커밋을 받아 `public/data/commits-snapshot.json`으로 저장합니다. 앱은 실행 중에 GitHub를 부르지 않습니다(오프라인 동작, 방문자에게 토큰·API 한도가 필요 없음, CSP에 주소를 더하지 않음). `GH_TOKEN`·`GITHUB_TOKEN`이 있으면 요청 머리글에만 쓰고 파일에는 남기지 않습니다. 요청이 하나라도 실패하면 기존 스냅샷을 둡니다. 주간 워크플로에는 넣지 않아 수동으로 갱신합니다.
+- 가지 구조: 최신 커밋에서 **첫 번째 부모**만 따라간 사슬이 본선이고, 병합 커밋의 두 번째 부모에서 첫 번째 부모를 따라가며 본선에 닿기 전까지가 가지입니다. 가지 이름은 병합 커밋 제목(`Merge pull request #N from 소유자/가지`)에서 읽습니다. squash 병합만 쓰는 저장소는 본선 하나로 나옵니다.
+- 스냅샷 모양: 커밋 한 줄은 `[시각(초), 종류 번호, 줄 번호(0 본선·1부터 가지), 병합 여부, 제목]`, 가지 한 줄은 `[이름, 병합 커밋의 순서]`입니다. 종류 번호는 `COMMIT_KINDS`의 순서라 스크립트와 `entities/commit`의 목록이 같아야 합니다(`scripts/commits.test.mjs`가 확인). 앱은 줄마다 모양을 검사해 깨진 줄만 버립니다(`parseSystems`).
+- 자리 계산(`entities/commit`의 `layout.ts`, 순수 함수): 저장소는 만든 순서대로 나선팔 두 개에 번갈아 놓고(`galaxyPosition`), 본선 커밋은 별 둘레의 나선에(오래된 것이 안쪽), 가지 커밋은 갈라진 곳에서 합쳐진 곳까지 위·아래로 번갈아 솟는 호에 놓습니다(`layoutSystem`). `Math.random`을 쓰지 않아 같은 스냅샷이면 늘 같은 모양입니다.
+- 그리기(`widgets/commit-galaxy/lib/scene.ts`): three.js `Points` + 셰이더로 커밋·별·먼지 별을 그리고(거리에 따라 작아지되 최소 크기 유지, 빛을 더하는 혼합), 본선·가지는 `LineSegments`입니다. 색은 기능(강조색)·수정(경고색)·병합(글자색)·그 밖(흐린 색) 네 묶음이고 범례에 글자로도 적습니다. 장면 파일은 화면을 열 때만 받습니다. 움직임이 없으면 그리지 않고, 모션을 끄면 자동 회전과 다가가는 움직임을 생략합니다. WebGL이 없으면 목록과 상세만으로 같은 내용을 봅니다.
+- 시각 회귀는 `e2e/visual/fixtures/commits-snapshot.json`(저장소 5개의 고정 사본)을 씁니다.
+
 ## Vite 버전
 
 Histoire 1.0 beta가 Vite 7만 지원해 `vite`를 7.3으로 고정하고 `overrides`로 하나로 맞췄습니다. Dependabot은 `devDependencies`만 올리고 `overrides`는 그대로 두므로, Vite를 올릴 때는 `overrides`도 같은 버전으로 맞춥니다. 둘이 어긋나면 `scripts/vite-pin.test.mjs`가 실패합니다. 같은 이유로 `@quasar/vite-plugin`은 1.x, Cypress는 15를 씁니다(Cypress 16의 컴포넌트 테스트는 Vite 8만 지원). Histoire의 Vite 8 지원은 저장소 main에만 있고 아직 배포 전이라(2026-11 기준), 배포되면 Vite 8·`@quasar/vite-plugin` 2·Cypress 16을 함께 올립니다. `vitest` 5는 Vite 7을 지원해 올렸습니다.
@@ -154,7 +165,7 @@ E2E는 프로덕션 빌드(`bun run build`)를 대상으로 합니다. `4173` �
 
 - **한 명령:** `bun run check`가 CI와 같은 검사를 차례로 돌립니다(`scripts/check.mjs`). 단계만 고를 수 있고(`bun run check static build`), CI는 단계를 작업으로 나눠 부릅니다. 로컬 Lighthouse는 결과를 공개 저장소에 올리지 않고 `.lighthouseci/reports`에만 남깁니다.
 - **커버리지:** `bun run test:coverage`(Vitest v8). 로직 계층(`src/entities/*/lib`: 궤도·통과 예측·필터·천체·식 계산과 소행성·우주 기상 파서, `src/shared/api`)은 줄·문장·분기·함수 모두 80%, 전체는 1.5.2 측정값(줄 75·문장 74·분기 66·함수 73%) 아래로 내려가면 실패합니다(`vite.config.ts`의 `coverage.thresholds`). CI는 표를 실행 요약에 씁니다(`scripts/coverage-summary.mjs`).
-- **시각 회귀:** `e2e/visual/`의 화면 8장 + 패널 2장(데스크톱·모바일)과 Histoire 스토리의 모든 변형을 `toHaveScreenshot`으로 비교합니다. 시각을 2026-11-27 12:00Z로 멈추고, 궤도·소행성·우주 기상은 `e2e/visual/fixtures/`의 고정 사본을 쓰고(주간 스냅샷 갱신으로 깨지지 않게), 캔버스(WebGL·three.js·2D 그림)는 가리고, 동작 줄이기로 GSAP 연출을 끕니다. 글자 렌더링이 운영체제마다 달라 기준 이미지는 Playwright 공식 Docker 이미지에서만 만들고 비교합니다: `bun run build && bun run story:build` 뒤 `bun run test:visual:docker`(화면을 일부러 바꿨다면 `-- --update-snapshots`). CI는 같은 이미지의 컨테이너에서 돌리고, 실패하면 차이 이미지를 7일 동안 올립니다. Apple Silicon의 Docker는 arm64라 작은 글자의 안티에일리어싱이 CI(x86_64)와 조금 다를 수 있습니다. 로컬 비교가 글자만 어긋나면, PR의 CI 결과물 `visual-diff`의 `*-actual.png`(재시도와 같은 이미지인지 확인)를 기준 이미지로 씁니다(1.5.2에서 스토리 11장을 이렇게 맞춤). 계속 움직이는 것이 본체인 스토리(셰이더·three.js·회전 도식·전환 연출)는 비교에서 뺍니다.
+- **시각 회귀:** `e2e/visual/`의 화면 9장 + 패널 2장(데스크톱·모바일)과 Histoire 스토리의 모든 변형을 `toHaveScreenshot`으로 비교합니다. 시각을 2026-11-27 12:00Z로 멈추고, 궤도·소행성·우주 기상은 `e2e/visual/fixtures/`의 고정 사본을 쓰고(주간 스냅샷 갱신으로 깨지지 않게), 캔버스(WebGL·three.js·2D 그림)는 가리고, 동작 줄이기로 GSAP 연출을 끕니다. 글자 렌더링이 운영체제마다 달라 기준 이미지는 Playwright 공식 Docker 이미지에서만 만들고 비교합니다: `bun run build && bun run story:build` 뒤 `bun run test:visual:docker`(화면을 일부러 바꿨다면 `-- --update-snapshots`). CI는 같은 이미지의 컨테이너에서 돌리고, 실패하면 차이 이미지를 7일 동안 올립니다. Apple Silicon의 Docker는 arm64라 작은 글자의 안티에일리어싱이 CI(x86_64)와 조금 다를 수 있습니다. 로컬 비교가 글자만 어긋나면, PR의 CI 결과물 `visual-diff`의 `*-actual.png`(재시도와 같은 이미지인지 확인)를 기준 이미지로 씁니다(1.5.2에서 스토리 11장을 이렇게 맞춤). 계속 움직이는 것이 본체인 스토리(셰이더·three.js·회전 도식·전환 연출)는 비교에서 뺍니다.
 - **3D 화면 성능:** `e2e/performance.spec.ts`가 홈·관제 지구본·지구·이벤트를 연출을 켠 채 열어 LCP·CLS·긴 작업과 3초 동안의 프레임(평균 fps, 95번째 프레임 시간)을 잽니다. 기준은 GPU 없는 CI에서만 걸고(로컬은 기록만), Lighthouse 기준과 번들 예산은 그대로입니다.
 - **번들 여유:** 차트 눈금을 d3-scale 대신 `shared/lib/scale.ts`(같은 식의 일차·로그 변환과 UTC 정시 눈금)로 그려 d3-scale·d3-format·d3-time·d3-time-format이 번들에서 빠졌습니다(전체 JS 536.6 → 527.6 kB).
 

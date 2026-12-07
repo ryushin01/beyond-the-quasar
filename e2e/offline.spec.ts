@@ -49,6 +49,7 @@ const SCREENS = [
   { path: '/observatory', heading: /천체 관측/ },
   { path: '/earth', heading: /우주에서 지구를 보다/ },
   { path: '/event', heading: /사건의 지평선/ },
+  { path: '/galaxy', heading: /커밋 은하수/ },
 ]
 
 for (const { path, heading } of SCREENS) {
@@ -140,6 +141,21 @@ test('오프라인 이벤트: 일정 네 칸이 계산되어 보인다', async (
 })
 
 // 우주 기상: NOAA에 닿지 못하면 스냅샷으로 대신 보여 주고, 그 사실을 알립니다(오류 안내가 아니라 상태 안내로).
+// 커밋 은하수: GitHub를 부르지 않고 저장소의 스냅샷만으로 목록과 상세가 채워집니다.
+test('오프라인 커밋 은하수: 스냅샷으로 행성계 목록과 상세가 보인다', async ({ page }) => {
+  await page.goto('/galaxy')
+  const list = page.getByRole('region', { name: '행성계 목록' })
+  await expect(list.getByRole('button').first()).toBeVisible()
+  await list.getByRole('button', { name: /beyond-the-quasar/ }).click()
+  const detail = page.getByRole('region', { name: 'beyond-the-quasar' })
+  await expect(detail).toContainText('병합된 가지')
+  await expect(detail.getByRole('link', { name: /GitHub에서 저장소 보기/ })).toHaveAttribute(
+    'href',
+    'https://github.com/ryushin01/beyond-the-quasar',
+  )
+  expect(externalHosts(), 'NOAA 말고 밖으로 나간 요청').toEqual([])
+})
+
 test('오프라인 관측: 우주 기상은 NOAA 대신 스냅샷으로 보이고 그렇다고 알린다', async ({ page }) => {
   await page.goto('/observatory')
   const hazards = page.locator('.observatory__hazards')

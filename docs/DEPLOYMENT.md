@@ -25,7 +25,7 @@
 
 ## 배포 뒤 확인
 
-- 운영 주소와 `/control`, `/catalog`, `/observatory`, `/earth`, `/event`, `/histoire/index.html`이 200인지 확인합니다(`curl -I`).
+- 운영 주소와 `/control`, `/catalog`, `/observatory`, `/earth`, `/event`, `/galaxy`, `/histoire/index.html`이 200인지 확인합니다(`curl -I`).
 - 없는 주소는 404 상태에서 앱의 '찾을 수 없음' 화면이 뜹니다.
 
 ## 되돌리기

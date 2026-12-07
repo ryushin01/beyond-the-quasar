@@ -248,6 +248,24 @@ for (const [name, query, site] of [
   await context.close()
 }
 
+// 커밋 은하수: 은하 전체와, 이 저장소의 행성계로 다가간 모습(WebGL이라 GPU로 찍는 편이 좋습니다: GL=metal)
+{
+  const { page, context } = await open('/galaxy')
+  // 은하 지도와 목록이 화면을 채우게 내립니다(머리글 높이만큼 남김).
+  await page.evaluate(() => {
+    const body = document.querySelector('.galaxy-page__body')
+    window.scrollTo({ top: body.getBoundingClientRect().top + window.scrollY - 96, behavior: 'instant' })
+  })
+  await page.waitForTimeout(2500)
+  await page.mouse.move(2, 2)
+  await shot(page, 'galaxy')
+  await page.getByRole('button', { name: /beyond-the-quasar/ }).click()
+  await page.mouse.move(2, 2)
+  await page.waitForTimeout(3500)
+  await shot(page, 'galaxy-system')
+  await context.close()
+}
+
 {
   // 모바일: 홈, 관제, 지구, 이벤트
   const { page, context } = await open('/', MOBILE)

@@ -18,6 +18,7 @@ export const PAGES = [
   { path: '/observatory', key: 'observatory' },
   { path: '/earth', key: 'earth', usesSnapshot: false },
   { path: '/event', key: 'event', usesSnapshot: false },
+  { path: '/galaxy', key: 'galaxy', usesSnapshot: false },
 ]
 
 // index.html은 궤도 스냅샷을 메인 스크립트를 다 받기 전부터 미리 받습니다(as="fetch" crossorigin이어야 fetch()가 재사용).

@@ -3,6 +3,7 @@
 import type { Page } from '@playwright/test'
 
 // 고정 사본 데이터(JSON을 그대로 가져옴)
+import commits from './fixtures/commits-snapshot.json' with { type: 'json' }
 import neo from './fixtures/neo-snapshot.json' with { type: 'json' }
 import spaceWeather from './fixtures/space-weather-snapshot.json' with { type: 'json' }
 import tle from './fixtures/tle-snapshot.json' with { type: 'json' }
@@ -13,6 +14,7 @@ export const FROZEN_AT = new Date('2026-11-27T12:00:00Z')
 // 파일 이름 → 고정 사본
 const FIXTURES: Record<string, unknown> = {
   'tle-snapshot.json': tle,
+  'commits-snapshot.json': commits,
   'neo-snapshot.json': neo,
   'space-weather-snapshot.json': spaceWeather,
 }

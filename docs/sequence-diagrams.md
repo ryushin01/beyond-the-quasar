@@ -171,3 +171,31 @@ sequenceDiagram
         감시->>서버: 가려던 주소로 새로 고침 → 새 빌드
     end
 ```
+
+## 7. 커밋 은하수: 스냅샷에서 3D 은하까지
+
+```mermaid
+sequenceDiagram
+    actor 사용자
+    participant 스크립트 as scripts/fetch-commits.mjs<br/>(bun run data:commits, 수동)
+    participant 깃허브 as GitHub REST API
+    participant 정적 as /data/commits-snapshot.json
+    participant 화면 as 커밋 은하수 화면<br/>(pages/galaxy)
+    participant 계산 as entities/commit<br/>(parseSystems · layoutSystem)
+    participant 장면 as scene.ts<br/>(three.js, 늦게 불러옴)
+
+    스크립트->>깃허브: 공개 저장소 목록, 저장소마다 최근 커밋 300개(부모 관계 포함)
+    깃허브-->>스크립트: 커밋 목록
+    스크립트->>스크립트: 첫 부모 사슬 = 본선, 병합의 둘째 부모 사슬 = 가지
+    스크립트->>정적: 요청 실패가 없을 때만 저장
+    사용자->>화면: /galaxy 열기
+    화면->>정적: fetch (실행 중 GitHub 요청 없음)
+    정적-->>화면: 저장소 25개의 커밋·가지
+    화면->>계산: 줄마다 검사, 은하·행성계 안의 자리 계산
+    계산-->>화면: 저장소 자리, 커밋 자리, 본선·가지 선
+    화면->>장면: import() 뒤 setBodies(자리·색 묶음)
+    장면-->>사용자: 은하 전체(자동 회전)
+    사용자->>화면: 별 또는 목록에서 저장소 선택
+    화면->>장면: focus(번호) → 그 행성계로 다가감
+    화면-->>사용자: 커밋·가지·종류별 수, 최근 커밋
+```

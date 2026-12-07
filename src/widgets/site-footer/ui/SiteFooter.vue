@@ -76,6 +76,9 @@ useGsapContext(
       <p>
         <a class="footer__credits" :href="SOURCES_URL">{{ t('home.credits') }}</a>
       </p>
+      <p>
+        <RouterLink :to="ROUTES.galaxy" class="footer__credits">{{ t('home.footerGalaxy') }}</RouterLink>
+      </p>
       <p>{{ t('home.disclaimer') }}</p>
     </div>
   </footer>

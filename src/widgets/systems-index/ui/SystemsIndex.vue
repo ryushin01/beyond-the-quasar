@@ -16,6 +16,7 @@ const systems = [
   { to: ROUTES.catalog, title: 'home.systemCatalog', desc: 'home.systemCatalogDesc', code: 'DB' },
   { to: ROUTES.observatory, title: 'home.systemObservatory', desc: 'home.systemObservatoryDesc', code: 'OBS' },
   { to: ROUTES.earth, title: 'home.systemEarth', desc: 'home.systemEarthDesc', code: 'EO' },
+  { to: ROUTES.galaxy, title: 'home.systemGalaxy', desc: 'home.systemGalaxyDesc', code: 'GLX' },
 ]
 
 // 구역이 화면의 75% 지점에 들어오면 줄이 아래에서 차례로 올라옵니다.

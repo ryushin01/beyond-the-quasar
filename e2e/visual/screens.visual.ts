@@ -13,6 +13,7 @@ const SCREENS = [
   { name: 'observatory', path: '/observatory' },
   { name: 'earth', path: '/earth' },
   { name: 'event', path: '/event' },
+  { name: 'galaxy', path: '/galaxy' },
   { name: 'not-found', path: '/no-such-orbit' },
 ]
 
