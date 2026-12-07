@@ -92,6 +92,46 @@ async function* walk(dir) {
   }
 }
 
+/** TypeScript 코드에서 문자열·템플릿·JSX 글자만 모읍니다(주석은 화면에 나오지 않으므로 뺌). 파서가 없으면 원문 전체 */
+function codeText(file, text, parts) {
+  if (!AST) {
+    parts.push(text)
+    return
+  }
+  const kind = file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, false, kind)
+  const visit = (node) => {
+    if (
+      ts.isStringLiteralLike(node) ||
+      ts.isTemplateHead(node) ||
+      ts.isTemplateMiddle(node) ||
+      ts.isTemplateTail(node) ||
+      ts.isJsxText(node)
+    )
+      parts.push(node.text)
+    ts.forEachChild(node, visit)
+  }
+  visit(source)
+}
+
+/**
+ * Vue 파일(SFC)에서 화면에 나올 수 있는 글자만 모읍니다.
+ * `<script>`는 문자열만, `<style>`은 CSS 주석을 뺀 나머지(`content: '◆'` 등), 템플릿은 HTML 주석을 뺀 나머지를 셉니다.
+ * 주석까지 세면 설명용 한글 때문에 화면 글자 파일이 쓸데없이 커집니다.
+ */
+function vueText(file, text, parts) {
+  const rest = text
+    .replace(/<script\b[^>]*>([\s\S]*?)<\/script>/g, (_all, code) => {
+      codeText(`${file}.ts`, code, parts)
+      return ''
+    })
+    .replace(/<style\b[^>]*>([\s\S]*?)<\/style>/g, (_all, css) => {
+      parts.push(css.replace(/\/\*[\s\S]*?\*\//g, ''))
+      return ''
+    })
+  parts.push(rest.replace(/<!--[\s\S]*?-->/g, ''))
+}
+
 /** 화면에 나올 수 있는 글자: 코드의 문자열·템플릿·JSX 글자와 JSON 등 자료 파일의 글자(주석은 뺌) */
 async function screenText() {
   const parts = [config.extra ?? '']
@@ -100,25 +140,7 @@ async function screenText() {
       // 테스트 파일(Cypress 컴포넌트 테스트 .cy 포함)의 글자는 화면에 나오지 않습니다.
       if (/\.(test|spec|stories|cy)\.[jt]sx?$/.test(file)) continue
       if (/\.[cm]?[jt]sx?$/.test(file)) {
-        const text = await readFile(file, 'utf8')
-        if (!AST) {
-          parts.push(text)
-          continue
-        }
-        const kind = file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS
-        const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, false, kind)
-        const visit = (node) => {
-          if (
-            ts.isStringLiteralLike(node) ||
-            ts.isTemplateHead(node) ||
-            ts.isTemplateMiddle(node) ||
-            ts.isTemplateTail(node) ||
-            ts.isJsxText(node)
-          )
-            parts.push(node.text)
-          ts.forEachChild(node, visit)
-        }
-        visit(source)
+        codeText(file, await readFile(file, 'utf8'), parts)
       } else if (file.endsWith('.json')) {
         // 이스케이프된 글자(\ud7a3 등)도 풀어서 세도록 문자열 값을 모음
         const text = await readFile(file, 'utf8')
@@ -131,6 +153,8 @@ async function screenText() {
         } catch {
           parts.push(text)
         }
+      } else if (file.endsWith('.vue')) {
+        vueText(file, await readFile(file, 'utf8'), parts)
       } else if (new RegExp(`\\.(${config.dataExtensions.join('|')})$`).test(file)) {
         parts.push(await readFile(file, 'utf8'))
       }
