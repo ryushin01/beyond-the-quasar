@@ -127,6 +127,22 @@ test.describe('천체 관측', () => {
   })
 
   // 관측지를 바꾸면 뜨고 지는 시각이 다시 계산되어 달라집니다.
+  // 화각 시뮬레이터: 안드로메다은하(약 3°)는 기본 장비(1000mm, 풀프레임: 약 2°)의 화면을 넘치고, 초점거리를 줄이면 들어옵니다.
+  test('화각 시뮬레이터는 고른 대상이 화면에 차는 정도를 알리고 초점거리를 바꾸면 다시 계산한다', async ({ page }) => {
+    await page.goto('/observatory')
+    await page.getByRole('button', { name: /M31 Andromeda/ }).click()
+    const panel = page.getByRole('region', { name: /화각 시뮬레이터 · M31/ })
+    await panel.scrollIntoViewIfNeeded()
+    await expect(panel.getByRole('img', { name: /M31 Andromeda 화각 미리보기/ })).toBeVisible()
+    await expect(panel).toContainText('화면을 넘칩니다')
+    await panel.getByLabel('망원경 초점거리').fill('400')
+    await expect(panel).toContainText('5.15° × 3.44°')
+    await expect(panel).toContainText('화면에 알맞게 담깁니다')
+    // 설정은 새로 고침해도 남습니다.
+    await page.reload()
+    await expect(page.getByLabel('망원경 초점거리')).toHaveValue('400')
+  })
+
   test('관측지를 바꾸면 브리핑이 다시 계산된다', async ({ page }) => {
     await page.goto('/observatory')
     const before = await page.locator('.brief__time').first().textContent()

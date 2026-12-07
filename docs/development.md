@@ -14,6 +14,7 @@
 
 - 맨눈 통과(`entities/satellite`의 `isVisiblePass`): 통과에서 가장 높이 뜬 순간에 관측지의 해 고도가 -6°보다 낮고(시민 박명 뒤) 위성이 지구 그림자 밖이면 '맨눈'으로 표시합니다. 그림자는 원기둥으로 근사하고(반그림자 무시), 해 방향은 Astronomy Engine으로 구합니다. 위성 밝기(등급)는 크기·자세에 따라 크게 달라 따지지 않으므로 '보일 수 있는' 통과입니다.
 - 일정 내보내기(`features/export-passes`): 통과 예측과 관심 위성 일정을 iCalendar(`.ics`, RFC 5545)로 만듭니다. UID를 위성·시작 시각으로 정해 다시 받아도 달력에 겹쳐 넣지 않습니다. 관측 일지는 CSV(엑셀용 BOM)로 내보냅니다. 파일은 브라우저에서 만들어 서버로 보내지 않습니다(`shared/lib`의 `toIcs`·`toCsv`·`downloadText`).
+- 화각 시뮬레이터(`widgets/fov-simulator`, 계산은 `entities/sky`의 `fieldOfView`·`framing`): 망원경 초점거리와 카메라 센서 크기로 화각을 구하고(한 변의 화각 = 2·atan(센서 / (2·초점거리))), 관측 화면에서 고른 대상이 그 화면에 얼마만 하게 담기는지 SVG 도식으로 보여 줍니다. 대상의 겉보기 크기(`TARGETS`의 `sizeArcmin`)는 대략의 값이고 하늘에서의 방향(위치각)은 반영하지 않습니다. 사진을 쓰지 않으므로 오프라인에서도 동작하고, 장비 설정은 이 브라우저에만 저장합니다(`btq:fov`). 가로·세로 가운데 더 꽉 차는 쪽이 10% 미만이면 '작게', 80%를 넘으면 '꽉 참', 100%를 넘으면 '넘침'으로 알립니다.
 - 내 위치(`entities/observer`의 `setHere`): 관측지 선택에서 '현재 위치'를 고르면 그때 브라우저 위치를 묻습니다. 정밀 측위를 쓰지 않고 좌표를 소수 둘째 자리(약 1 km)로 줄여 이 브라우저에만 저장합니다. 거부하거나 받지 못하면 이전 관측지를 그대로 씁니다. `Permissions-Policy`는 위치를 이 사이트에만 허용합니다.
 
 ## 우주 위협 자료
@@ -138,7 +139,7 @@ E2E는 프로덕션 빌드(`bun run build`)를 대상으로 합니다. `4173` �
 - **셰이더 화면:** 화면 전체에 프래그먼트 셰이더를 그리는 곳은 `shared/lib`의 `createFullscreenShader`로 준비합니다. 이벤트·지구 무대는 그 위에 문맥 준비·해상도 조절·문맥 복구·그리기 루프·정리를 묶은 `shared/motion`의 `useShaderStage(canvas, { vertex, fragment, uniforms, write, … })`를 쓰고, 화면마다 다른 것(셰이더 글과 uniform 값 쓰기)만 넘깁니다. 퀘이사 배경은 포인터 처리가 달라 `createFullscreenShader`를 직접 씁니다.
 - **Quasar CSS:** 전체 CSS(`quasar.prod.css`, 240 kB) 대신 `src/app/styles/quasar.sass`가 쓰는 컴포넌트·플러그인의 Sass만 묶습니다(157 kB, gzip 42 → 28 kB). 새 Quasar 컴포넌트를 쓰면 이 파일에 그 `.sass`를 더합니다(안에서 그리는 하위 컴포넌트 포함).
 - **i18n:** 메시지는 빌드 때 미리 컴파일하므로 런타임 메시지 컴파일러를 빼고(`dropMessageCompiler`), 쓰지 않는 전역 컴포넌트(`i18n-t` 등)와 `v-t`도 설치하지 않습니다(`fullInstall: false`). 템플릿에서 `$t`·`i18n-t`를 쓰지 말고 `useI18n()`의 `t`를 씁니다.
-- **번들 크기:** `bun run size`가 전체 JS 540 kB, 전체 CSS 140 kB(gzip)를 넘으면 실패합니다. 기준은 `.size-limit.json`에 있습니다.
+- **번들 크기:** `bun run size`가 전체 JS 600 kB, 전체 CSS 140 kB(gzip)를 넘으면 실패합니다(JS 예산은 1.6.0에서 540 → 600 kB로 올림, 2026-12-07 사용자 결정). 기준은 `.size-limit.json`에 있습니다.
 - **Vue 템플릿 접근성:** oxlint의 jsx-a11y는 Vue 템플릿을 보지 못해 `bun run lint`가 `eslint-plugin-vuejs-accessibility`도 돌립니다(`eslint.config.js`, 코드 규칙은 oxlint가 그대로 맡음). 지도·하늘 지도·분포도의 클릭과 검색 팔레트의 옵션은 위 키보드 대안이 있어 그 줄만 예외로 둡니다.
 - **Lighthouse:** `bun run lhci`가 첫 화면·카탈로그·관제·관측소가 데스크톱 기준 성능 90·접근성 100·권장 사항 95·SEO 90점, LCP 2.5초·TBT 200ms·CLS 0.1 이하인지 3번씩 재서 확인합니다. 이벤트 화면은 권장 사항·SEO·CLS를 같은 기준으로 보고 성능은 경고만 남깁니다. 기준은 `lighthouserc.json`에 있습니다.
 - **Lighthouse 모바일:** `bun run lhci:mobile`이 다섯 화면을 모바일 설정(느린 4G, CPU 4배 느림)으로 한 번씩 재고, 기준선을 쌓는 중이라 모두 경고로만 남깁니다(`lighthouserc.mobile.json`). 0.9.0 기준 모바일 성능은 홈 60·관제 75·이벤트 78점이었습니다.

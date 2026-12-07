@@ -32,7 +32,7 @@
 | `bun run story:build`                   | Histoire 빌드                                                                                         |
 | `bun run test:e2e`                      | 프로덕션 빌드 E2E(넘침, 흐름, axe, CSP, 오프라인) (먼저 `build`, 빈 포트는 `E2E_PORT`)                |
 | `bun run test:offline`                  | 오프라인 E2E만(`e2e/offline.spec.ts`, localhost 밖 요청을 모두 막음, 404·주요 상태·NOAA 장애 포함)    |
-| `bun run size` / `lhci` / `lhci:mobile` | 번들 예산(JS 540 kB, CSS 140 kB) / Lighthouse 데스크톱 / 모바일(경고만)                               |
+| `bun run size` / `lhci` / `lhci:mobile` | 번들 예산(JS 600 kB, CSS 140 kB) / Lighthouse 데스크톱 / 모바일(경고만)                               |
 | `bun run test:component`                | Cypress 컴포넌트(캔버스·WebGL 실제 브라우저)                                                          |
 | `bun run test:coverage`                 | 단위 테스트 + v8 커버리지(로직 `entities/*/lib`·`shared/api` 80%, 전체는 기준선 아래로 못 내려감)     |
 | `bun run test:visual:docker`            | 시각 회귀(화면 데스크톱·모바일 + Histoire 스토리), Linux Docker에서만. 갱신은 `-- --update-snapshots` |

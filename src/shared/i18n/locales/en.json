@@ -357,6 +357,7 @@
     "schematic": "Mission-type schematic · not the actual shape"
   },
   "observatory": {
+    "fov": "Field of view simulator",
     "title": "Observatory",
     "lead": "Pick a site to compute tonight's sky and observing conditions.",
     "site": "Observing site",
@@ -610,5 +611,34 @@
     "button": "Download calendar (.ics) · {n} passes",
     "title": "{name} pass · max {max}°",
     "description": "Rises at {aos}° · highest at {peak} · sets at {los}°. Reference values computed from public TLEs."
+  },
+  "fov": {
+    "focal": "Telescope focal length",
+    "sensor": "Camera sensor",
+    "sensors": {
+      "full": "Full frame (36 × 24)",
+      "apsc": "APS-C (23.5 × 15.6)",
+      "fourThirds": "Four Thirds (17.3 × 13)",
+      "oneInch": "1-inch (13.2 × 8.8)",
+      "custom": "Custom"
+    },
+    "width": "Sensor width",
+    "height": "Sensor height",
+    "portrait": "Portrait",
+    "field": "Field of view (W × H)",
+    "diagonal": "Diagonal",
+    "targetSize": "Target size",
+    "fill": "Share of the frame",
+    "point": "Point source",
+    "verdict": {
+      "point": "Too distant to show more than a point.",
+      "small": "Appears small. A longer focal length would help.",
+      "good": "Fits the frame well.",
+      "tight": "Fills the frame.",
+      "overflow": "Overflows the frame. Use a shorter focal length or a larger sensor."
+    },
+    "summary": "{name} field-of-view preview: {width} wide, {height} tall. {verdict}",
+    "legend": "Blue frame: area captured · Dashed circle: full Moon (0.5°)",
+    "note": "Target sizes are approximate apparent sizes; this schematic ignores the orientation on the sky (position angle)."
   }
 }

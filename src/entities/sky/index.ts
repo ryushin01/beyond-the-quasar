@@ -27,6 +27,20 @@ export {
 } from './lib/eclipse'
 // 다가오는 천문 현상
 export { daysUntil, upcomingSkyEvents, type SkyEvent, type SkyEventId } from './lib/events'
+// 화각 계산(초점거리·센서 크기 → 사진에 담기는 하늘의 범위)
+export {
+  clampTo,
+  fieldOfView,
+  FOCAL_RANGE,
+  formatAngle,
+  framing,
+  SENSOR_FORMATS,
+  SENSOR_RANGE,
+  type FieldOfView,
+  type Framing,
+  type FramingVerdict,
+  type SensorFormatId,
+} from './lib/fov'
 // 별자리선 데이터
 export { CONSTELLATIONS, type Constellation, type SkyPoint } from './model/constellations'
 // 관측 대상과 밝은 별 데이터

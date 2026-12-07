@@ -132,6 +132,18 @@ if (wanted('og')) {
   await shot(page, 'observatory')
   await context.close()
 }
+// 관측소: 화각 시뮬레이터(오리온 대성운을 골라 기본 장비로 본 모습)
+{
+  const { page, context } = await open('/observatory')
+  await page.getByRole('button', { name: /M42 Orion/ }).click()
+  const panel = page.locator('.observatory__fov')
+  await panel.scrollIntoViewIfNeeded()
+  // 조준 커서(마우스를 따라다니는 표시)가 글자를 가리지 않게 마우스를 구석으로 옮깁니다.
+  await page.mouse.move(2, 2)
+  await page.waitForTimeout(1500)
+  await shot(panel, 'fov')
+  await context.close()
+}
 {
   // 관측소: 우주 위협 패널(NOAA 실시간 + JPL 주간 스냅샷)
   const { page, context } = await open('/observatory')
