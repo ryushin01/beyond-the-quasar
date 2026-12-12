@@ -193,7 +193,7 @@ const summary = computed(() =>
     </g>
 
     <g>
-      <!-- 지도에서 대상을 누르는 것은 마우스용 지름길입니다. 키보드로는 옆의 대상 목록 단추로 같은 일을 할 수 있어(docs/development.md) 아래 린트 규칙을 이 줄에서만 끕니다. -->
+      <!-- 지도에서 대상을 누르는 것은 마우스용 지름길입니다. 키보드로는 옆의 대상 목록 단추로 같은 일을 할 수 있어(docs/DEVELOPMENT.md) 아래 린트 규칙을 이 줄에서만 끕니다. -->
       <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -->
       <g
         v-for="target in targets"

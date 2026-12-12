@@ -37,4 +37,4 @@ Beyond the Quasar는 로그인·서버·사용자 데이터가 없는 공개 데
 ## 의존성
 
 - Dependabot PR은 그대로 병합하지 않고 변경 내역을 확인한 뒤 같은 변경을 ryushin01 커밋으로 다시 만들어 병합합니다.
-- 버전 고정은 `package.json`의 `overrides`와 [개발 가이드](docs/development.md#의존성-갱신-dependabot)에 이유와 함께 있습니다.
+- 버전 고정은 `package.json`의 `overrides`와 [개발 가이드](docs/DEVELOPMENT.md#의존성-갱신-dependabot)에 이유와 함께 있습니다.

@@ -46,7 +46,7 @@
 
 ### 뒤로 가기를 눌렀는데 스크롤이 맨 위로 감
 
-- `App.vue`의 import 순서가 바뀌었는지 봅니다. `./providers/router`가 `@/shared/motion`보다 먼저 와야 합니다([개발 가이드](development.md#코드-주석)). E2E `flows.spec.ts`의 "뒤로 가면 이전 스크롤 위치로 돌아온다"가 이 문제를 잡습니다.
+- `App.vue`의 import 순서가 바뀌었는지 봅니다. `./providers/router`가 `@/shared/motion`보다 먼저 와야 합니다([개발 가이드](DEVELOPMENT.md#코드-주석)). E2E `flows.spec.ts`의 "뒤로 가면 이전 스크롤 위치로 돌아온다"가 이 문제를 잡습니다.
 
 ### 새 외부 주소가 CSP에 막힘
 

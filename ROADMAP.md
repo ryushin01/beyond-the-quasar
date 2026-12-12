@@ -24,7 +24,7 @@
 
 문서에 적어 둔 한계 중 아직 하지 않은 것입니다. 일정은 정하지 않았습니다.
 
-- Vite 8·TypeScript 7 올리기: Histoire 1.0 베타가 Vite 7만 지원하고 vue-tsc·typescript-eslint가 TypeScript 7을 아직 지원하지 않아 머뭅니다([개발 가이드](docs/development.md#의존성-갱신-dependabot)).
+- Vite 8·TypeScript 7 올리기: Histoire 1.0 베타가 Vite 7만 지원하고 vue-tsc·typescript-eslint가 TypeScript 7을 아직 지원하지 않아 머뭅니다([개발 가이드](docs/DEVELOPMENT.md#의존성-갱신-dependabot)).
 - 3D 장면 조각 줄이기: three.js 조각이 gzip 약 136 kB로 전체 JS의 4분의 1입니다(번들 예산은 1.6.0에서 600 kB로 올림).
 
 ## 하지 않는 것
