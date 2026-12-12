@@ -23,7 +23,7 @@ updates:
       # histoire 1.0 베타는 올릴 때마다 시각 회귀(스토리 스냅샷)가 깨져 정식 출시 전까지 받지 않습니다. 정식이 나오면 이 두 줄을 지웁니다.
       - dependency-name: histoire
       - dependency-name: '@histoire/plugin-vue'
-      # Histoire 1.0 베타가 Vite 7만 지원해 Vite를 7에 고정했습니다(docs/development.md의 'Vite 버전', package.json의 overrides).
+      # Histoire 1.0 베타가 Vite 7만 지원해 Vite를 7에 고정했습니다(docs/DEVELOPMENT.md의 'Vite 버전', package.json의 overrides).
       # 같은 이유로 Vite 8이 필요한 @quasar/vite-plugin 2, Cypress 16(컴포넌트 테스트)도 받지 않습니다.
       - dependency-name: vite
         update-types: ['version-update:semver-major']

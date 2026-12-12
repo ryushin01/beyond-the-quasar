@@ -1,6 +1,6 @@
 # Beyond the Quasar — 에이전트 작업 안내
 
-이 저장소의 규칙입니다. 자세한 내용은 `README.md`, `docs/development.md`, `CHANGELOG.md`에 있고, 구조·연동·배포·운영은 `docs/ARCHITECTURE.md`, `docs/INTEGRATION.md`, `docs/DEPLOYMENT.md`, `docs/RUNBOOK.md`, `docs/DESIGN_SYSTEM.md`, `docs/adr/`, `SECURITY.md`, `ROADMAP.md`에 있습니다.
+이 저장소의 규칙입니다. 자세한 내용은 `README.md`, `docs/DEVELOPMENT.md`, `CHANGELOG.md`에 있고, 구조·연동·배포·운영은 `docs/ARCHITECTURE.md`, `docs/INTEGRATION.md`, `docs/DEPLOYMENT.md`, `docs/RUNBOOK.md`, `docs/DESIGN_SYSTEM.md`, `docs/adr/`, `SECURITY.md`, `ROADMAP.md`에 있습니다.
 
 ## 1. 프로젝트 개요
 
@@ -46,7 +46,7 @@
 ## 5. 코드 스타일
 
 - 모션: GSAP 코드는 `gsap.context` 안에 두고 언마운트 때 되돌립니다(`useGsapContext`). `useMotionPreference().enabled`가 거짓이면 연출을 만들지 않고, 기본 CSS는 연출 없이도 완성된 화면이어야 합니다. 이징은 `shared/motion`의 `EASE`, CSS는 `--ease-out`. 매 프레임 그리는 캔버스는 `useVisibleFrameLoop`, WebGL은 context lost/restored를 처리합니다.
-- 주석: 소스에 설명 주석을 둡니다(1.5.7). 새 주석은 의미 있는 줄에만 달고(뻔한 줄 생략), 데이터·생성 파일은 맨 위 설명만 둡니다. 기존 주석은 그대로 둡니다. 템플릿의 HTML 주석은 루트 요소 안쪽에 두고, 셰이더(GLSL) 문자열 안에는 설명을 쓰지 않습니다(번들·글꼴에 실림, TypeScript 주석으로). `App.vue`는 `./providers/router`를 `@/shared/motion`보다 먼저 가져옵니다(순서가 바뀌면 뒤로 가기 스크롤 복원이 깨짐). 자세히는 `docs/development.md`의 '코드 주석'.
+- 주석: 소스에 설명 주석을 둡니다(1.5.7). 새 주석은 의미 있는 줄에만 달고(뻔한 줄 생략), 데이터·생성 파일은 맨 위 설명만 둡니다. 기존 주석은 그대로 둡니다. 템플릿의 HTML 주석은 루트 요소 안쪽에 두고, 셰이더(GLSL) 문자열 안에는 설명을 쓰지 않습니다(번들·글꼴에 실림, TypeScript 주석으로). `App.vue`는 `./providers/router`를 `@/shared/motion`보다 먼저 가져옵니다(순서가 바뀌면 뒤로 가기 스크롤 복원이 깨짐). 자세히는 `docs/DEVELOPMENT.md`의 '코드 주석'.
 - Vue 3.5 문법을 씁니다: `useTemplateRef`, 반응형 props 구조 분해(감시할 때는 `() => prop`), `onWatcherCleanup`, `useId`. 이벤트·타이머는 VueUse(`useEventListener`·`useIntervalFn`·`useTimeoutFn`)로 달아 정리를 맡깁니다. 화면 전체 셰이더는 `shared/motion`의 `useShaderStage`를 씁니다.
 - i18n: 템플릿에서 `$t`·`i18n-t`를 쓰지 않고 `useI18n()`의 `t`를 씁니다. 새 Quasar 컴포넌트를 쓰면 `src/app/styles/quasar.sass`에 그 `.sass`를 더하고, 글꼴은 `src/app/styles/fonts.css`에 넣습니다.
 - `localStorage`는 `readStorage`·`readStorageList`로 읽고, 저장 형식을 바꾸면 검사 함수도 함께 바꿉니다. 주소 상태는 허용 목록으로 걸러 `router.replace`로 씁니다.

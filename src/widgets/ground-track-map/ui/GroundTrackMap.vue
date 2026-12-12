@@ -242,7 +242,7 @@ watch(() => [satellites, observer.siteId], draw)
 
 <template>
   <div class="map">
-    <!-- 지도에서 위성을 누르는 것은 마우스용 지름길입니다. 키보드로는 옆의 위성 목록에서 같은 일을 할 수 있어(docs/development.md) 아래 린트 규칙을 이 줄에서만 끕니다. -->
+    <!-- 지도에서 위성을 누르는 것은 마우스용 지름길입니다. 키보드로는 옆의 위성 목록에서 같은 일을 할 수 있어(docs/DEVELOPMENT.md) 아래 린트 규칙을 이 줄에서만 끕니다. -->
     <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/mouse-events-have-key-events, vuejs-accessibility/no-static-element-interactions -->
     <canvas
       ref="canvas"

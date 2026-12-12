@@ -21,11 +21,11 @@
 
 ## 4. 선택 이유
 
-- CelesTrak 이용 규칙(같은 데이터 반복 요청 제한)을 지키면서 백엔드 없이 배포할 수 있습니다([개발 가이드](../development.md#궤도-데이터)).
+- CelesTrak 이용 규칙(같은 데이터 반복 요청 제한)을 지키면서 백엔드 없이 배포할 수 있습니다([개발 가이드](../DEVELOPMENT.md#궤도-데이터)).
 - 스냅샷이 저장소에 있어 `.env` 없이·오프라인에서도 모든 화면이 뜹니다.
 - NASA/JPL 소행성 API는 브라우저에서 부를 수 없어(CORS 없음) 스냅샷이 유일한 방법입니다.
 
 ## 5. 트레이드오프
 
 - TLE는 시간이 지나면 오차가 커지므로 매주 갱신하고, 기원이 45일 넘은 항목은 받을 때 제외합니다. 갱신이 실패하면 화면은 오래된 궤도로 계속 그리므로 실패 알림 이슈를 엽니다.
-- Histoire 1.0 베타가 Vite 7만 지원해 Vite·Cypress·TypeScript 버전이 고정됩니다([개발 가이드](../development.md#의존성-갱신-dependabot)).
+- Histoire 1.0 베타가 Vite 7만 지원해 Vite·Cypress·TypeScript 버전이 고정됩니다([개발 가이드](../DEVELOPMENT.md#의존성-갱신-dependabot)).
