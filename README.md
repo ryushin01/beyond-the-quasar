@@ -1,7 +1,7 @@
 # 🔵 Beyond the Quasar
 
 [![CI](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.11.0-1a3fe0)
+![version](https://img.shields.io/badge/version-1.12.0-1a3fe0)
 ![Histoire](https://img.shields.io/badge/Histoire-1.0_beta-34D399)
 
 군사·항법·기상·통신 위성을 추적하고 오늘 밤의 하늘을 관측하는 위성 관제·천체 관측 웹 앱입니다.
@@ -179,6 +179,7 @@ src/
 | 문서                                           | 내용                                                   |
 | ---------------------------------------------- | ------------------------------------------------------ |
 | [개발 가이드](docs/DEVELOPMENT.md)             | 데이터 갱신, 모션 규칙, 코드 주석, 접근성 점검, 테스트 |
+| [3D 모델 교체](docs/3D_MODELS.md)              | 3D 보기의 지구·위성을 glTF로 바꾸는 법                 |
 | [시퀀스 다이어그램](docs/sequence-diagrams.md) | 스냅샷 갱신, 실시간 위치, 명령 전송, 우주 기상 대체 등 |
 | [아키텍처](docs/ARCHITECTURE.md)               | 구성, 계층, 데이터와 상태, 결정 기록(ADR)              |
 | [디자인 시스템](docs/DESIGN_SYSTEM.md)         | 색·글꼴·모션 토큰, 공용 컴포넌트                       |
