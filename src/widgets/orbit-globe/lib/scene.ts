@@ -1,5 +1,8 @@
 // three.js: WebGL로 3D 장면을 그리는 라이브러리입니다. 필요한 것만 이름으로 가져와 번들에 쓰는 부분만 담깁니다.
 import {
+  // 빛(glTF 모델이 있을 때만 씀): 고른 바탕빛 / 한 방향 빛
+  AmbientLight,
+  DirectionalLight,
   // 꼭짓점 좌표를 담는 도형 데이터
   BufferGeometry,
   Float32BufferAttribute,
@@ -21,11 +24,14 @@ import {
   // 3차원 벡터 / 렌더러
   Vector3,
   WebGLRenderer,
+  type Object3D,
 } from 'three'
 // OrbitControls: 마우스·터치로 카메라를 돌리고 확대하는 조작
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 
 import type { ScenePoint } from '@/entities/satellite'
+
+import { disposeModel, loadModel } from './models'
 
 // 지구본에 그릴 궤도 하나
 export interface GlobeOrbit {
@@ -157,8 +163,14 @@ function buildScene(renderer: WebGLRenderer, canvas: HTMLCanvasElement, colors: 
   let running = true
   // 예약한 프레임 번호(0이면 예약 없음)
   let pending = 0
-  // 위성 번호 → 표시(Mesh)
-  const markers = new Map<number, Mesh>()
+  // 위성 번호 → 표시(기본은 Mesh, 위성 모델이 있으면 그 복제본)
+  const markers = new Map<number, Object3D>()
+  // 마지막으로 받은 궤도·위치. 위성 모델이 늦게 도착하면 이것으로 표시를 다시 만듭니다.
+  let lastOrbits: GlobeOrbit[] = []
+  let lastPositions = new Map<number, ScenePoint | null>()
+  // 읽어 온 glTF 모델(없으면 기본 표현). 위성 모델은 표시마다 복제해 도형·재질을 함께 씁니다.
+  const models: { earth?: Object3D; satellite?: Object3D; military?: Object3D } = {}
+  let lit = false
 
   // 궤도선과 표시를 모두 치웁니다.
   function clearOrbits(): void {
@@ -192,35 +204,88 @@ function buildScene(renderer: WebGLRenderer, canvas: HTMLCanvasElement, colors: 
   canvas.addEventListener('webglcontextrestored', requestRender)
   requestRender()
 
+  function buildOrbits(orbits: GlobeOrbit[]): void {
+    clearOrbits()
+    for (const orbit of orbits) {
+      // 점이 둘 이상이어야 선이 됩니다.
+      if (orbit.path.length > 1) {
+        const geometry = new BufferGeometry().setFromPoints(orbit.path.map(([x, y, z]) => new Vector3(x, y, z)))
+        orbitGroup.add(new Line(geometry, orbit.military ? militaryOrbitMaterial : orbitMaterial))
+      }
+      // 모델이 있으면 복제(도형·재질은 원본과 함께 씀), 없으면 공용 도형과 재질로 기본 표시를 만듭니다.
+      const model = orbit.military ? models.military : models.satellite
+      const marker =
+        model?.clone() ??
+        new Mesh(orbit.military ? militaryGeometry : markerGeometry, orbit.military ? militaryMarkerMaterial : markerMaterial)
+      // 위치를 받기 전에는 숨겨 둡니다.
+      marker.visible = false
+      markers.set(orbit.id, marker)
+      orbitGroup.add(marker)
+    }
+  }
+
+  function placeMarkers(positions: Map<number, ScenePoint | null>): void {
+    for (const [id, marker] of markers) {
+      const position = positions.get(id)
+      marker.visible = Boolean(position)
+      // ...position: [x, y, z] 배열을 인자 셋으로 펼쳐 넘깁니다.
+      if (position) marker.position.set(...position)
+    }
+  }
+
+  // glTF 모델은 빛을 받는 재질이라, 처음 하나가 도착했을 때 빛을 켭니다(기본 표현은 빛 계산 없는 재질이라 영향 없음).
+  function addLights(): void {
+    if (lit) return
+    lit = true
+    const sun = new DirectionalLight(0xffffff, 2.5)
+    sun.position.set(5, 3, 5)
+    scene.add(new AmbientLight(0xffffff, 0.6), sun)
+  }
+
+  // 모델을 늦게 받아 붙입니다. 장면을 먼저 기본 표현으로 보여 주고, 도착하면 바꿉니다. 그 사이 장면을 닫았으면 바로 버립니다.
+  function attach(model: Object3D | null, apply: (model: Object3D) => void): void {
+    if (!model) return
+    if (!running) return disposeModel(model)
+    addLights()
+    apply(model)
+    requestRender()
+  }
+  void loadModel('earth', 1).then((model) =>
+    attach(model, (earthModel) => {
+      models.earth = earthModel
+      // 경위선 지구를 빼고 모델을 넣습니다. earth 묶음째 돌리므로 자전은 그대로 적용됩니다.
+      earth.remove(occluder, grid)
+      earth.add(earthModel)
+    }),
+  )
+  // 위성 표시는 기본 표시와 같은 크기(구 0.06, 마름모 0.1)에 맞춥니다.
+  const rebuildMarkers = () => {
+    buildOrbits(lastOrbits)
+    placeMarkers(lastPositions)
+  }
+  void loadModel('satellite', 0.06).then((model) =>
+    attach(model, (satellite) => {
+      models.satellite = satellite
+      rebuildMarkers()
+    }),
+  )
+  void loadModel('satellite-military', 0.1).then((model) =>
+    attach(model, (military) => {
+      models.military = military
+      rebuildMarkers()
+    }),
+  )
+
   return {
     setOrbits(orbits) {
       requestRender()
-      clearOrbits()
-      for (const orbit of orbits) {
-        // 점이 둘 이상이어야 선이 됩니다.
-        if (orbit.path.length > 1) {
-          const geometry = new BufferGeometry().setFromPoints(orbit.path.map(([x, y, z]) => new Vector3(x, y, z)))
-          orbitGroup.add(new Line(geometry, orbit.military ? militaryOrbitMaterial : orbitMaterial))
-        }
-        // 표시는 공용 도형과 재질을 쓰므로 만들고 지우는 비용이 작습니다. 위치는 setPositions가 옮깁니다.
-        const marker = new Mesh(
-          orbit.military ? militaryGeometry : markerGeometry,
-          orbit.military ? militaryMarkerMaterial : markerMaterial,
-        )
-        // 위치를 받기 전에는 숨겨 둡니다.
-        marker.visible = false
-        markers.set(orbit.id, marker)
-        orbitGroup.add(marker)
-      }
+      lastOrbits = orbits
+      buildOrbits(orbits)
     },
     setPositions(positions) {
       requestRender()
-      for (const [id, marker] of markers) {
-        const position = positions.get(id)
-        marker.visible = Boolean(position)
-        // ...position: [x, y, z] 배열을 인자 셋으로 펼쳐 넘깁니다.
-        if (position) marker.position.set(...position)
-      }
+      lastPositions = positions
+      placeMarkers(positions)
     },
     setColors(next) {
       requestRender()
@@ -280,6 +345,8 @@ function buildScene(renderer: WebGLRenderer, canvas: HTMLCanvasElement, colors: 
       militaryGeometry.dispose()
       for (const material of [occluderMaterial, gridMaterial, orbitMaterial, militaryOrbitMaterial, markerMaterial, militaryMarkerMaterial])
         material.dispose()
+      // 모델의 복제본은 원본과 도형·재질을 함께 쓰므로 원본만 치우면 됩니다.
+      for (const model of Object.values(models)) disposeModel(model)
       renderer.dispose()
       // dispose()만으로는 브라우저가 WebGL 문맥을 쥐고 있으므로 바로 돌려줍니다(보기를 여닫을 때마다 쌓이지 않게).
       renderer.forceContextLoss()
