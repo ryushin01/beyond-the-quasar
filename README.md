@@ -1,4 +1,4 @@
-# 🔵 Beyond the Quasar
+# Beyond the Quasar
 
 [![CI](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/beyond-the-quasar/actions/workflows/ci.yml)
 ![version](https://img.shields.io/badge/version-1.12.0-1a3fe0)
