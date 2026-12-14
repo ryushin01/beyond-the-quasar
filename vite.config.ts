@@ -1,5 +1,7 @@
 // Vite(개발 서버·빌드 도구)와 Vitest(단위 테스트) 설정입니다. 한 파일에서 둘을 함께 정합니다.
 
+import { existsSync, readFileSync } from 'node:fs'
+import path from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 
 import VueI18nPlugin from '@intlify/unplugin-vue-i18n/vite'
@@ -34,9 +36,38 @@ function satelliteJsWithoutWasm(): Plugin {
   }
 }
 
+// vite preview가 운영(Cloudflare Pages)처럼 화면 주소마다 그 화면의 HTML을 내게 합니다.
+// /earth → dist/earth/index.html, 없는 주소 → dist/404.html(404 상태).
+// 없으면 루트 index.html로 대신 내서, 궤도 스냅샷을 안 쓰는 화면에도 preload가 남아 콘솔 경고가 납니다(E2E·촬영이 이 서버를 씀).
+function previewRouteHtml(): Plugin {
+  return {
+    name: 'preview-route-html',
+    configurePreviewServer(server) {
+      const dist = path.resolve(server.config.root, server.config.build.outDir)
+      server.middlewares.use((req, res, next) => {
+        const [pathname, query = ''] = (req.url ?? '').split('?')
+        // 파일 요청(확장자 있음)은 그대로 둡니다.
+        if (!pathname || path.extname(pathname)) return next()
+        const hasSlash = pathname.endsWith('/')
+        if (existsSync(path.join(dist, pathname, 'index.html'))) {
+          // 끝 빗금이 없으면 붙여서 넘깁니다(정적 파일 처리기가 그 폴더의 index.html을 냄).
+          if (!hasSlash) req.url = `${pathname}/${query ? `?${query}` : ''}`
+          return next()
+        }
+        // 화면 폴더가 없는 주소: 404.html이 있으면(빌드가 만듦) 404 상태로 냅니다.
+        const notFound = path.join(dist, '404.html')
+        if (!existsSync(notFound)) return next()
+        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' })
+        res.end(readFileSync(notFound))
+      })
+    },
+  }
+}
+
 export default defineConfig({
   plugins: [
     satelliteJsWithoutWasm(),
+    previewRouteHtml(),
     // Vue SFC와 Quasar(쓰는 컴포넌트만 자동으로 가져옴). sassVariables: false → Quasar의 Sass 변수를 전역에 넣지 않습니다.
     vue({ template: { transformAssetUrls } }),
     quasar({ sassVariables: false }),
