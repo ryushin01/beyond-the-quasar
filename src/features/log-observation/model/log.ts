@@ -48,5 +48,22 @@ export const useObservationLog = defineStore('observation-log', () => {
   function remove(id: string): void {
     entries.value = entries.value.filter((entry) => entry.id !== id)
   }
-  return { entries, add, remove }
+  // 파일에서 읽은 기록을 합칩니다. 더한 건수를 돌려줍니다.
+  function importEntries(incoming: Omit<ObservationEntry, 'id'>[]): number {
+    // 같은 기록인지는 "초 단위 시각 + 대상 + 메모"로 봅니다(내보낸 파일에는 id와 밀리초가 없음).
+    const keyOf = (entry: Omit<ObservationEntry, 'id'>): string => `${entry.loggedAt.slice(0, 19)}|${entry.targetName}|${entry.note}`
+    const seen = new Set(entries.value.map(keyOf))
+    const fresh: ObservationEntry[] = []
+    for (const entry of incoming) {
+      const key = keyOf(entry)
+      // 이미 있는 기록과 파일 안에서 겹치는 줄은 건너뜁니다(같은 파일을 두 번 가져와도 늘지 않게).
+      if (seen.has(key)) continue
+      seen.add(key)
+      fresh.push({ ...entry, id: crypto.randomUUID() })
+    }
+    // 목록은 최근 기록이 위에 오므로 합친 뒤 시각 내림차순으로 다시 세웁니다(ISO 글자는 글자 비교가 곧 시각 비교).
+    if (fresh.length) entries.value = [...fresh, ...entries.value].sort((a, b) => b.loggedAt.localeCompare(a.loggedAt))
+    return fresh.length
+  }
+  return { entries, add, remove, importEntries }
 })

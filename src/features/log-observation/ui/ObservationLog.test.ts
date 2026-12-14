@@ -50,4 +50,42 @@ describe('ObservationLog', () => {
     expect(lines[0]).toBe('기록 시각 (UTC),대상,관측지,시상 (1~5),메모')
     expect(lines[1]).toMatch(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}Z,M42,대전,4,"맑음, 바람 약함"$/)
   })
+  // 가져올 파일을 고른 것처럼 만듭니다. jsdom의 input.files는 읽기 전용이라 속성을 직접 정의합니다.
+  async function pickFile(wrapper: ReturnType<typeof mount>, content: string): Promise<void> {
+    const input = wrapper.get<HTMLInputElement>('input[type="file"]')
+    Object.defineProperty(input.element, 'files', { value: [new File([content], 'log.csv', { type: 'text/csv' })], configurable: true })
+    await input.trigger('change')
+    await flushPromises()
+  }
+
+  it('내보낸 CSV를 다시 가져오면 같은 기록이 살아나고, 같은 파일을 또 가져와도 겹치지 않는다', async () => {
+    const log = useObservationLog()
+    log.add({ targetName: 'M42', siteId: 'daejeon', seeing: 4, note: '맑음, 바람 약함' })
+    const wrapper = mount(ObservationLog, { props: { targetName: 'M42' } })
+    await wrapper.get('button.log__export').trigger('click')
+    const content = vi.mocked(downloadText).mock.calls.at(-1)![1]
+    const original = log.entries[0]!
+
+    // 브라우저 저장소를 지운 상황: 기록이 비어 있는 채로 파일을 가져옵니다.
+    log.remove(original.id)
+    expect(log.entries).toHaveLength(0)
+    await pickFile(wrapper, content)
+
+    expect(log.entries).toHaveLength(1)
+    // 관측지 이름(대전)은 번호(daejeon)로, 시각은 초 단위까지 되돌아옵니다.
+    expect(log.entries[0]).toMatchObject({ targetName: 'M42', siteId: 'daejeon', seeing: 4, note: '맑음, 바람 약함' })
+    expect(log.entries[0]!.loggedAt.slice(0, 19)).toBe(original.loggedAt.slice(0, 19))
+    expect(wrapper.get('.log__io [role="status"]').text()).toBe('기록 1건을 더했습니다.')
+
+    await pickFile(wrapper, content)
+    expect(log.entries).toHaveLength(1)
+    expect(wrapper.get('.log__io [role="status"]').text()).toBe('새로 더할 기록이 없습니다.')
+  })
+
+  it('형식이 다른 파일은 가져오지 않고 그렇다고 알린다', async () => {
+    const wrapper = mount(ObservationLog, { props: { targetName: 'M42' } })
+    await pickFile(wrapper, '이름,나이\r\n홍길동,서른\r\n')
+    expect(useObservationLog().entries).toHaveLength(0)
+    expect(wrapper.get('.log__io [role="status"]').text()).toBe('관측 일지 CSV가 아니어서 읽지 못했습니다.')
+  })
 })

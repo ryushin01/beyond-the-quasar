@@ -5,15 +5,16 @@ import { symSharpClose } from '@quasar/extras/material-symbols-sharp'
 import { ref, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { useObserver } from '@/entities/observer'
-import { downloadText, formatUtc, toCsv } from '@/shared/lib'
+import { HERE_ID, SITES, useObserver } from '@/entities/observer'
+import { downloadText, formatUtc, parseCsv, toCsv } from '@/shared/lib'
 
-import { useObservationLog } from '../model/log'
+import { type ObservationEntry, useObservationLog } from '../model/log'
 
 // targetName: 지금 고른 관측 대상의 이름
 const { targetName } = defineProps<{ targetName: string }>()
 
-const { t } = useI18n()
+// availableLocales: 가져오기에서 관측지 이름을 한국어·영어 어느 쪽으로 내보낸 파일이든 알아보려고 씁니다.
+const { t, availableLocales } = useI18n()
 const observer = useObserver()
 const log = useObservationLog()
 
@@ -41,6 +42,51 @@ function exportCsv(): void {
   const header = [t('log.csv.time'), t('log.csv.target'), t('log.csv.site'), t('log.csv.seeing'), t('log.csv.note')]
   // 파일 이름에 오늘 날짜(YYYY-MM-DD)를 넣습니다.
   downloadText(`observation-log-${new Date().toISOString().slice(0, 10)}.csv`, toCsv([header, ...rows]), 'text/csv;charset=utf-8')
+}
+
+// 가져오기 결과 안내(눈에도 보임)
+const importStatus = ref('')
+
+// 내보낸 파일의 시각 칸 모양(formatUtc의 날짜 포함 형식): 2026-12-14 10:00:00Z
+const TIME_PATTERN = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2})Z$/
+
+// CSV의 한 줄을 기록으로 바꿉니다. 이 일지의 형식이 아니면 null(그 줄은 버림).
+function toEntry(row: string[], siteIds: Map<string, string>): Omit<ObservationEntry, 'id'> | null {
+  const [time = '', target = '', site = '', seeingText = '', memo = ''] = row
+  const matched = TIME_PATTERN.exec(time)
+  const siteId = siteIds.get(site)
+  const value = Number(seeingText)
+  // 외부 입력이므로 칸마다 검사합니다: 시각 모양, 아는 관측지, 시상 1~5의 정수, 빈 대상 금지
+  if (!matched || !siteId || !target || !Number.isInteger(value) || value < 1 || value > 5) return null
+  const loggedAt = `${matched[1]}T${matched[2]}.000Z`
+  // 모양은 맞아도 없는 날짜(13월 등)면 버립니다.
+  if (Number.isNaN(Date.parse(loggedAt))) return null
+  // 메모는 폼과 같은 200자 한도로 자릅니다(저장소가 파일 하나로 부풀지 않게).
+  return { loggedAt, targetName: target.slice(0, 200), siteId, seeing: value, note: memo.slice(0, 200) }
+}
+
+// 내보낸 CSV를 다시 읽어 기록에 합칩니다(브라우저를 바꾸거나 저장소를 지운 뒤 되살릴 때). 파일은 이 브라우저 안에서만 읽습니다.
+async function importCsv(event: Event): Promise<void> {
+  const input = event.target
+  if (!(input instanceof HTMLInputElement)) return
+  const file = input.files?.[0]
+  if (!file) return
+  // 관측지 칸은 이름으로 내보냈으므로 "이름 → 번호" 표를 모든 언어로 만들어 되찾습니다. 번호 그대로 적힌 파일도 받습니다.
+  const siteIds = new Map<string, string>()
+  for (const id of [...SITES.map((item) => item.id), HERE_ID]) {
+    siteIds.set(id, id)
+    for (const locale of availableLocales) siteIds.set(t(`sites.${id}`, {}, { locale }), id)
+  }
+  const rows = parseCsv(await file.text())
+  // 첫 줄(칸 이름)은 시각 모양이 아니라서 toEntry가 알아서 걸러 냅니다.
+  const valid = rows.map((row) => toEntry(row, siteIds)).filter((entry) => entry !== null)
+  if (!valid.length) importStatus.value = t('log.importInvalid')
+  else {
+    const added = log.importEntries(valid)
+    importStatus.value = added ? t('log.imported', { n: added }) : t('log.importNone')
+  }
+  // 같은 파일을 다시 골라도 change가 나도록 고른 값을 비웁니다.
+  input.value = ''
 }
 
 // 폼 제출: 기록을 더하고 메모칸을 비웁니다.
@@ -91,13 +137,23 @@ function save(): void {
       <p class="sr-only" role="status">{{ status }}</p>
     </q-form>
 
-    <p v-if="!log.entries.length" class="log__empty">{{ t('log.empty') }}</p>
-    <!-- 넓은 화면에서 .log는 두 칸 격자입니다. 내보내기 단추와 목록을 한 칸에 함께 두려고 div로 묶습니다. -->
-    <div v-else class="log__records">
-      <div class="log__actions">
-        <button type="button" class="log__export" @click="exportCsv">{{ t('log.exportCsv') }}</button>
+    <!-- 넓은 화면에서 .log는 두 칸 격자입니다. 가져오기·내보내기와 목록을 한 칸에 함께 두려고 div로 묶습니다. -->
+    <div class="log__records">
+      <div class="log__io">
+        <!-- 가져오기 결과. 처음부터 있는 role="status" 영역의 글자만 바꿔야 화면 낭독기가 읽습니다. -->
+        <p class="log__io-status" role="status">{{ importStatus }}</p>
+        <div class="log__actions">
+          <!-- 파일 입력은 모양을 바꾸기 어려워 숨기고(sr-only) label을 단추처럼 보이게 합니다. 키보드 초점은 입력이 받습니다. -->
+          <label class="log__export log__import">
+            {{ t('log.importCsv') }}
+            <input type="file" accept=".csv,text/csv" class="sr-only" @change="importCsv" />
+          </label>
+          <!-- 내보낼 기록이 있을 때만 보입니다. -->
+          <button v-if="log.entries.length" type="button" class="log__export" @click="exportCsv">{{ t('log.exportCsv') }}</button>
+        </div>
       </div>
-      <ol class="log__list">
+      <p v-if="!log.entries.length" class="log__empty">{{ t('log.empty') }}</p>
+      <ol v-else class="log__list">
         <li v-for="entry in log.entries" :key="entry.id" class="log__entry">
           <div>
             <strong>{{ entry.targetName }}</strong>
@@ -165,10 +221,40 @@ function save(): void {
   min-height: 2.75rem;
 }
 
-/* 내보내기 단추를 오른쪽 끝으로 */
+/* 가져오기 결과 안내(왼쪽)와 가져오기·내보내기 단추(오른쪽)를 한 줄에 */
+.log__io {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+/* 결과 안내. 비어 있을 때도 자리를 지켜 단추가 오른쪽 끝에 머뭅니다. */
+.log__io-status {
+  flex: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* 가져오기·내보내기 단추를 오른쪽 끝으로 */
 .log__actions {
   display: flex;
   justify-content: flex-end;
+  gap: 1rem;
+}
+
+/* 가져오기는 label이라 단추와 같은 높이·정렬을 직접 줍니다. */
+.log__import {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 숨긴 파일 입력에 키보드 초점이 오면 label에 초점 테두리를 보입니다(outline을 지우지 않음). */
+.log__import:focus-within {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
 }
 
 /* 밑줄 글자 모양의 내보내기 단추 */
