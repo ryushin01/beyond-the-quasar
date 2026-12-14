@@ -30,8 +30,10 @@ async function open(path, device = DESKTOP, site) {
     localStorage.setItem('btq:locale', JSON.stringify('ko'))
     if (id) localStorage.setItem('btq:site', JSON.stringify(id))
   }, site)
-  // 통신이 잠잠해질 때까지 기다린 뒤, 등장 연출이 끝나도록 2.5초 더 기다립니다.
+  // 통신이 잠잠해질 때까지 기다린 뒤, 첫 방문 로딩 화면(격자 칸이 걷히는 연출)이 DOM에서 사라질 때까지 기다립니다.
+  // 기기가 바쁘면 이 연출이 고정 대기(2.5초)보다 길어져 검은 화면이 찍혔습니다. 그 뒤 등장 연출이 끝나도록 2.5초 더 기다립니다.
   await page.goto(BASE + path, { waitUntil: 'networkidle' })
+  await page.locator('.loader').waitFor({ state: 'detached', timeout: 60_000 })
   await page.waitForTimeout(2500)
   return { page, context }
 }
