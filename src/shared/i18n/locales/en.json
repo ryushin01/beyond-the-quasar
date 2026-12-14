@@ -442,6 +442,10 @@
     "remove": "Delete entry for {name}",
     "saved": "Entry saved.",
     "exportCsv": "Export CSV",
+    "importCsv": "Import CSV",
+    "imported": "Imported {n} entries.",
+    "importNone": "No new entries to import.",
+    "importInvalid": "This file is not an observation log CSV.",
     "csv": { "time": "Logged at (UTC)", "target": "Target", "site": "Site", "seeing": "Seeing (1–5)", "note": "Note" }
   },
   "sites": {

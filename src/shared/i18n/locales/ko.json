@@ -434,6 +434,10 @@
     "remove": "{name} 기록 삭제",
     "saved": "일지를 저장했습니다.",
     "exportCsv": "CSV로 내보내기",
+    "importCsv": "CSV 불러오기",
+    "imported": "기록 {n}건을 더했습니다.",
+    "importNone": "새로 더할 기록이 없습니다.",
+    "importInvalid": "관측 일지 CSV가 아니어서 읽지 못했습니다.",
     "csv": { "time": "기록 시각 (UTC)", "target": "대상", "site": "관측지", "seeing": "시상 (1~5)", "note": "메모" }
   },
   "sites": {
