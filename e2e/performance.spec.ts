@@ -114,3 +114,16 @@ for (const { name, path, globe } of SCREENS) {
     expect.soft(result.p95FrameMs, '95번째 프레임 시간(ms)').toBeLessThan(software ? 1000 : 150)
   })
 }
+
+// 궤도 스냅샷을 쓰지 않는 화면은 HTML에서 미리 받기(preload)를 빼야 "preloaded but not used" 경고가 나지 않습니다.
+// 운영(Cloudflare Pages)처럼 미리보기 서버도 끝 빗금 없는 주소(/earth)에 그 화면의 HTML을 내야 합니다.
+test('스냅샷을 쓰지 않는 화면의 HTML에는 궤도 스냅샷 preload가 없다', async ({ request }) => {
+  for (const path of ['/earth', '/event', '/galaxy', '/nope']) {
+    const html = await (await request.get(path)).text()
+    expect(html, path).not.toContain('tle-snapshot.json')
+  }
+  // 없는 주소는 운영처럼 404 상태로 냅니다.
+  expect((await request.get('/nope')).status()).toBe(404)
+  // 스냅샷을 쓰는 화면은 그대로 미리 받습니다.
+  expect(await (await request.get('/control')).text()).toContain('tle-snapshot.json')
+})
