@@ -180,8 +180,8 @@ src/
 | ---------------------------------------------- | ------------------------------------------------------ |
 | [개발 가이드](docs/DEVELOPMENT.md)             | 데이터 갱신, 모션 규칙, 코드 주석, 접근성 점검, 테스트 |
 | [3D 모델 교체](docs/3D_MODELS.md)              | 3D 보기의 지구·위성을 glTF로 바꾸는 법                 |
-| [시퀀스 다이어그램](docs/sequence-diagrams.md) | 스냅샷 갱신, 실시간 위치, 명령 전송, 우주 기상 대체 등 |
 | [아키텍처](docs/ARCHITECTURE.md)               | 구성, 계층, 데이터와 상태, 결정 기록(ADR)              |
+| [시퀀스 다이어그램](docs/sequence-diagrams.md) | 스냅샷 갱신, 실시간 위치, 명령 전송, 우주 기상 대체 등 |
 | [디자인 시스템](docs/DESIGN_SYSTEM.md)         | 색·글꼴·모션 토큰, 공용 컴포넌트                       |
 | [외부 연동](docs/INTEGRATION.md)               | CelesTrak·NASA/JPL 스냅샷, NOAA 우주 기상, Sentry      |
 | [배포](docs/DEPLOYMENT.md)                     | 환경, 배포 전 점검, 되돌리기                           |
