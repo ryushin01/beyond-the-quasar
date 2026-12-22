@@ -1,5 +1,13 @@
 # 버전 기록
 
+## 1.13.2 (2026-12-23)
+
+같은 메이저 안의 의존성을 갱신했습니다. 화면 동작은 그대로입니다.
+
+- 의존성: Dependabot 갱신(#93)을 같은 내용으로 반영 — `@sentry/browser` ^11.17.0 → ^11.28.0, `@tanstack/vue-query` ^5.108.4 → ^5.108.8, `lenis` ^1.3.28 → ^1.3.31, `pinia` ^4.1.0 → ^4.1.1, `vue-i18n` ^11.4.25 → ^11.5.2, `vue-router` ^5.6.1 → ^5.7.5, `@fontsource-variable/roboto-mono`·`@fontsource/commit-mono`·`@fontsource/hanken-grotesk`·`@fontsource/nanum-gothic-coding` ^5.3.0 → ^5.3.1, `@lhci/cli` ^0.16.1 → ^0.18.0, `@playwright/test` ^1.65.2 → ^1.66.1, `@types/node` ^26.6.11 → ^26.6.12, `@typescript-eslint/parser` ^8.74.0 → ^8.76.0, `eslint` ^10.16.0 → ^10.17.0, `eslint-config-prettier` ^10.1.9 → ^10.2.0, `jsdom` ^31.0.1 → ^31.3.0, `lint-staged` ^17.6.3 → ^17.7.0, `oxlint` ^1.95.0 → ^1.98.0, `prettier` ^3.10.2 → ^3.10.3, `sass-embedded` ^1.108.2 → ^1.109.0, `vue-tsc` ^3.3.14 → ^3.4.3
+- 함께 맞춘 것: CI 시각 회귀 컨테이너 이미지를 `playwright:v1.66.1-noble`로(Playwright 버전과 같아야 함). 하늘 그리기 지문 테스트가 컴포넌트를 문서에 붙여 마운트하도록 고침(jsdom 31.3부터 `setPointerCapture`가 표준대로 문서 밖 요소에서 `InvalidStateError`를 던짐)
+- 고정은 그대로: Vite 7.3, `@quasar/vite-plugin` 1.x, Cypress 15, TypeScript 6, three 0.187.0
+
 ## 1.13.1 (2026-12-22)
 
 주간 스냅샷 갱신이 2주째 실패하던 것을 고쳤습니다.
