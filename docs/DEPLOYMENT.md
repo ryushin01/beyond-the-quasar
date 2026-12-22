@@ -12,7 +12,7 @@
 
 - 설치는 `bun install --frozen-lockfile`, 결과 폴더는 `dist`입니다.
 - 환경 변수는 `VITE_SENTRY_DSN`(선택, 공개돼도 되는 값), `VITE_HISTOIRE_URL`(선택), 빌드용 `HISTOIRE_BASE`뿐입니다. 비밀값은 없습니다.
-- 주간 스냅샷 커밋(`refresh-tle.yml`, 월요일)도 `main`에 올라가 같은 경로로 배포됩니다([INTEGRATION.md](INTEGRATION.md)).
+- 주간 스냅샷(`refresh-tle.yml`, 월요일)은 `main`이 아니라 `data/snapshots` 브랜치에 올라가고, 배포 워크플로가 빌드 전에 그 브랜치의 스냅샷 네 파일을 덮어씁니다(1.13.1. `main`은 필수 검사 규칙으로 직접 푸시가 막혀 있음)([INTEGRATION.md](INTEGRATION.md)).
 - 2026-12-06 Vercel(Hobby) 팀이 무료 사용량 초과로 멈춰 Cloudflare Pages로 옮겼습니다. 응답 헤더는 `public/_headers`, 시크릿은 `CLOUDFLARE_API_TOKEN`(Pages 편집 권한만)·`CLOUDFLARE_ACCOUNT_ID`입니다. 시크릿이 없거나 Actions가 막히면 이 Mac에서 `bun run build:site && bunx wrangler pages deploy dist --project-name beyond-the-quasar-ryushin01 --branch main`으로 올립니다.
 
 ## 배포 전 점검
@@ -32,4 +32,4 @@
 
 1. Cloudflare 대시보드(Workers & Pages → `beyond-the-quasar-ryushin01` → Deployments)에서 직전 정상 배포를 Rollback으로 되돌립니다.
 2. 코드로 되돌릴 때는 문제 커밋을 `git revert`한 PR을 만들어 병합합니다. 새 병합이 새 배포를 만듭니다.
-3. 스냅샷 갱신 커밋이 문제라면 `public/data/`의 세 파일을 직전 커밋으로 되돌립니다.
+3. 스냅샷 갱신이 문제라면 `data/snapshots` 브랜치를 지우고(`git push origin --delete data/snapshots`) Deploy 워크플로를 다시 돌립니다. 그러면 `main`의 스냅샷으로 빌드합니다.

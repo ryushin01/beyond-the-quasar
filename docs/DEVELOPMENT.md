@@ -4,7 +4,7 @@
 
 앱은 `public/data/tle-snapshot.json`만 읽고 궤도 때문에 실행 중에 외부로 요청하지 않습니다. CelesTrak 이용 규칙(같은 데이터 반복 요청 제한)을 지키고, 백엔드 없이 배포할 수 있게 하려는 선택입니다.
 
-- 갱신: 매주 월요일 `.github/workflows/refresh-tle.yml`이 자동으로 받아 커밋합니다(Actions에서 수동 실행도 가능). 로컬에서는 `bun run data:tle`. `scripts/fetch-tle.mjs`의 `FAMILIES`가 받을 위성과 분류를 정합니다.
+- 갱신: 매주 월요일 `.github/workflows/refresh-tle.yml`이 자동으로 받아 스냅샷 전용 브랜치 `data/snapshots`에 올리고 배포가 그 자료로 빌드합니다(1.13.1, `main`의 파일은 손으로 갱신할 때만 바뀜. Actions에서 수동 실행도 가능). 로컬에서는 `bun run data:tle`. `scripts/fetch-tle.mjs`의 `FAMILIES`가 받을 위성과 분류를 정합니다.
 - TLE는 시간이 지나면 오차가 커집니다. 원격 측정의 **TLE 기원**이 오래되면 다시 받습니다. 받을 때 기원이 45일 넘은 항목은 제외합니다.
 - 분류(`category`)와 임무(`mission`)는 위성 계열을 기준으로 직접 붙인 값이고, 운영 주체·발사일·원지점 등은 SATCAT 값입니다.
 - 정찰 임무는 "공개 자료 기준"으로 표시합니다. 비공개 위성의 궤도 추정치는 쓰지 않습니다.

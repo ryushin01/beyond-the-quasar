@@ -56,7 +56,7 @@
 
 ## 6. Git·PR
 
-- 흐름: GitHub Flow. `main`에 직접 커밋·푸시하지 않고(주간 스냅샷 갱신 워크플로 `refresh-tle.yml`의 커밋 `궤도·소행성·우주 기상 스냅샷 갱신`만 예외), 최신 `main`에서 브랜치를 만들어 PR로만 병합합니다. PR은 목적 하나로 작게 만들고 본문에 무엇·왜·검사 결과를 적습니다.
+- 흐름: GitHub Flow. `main`에 직접 커밋·푸시하지 않고(주간 스냅샷 갱신 워크플로 `refresh-tle.yml`도 1.13.1부터 `main`이 아니라 스냅샷 전용 브랜치 `data/snapshots`에 올림), 최신 `main`에서 브랜치를 만들어 PR로만 병합합니다. PR은 목적 하나로 작게 만들고 본문에 무엇·왜·검사 결과를 적습니다.
 - 브랜치 이름: `feat/…`, `fix/…`, `refactor/…`, `docs/…`, `test/…`, `chore/…`, `release/…`(예: `release/1.0.0`)
 - 커밋 메시지: Conventional Commits `<타입>: <한국어 요약>`, 타입은 `feat`, `fix`, `refactor`, `perf`, `docs`, `test`, `style`, `chore`, `ci`, `build`. 버전을 올린 커밋은 끝에 `(x.y.z)`를 붙입니다. 호환이 깨지면 본문에 `BREAKING CHANGE:`를 적습니다.
   - 실제 예) `feat: 강조색을 코발트 #1a3fe0 한 가지로 (1.2.0)`, `fix: 공유 미리보기 이미지의 옛 로고를 쿼사르 사진으로 (1.0.1)`

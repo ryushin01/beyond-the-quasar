@@ -29,7 +29,7 @@ sequenceDiagram
     alt 바뀐 내용 없음
         스케줄-->>스케줄: 종료
     else 바뀜
-        스케줄->>저장소: "궤도·소행성·우주 기상 스냅샷 갱신" 커밋, push
+        스케줄->>저장소: "궤도·소행성·우주 기상 스냅샷 갱신" 커밋을 data/snapshots 브랜치에 push
         스케줄->>배포: 배포 워크플로 직접 호출
         배포->>배포: bun run build:site → wrangler pages deploy
     end
