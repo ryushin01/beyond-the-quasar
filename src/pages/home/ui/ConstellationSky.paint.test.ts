@@ -38,7 +38,11 @@ describe('ConstellationSky 그리기', () => {
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context as never)
     setCanvasSize(1280, 720)
 
-    const wrapper = mount(ConstellationSky, { global: { plugins: [createPinia()], stubs: { RouterLink: RouterLinkStub } } })
+    // 문서에 붙여 마운트합니다. jsdom 31.3부터 setPointerCapture가 표준대로 문서 밖 요소에서 InvalidStateError를 던집니다.
+    const wrapper = mount(ConstellationSky, {
+      attachTo: document.body,
+      global: { plugins: [createPinia()], stubs: { RouterLink: RouterLinkStub } },
+    })
     await flushPromises()
     expect(fingerprint(calls)).toMatchInlineSnapshot(`
       {
