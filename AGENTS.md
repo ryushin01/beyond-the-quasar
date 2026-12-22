@@ -51,6 +51,7 @@
 - i18n: 템플릿에서 `$t`·`i18n-t`를 쓰지 않고 `useI18n()`의 `t`를 씁니다. 새 Quasar 컴포넌트를 쓰면 `src/app/styles/quasar.sass`에 그 `.sass`를 더하고, 글꼴은 `src/app/styles/fonts.css`에 넣습니다.
 - `localStorage`는 `readStorage`·`readStorageList`로 읽고, 저장 형식을 바꾸면 검사 함수도 함께 바꿉니다. 주소 상태는 허용 목록으로 걸러 `router.replace`로 씁니다.
 - 접근성 표준은 WCAG 2.2·KWCAG 2.2, 자동 검사는 `eslint-plugin-vuejs-accessibility`(Vue 템플릿)와 axe(E2E)입니다. 다만 **2026-11-10부터 이 프로젝트는 접근성을 기준에서 뺍니다**(사용자 결정, 공통 규칙보다 우선). 참고 디자인과 부딪히는 접근성 보정은 하지 않고, 디자인과 충돌하는 axe 규칙은 끕니다(1.2.0에서 `color-contrast`를 axe·Lighthouse 데스크톱에서 끔). 기존 구현(본문 바로가기, 키보드 대안, 모션 정지, 화면 전환 뒤 `main` 초점, `html[lang]` 등)은 유지하고 남은 axe 검사는 통과시킵니다.
+- 정해 둔 예외(점검 시 고치지도 묻지도 않음): ① 명도 대비 — 강조색 #1a3fe0 등 디자인 색을 그대로 두고 axe `color-contrast`(`e2e/accessibility.spec.ts`·`e2e/offline.spec.ts`)와 Lighthouse `color-contrast`(`lighthouserc.json`)만 끔(2026-11-10·1.2.0 결정). ② 마우스용 지름길 — 지도·분포도·하늘 지도·명령 팔레트 항목을 누르는 동작은 옆 목록·입력란으로 키보드 대안이 있어 그 줄에서만 `vuejs-accessibility` 규칙을 끔(`GroundTrackMap.vue`·`OrbitScatter.vue`·`SkyDome.vue`·`CommandPaletteBody.vue`, 각 줄 위에 이유 주석). 새 화면에서 같은 예외가 필요하면 키보드 대안을 먼저 두고 이유 주석과 함께 이 목록에 더합니다.
 - TypeScript strict(`tsconfig.json`의 `"strict": true`, `noUncheckedIndexedAccess`)를 유지하고 `any`·`as` 단언·`@ts-ignore`를 피합니다. 외부 입력(주소 값, `localStorage`, 받은 스냅샷)은 허용 목록·검사 함수로 걸러 받습니다.
 - 린트·서식: oxlint + ESLint(`eslint.config.js`, 끝에 `eslint-config-prettier`) + Stylelint(`.stylelintrc.json`, `stylelint-config-standard`·`recommended-vue`, 클래스 이름은 kebab-case·BEM 허용, 상태 값에서 온 modifier는 camelCase 허용) + Prettier(`.prettierrc.json`: 세미콜론 없음, 작은따옴표, `printWidth` 140, Markdown 포함)입니다. 커밋 때 husky가 lint-staged로 바뀐 파일에만 oxlint·ESLint·Stylelint(`--fix`)와 Prettier를 돌립니다(`prepare`가 설치, CI에서는 실패해도 넘어감).
 
@@ -79,7 +80,7 @@
 
 ## 8. 보안·주의사항
 
-- 절대 금지: 비밀값을 `VITE_*`에 넣기(클라이언트 번들에 들어감), `.env*` 실제 값·유료 키 커밋, `eslint-disable`·`--no-verify`로 검사 우회, `main` 직접 푸시.
+- 절대 금지: 비밀값을 `VITE_*`에 넣기(클라이언트 번들에 들어감), `.env*` 실제 값·유료 키 커밋, `eslint-disable`·`--no-verify`로 검사 우회(5절의 정해 둔 예외만 허용), `main` 직접 푸시.
 - 먼저 묻기: 새 런타임 의존성 추가, 빌드 설정(`vite.config.ts`·`public/_headers`·CI·배포 워크플로) 변경.
 - CI·배포·릴리스 상태는 명령 결과(`gh run`, `gh release`, `curl`)로 확인한 뒤에만 말합니다.
 - 버전 고정: Histoire 1.0 beta가 Vite 7만 지원해 `vite` 7.3(`overrides`와 같은 버전, `scripts/vite-pin.test.mjs`가 확인), `@quasar/vite-plugin` 1.x, Cypress 15, `typescript` 6, `three`·`@types/three` 0.187.0에 둡니다.
