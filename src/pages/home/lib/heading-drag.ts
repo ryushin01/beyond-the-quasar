@@ -25,7 +25,7 @@ export function createHeadingDrag({ target, heading, degreesPerPixel, onTurn }: 
       if (event.button !== 0) return
       drag = { pointerId: event.pointerId, x: event.clientX, heading: heading.value }
       // 포인터 캡처: 끄는 중에 포인터가 요소 밖으로 나가도 이벤트를 계속 받습니다.
-      // ?.()는 jsdom(테스트)처럼 이 함수가 없는 환경 대비입니다.
+      // ?.()는 이 함수가 없는 환경(jsdom 31.3 이전 등) 대비입니다. jsdom 31.3부터는 표준대로 문서 밖 요소에서 오류를 던지므로 테스트는 문서에 붙여 마운트합니다.
       target.value?.setPointerCapture?.(event.pointerId)
     },
     // 움직일 때
