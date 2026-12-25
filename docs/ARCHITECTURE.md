@@ -21,7 +21,7 @@
 `src/app → pages → widgets → features → entities → shared` 순서로, 위 층은 아래 층만 가져옵니다(Steiger는 쓰지 않음).
 
 - `pages`: catalog, control, earth, event, galaxy, home, not-found, observatory
-- `widgets`: 지상 궤적 지도, 3D 궤도, 하늘 지도, 임무 패널, 우주 위협, 머리글·바닥글 등 화면 조각 25개
+- `widgets`: 지상 궤적 지도, 3D 궤도, 하늘 지도, 임무 패널, 우주 위협, 머리글·바닥글 등 화면 조각 27개
 - `features`: 위성 필터, 검색 팔레트, 명령 전송, 통과 일정 내보내기, 관측 일지, 관측지 변경, 임무 시계 배속, 관심 위성, 링크 복사, 환경 설정, Histoire 바로가기
 - `entities`: satellite, asteroid, space-weather, commit, observer, sky, clock — 도메인 모델과 계산(`lib`)
 - `shared`: `api`(ofetch 기반 `http`), `config`, `i18n`(vue-i18n), `lib`(서식·저장소·눈금·달력 파일·시간 상수), `motion`(GSAP·Lenis 규칙, 보일 때만 도는 그리기 루프 `useVisibleFrameLoop`, WebGL 무대 `useShaderStage`), `ui`(DataRow, PanelFrame, ScrambleText, ToggleChip)

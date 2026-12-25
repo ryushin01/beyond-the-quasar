@@ -76,7 +76,7 @@
 - 화면을 더하면 `scripts/route-html.mjs`의 `PAGES`에 넣습니다(화면마다 `dist/<화면>/index.html`이 생겨 Pages가 그대로 냅니다). 외부 주소를 더하면 `public/_headers`의 CSP에도 넣습니다(E2E `security.spec.ts`가 확인).
 - 데모 모드 없음: 로그인·서버가 없는 공개 데이터 앱이라 운영 주소가 곧 데모입니다.
 - 릴리스: 태그·GitHub 릴리스 `vX.Y.Z`(제목도 같음), 대상은 병합 커밋 전체 SHA, 본문은 CHANGELOG의 해당 절.
-- 릴리스 뒤 백업 `bash ~/Documents/Archive/Backup/backup.sh`, 보관함 `Beyond the Quasar v1.0.0 고도화 계획.md`에 진행 기록, 소개가 바뀌면 프로필 `ryushin01/ryushin01` README 표 갱신.
+- 릴리스 뒤 백업 `bash ~/Documents/Archive/Backup/backup.sh`, 보관함 `01_Projects/beyond-the-quasar/Beyond the Quasar v1.0.0 고도화 계획.md`에 진행 기록, 소개가 바뀌면 프로필 `ryushin01/ryushin01` README 표 갱신.
 
 ## 8. 보안·주의사항
 

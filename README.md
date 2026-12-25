@@ -128,32 +128,35 @@ bun install
 bun run dev    # http://localhost:5173
 ```
 
-`.env` 없이 바로 동작합니다. 궤도(TLE)·소행성 접근·우주 기상 모두 저장소의 스냅샷(`public/data/`)이 있고 글꼴도 저장소·패키지에 들어 있어, 인터넷이 끊겨도 모든 화면이 내용과 함께 뜹니다. 운영 주소는 서비스 워커(`public/sw.js`)가 화면을 저장해 두어, 한 번 방문한 뒤에는 서버에 닿지 않아도 열립니다(홈 화면에 추가해 앱처럼 열어도 같음). 실행 중 외부로 나가는 요청은 우주 기상(NOAA)과 Sentry(`VITE_SENTRY_DSN`이 있을 때만) 둘뿐이고, NOAA에 닿지 못하면(오프라인·차단·8초 시간 초과) 스냅샷으로 대신 보여 주며 "오프라인 데이터로 표시 중"이라고 알립니다. 소행성 스냅샷의 접근이 모두 지난 뒤에 열어도(주간 갱신이 오래 멈춘 경우) 표를 비우지 않고 가장 최근의 지난 접근을 "지난 접근"이라고 알리며 보여 줍니다.
+`.env` 없이 바로 동작합니다. 궤도(TLE)·소행성 접근·우주 기상·커밋 기록의 스냅샷(`public/data/`)과 글꼴이 저장소·패키지에 들어 있어, 인터넷이 끊겨도 모든 화면이 내용과 함께 뜹니다.
+
+- 실행 중 외부 요청은 우주 기상(NOAA)과 Sentry(`VITE_SENTRY_DSN`이 있을 때만)뿐이고, NOAA에 닿지 못하면 스냅샷으로 대신 보여 줍니다([외부 연동](docs/INTEGRATION.md)).
+- 운영 주소는 서비스 워커(`public/sw.js`)가 화면을 저장해, 한 번 방문한 뒤에는 서버에 닿지 않아도 열립니다(홈 화면에 추가해 앱처럼 열어도 같음).
 
 ```bash
 bun run build && bun run preview   # 오프라인에서도 http://localhost:4173
 ```
 
-| 명령                                      | 설명                                                                                                                                                                                                                   |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `bun run build` / `preview`               | 타입 검사 후 프로덕션 빌드 / 빌드 결과 실행 (`:4173`)                                                                                                                                                                  |
-| `bun run build:site`                      | 프로덕션 빌드에 Histoire를 `/histoire/`로 합치기 (Cloudflare Pages 배포용)                                                                                                                                             |
-| `bun run story:dev` / `story:build`       | Histoire 개발 서버 / 빌드                                                                                                                                                                                              |
-| `bun run lint` / `typecheck`              | oxlint와 Vue 템플릿 접근성 / vue-tsc                                                                                                                                                                                   |
-| `bun run lint:css` / `format`             | Stylelint(`.css`와 `.vue`의 `<style>`) / Prettier로 서식 맞추기(`format:check`는 확인만)                                                                                                                               |
-| `bun run test`                            | 단위·컴포넌트 테스트                                                                                                                                                                                                   |
-| `bun run test:component`                  | Cypress 컴포넌트 테스트(캔버스·WebGL을 실제 브라우저에서 확인)                                                                                                                                                         |
-| `bun run test:e2e`                        | 프로덕션 빌드의 레이아웃·접근성·업무 흐름 검사 (먼저 `build` 필요, 4173이 쓰이고 있으면 `E2E_PORT=4300`처럼 빈 포트)                                                                                                   |
-| `bun run test:offline`                    | localhost 밖 요청을 모두 끊은 상태에서 모든 화면(404 포함)과 주요 상태(필터·위성 상세·통과 예측·우주 기상·소행성)가 스냅샷으로 뜨는지, NOAA 장애(503·JSON 아님·형식 바뀜·무응답) 대체와 axe 검사 (`test:e2e`에도 포함) |
-| `bun run size` / `lhci`                   | 번들 크기 예산 / Lighthouse 기준 검사 (먼저 `build` 필요)                                                                                                                                                              |
-| `bun run check`                           | CI와 같은 검사 전체(린트·타입·커버리지·빌드·번들·E2E·시각 회귀·Lighthouse·Cypress). `bun run check static build`처럼 단계만 고를 수 있음                                                                               |
-| `bun run test:coverage`                   | 단위 테스트 + v8 커버리지(로직 계층 80%, 전체 기준선)                                                                                                                                                                  |
-| `bun run test:visual:docker`              | 시각 회귀(주요 화면·Histoire 스토리)를 CI와 같은 Linux Docker 이미지에서 비교 (먼저 `build`·`story:build`, 갱신은 `-- --update-snapshots`)                                                                             |
-| `bun run data:tle`                        | CelesTrak에서 궤도 스냅샷 갱신                                                                                                                                                                                         |
-| `bun run data:commits`                    | GitHub API에서 공개 저장소의 커밋 스냅샷 갱신(`GH_TOKEN`이나 `GITHUB_TOKEN`이 있으면 씀, 주간 워크플로가 함께 받음)                                                                                                    |
-| `bun run data:neo` / `data:space-weather` | NASA/JPL 소행성 접근 / NOAA 우주 기상 스냅샷 갱신 (주간 워크플로가 함께 받음)                                                                                                                                          |
-| `bun run fonts`                           | 한글 화면 글자 파일 다시 만들기(화면 글자를 바꾼 뒤, 확인만은 `bun run fonts --check`)                                                                                                                                 |
-| `bun run screenshots`                     | README 화면과 링크 공유 미리보기(`public/og.jpg`) 다시 찍기 (먼저 `build:site` 뒤 `preview` 실행)                                                                                                                      |
+| 명령                                      | 설명                                                                                                                                                                          |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bun run build` / `preview`               | 타입 검사 후 프로덕션 빌드 / 빌드 결과 실행 (`:4173`)                                                                                                                         |
+| `bun run build:site`                      | 프로덕션 빌드에 Histoire를 `/histoire/`로 합치기 (Cloudflare Pages 배포용)                                                                                                    |
+| `bun run story:dev` / `story:build`       | Histoire 개발 서버 / 빌드                                                                                                                                                     |
+| `bun run lint` / `typecheck`              | oxlint와 Vue 템플릿 접근성 / vue-tsc                                                                                                                                          |
+| `bun run lint:css` / `format`             | Stylelint(`.css`와 `.vue`의 `<style>`) / Prettier로 서식 맞추기(`format:check`는 확인만)                                                                                      |
+| `bun run test`                            | 단위·컴포넌트 테스트                                                                                                                                                          |
+| `bun run test:component`                  | Cypress 컴포넌트 테스트(캔버스·WebGL을 실제 브라우저에서 확인)                                                                                                                |
+| `bun run test:e2e`                        | 프로덕션 빌드의 레이아웃·접근성·업무 흐름 검사 (먼저 `build` 필요, 4173이 쓰이고 있으면 `E2E_PORT=4300`처럼 빈 포트)                                                          |
+| `bun run test:offline`                    | 오프라인 E2E만: localhost 밖 요청을 모두 끊고 모든 화면(404 포함)·주요 상태·NOAA 장애 대체·axe 검사 (`test:e2e`에도 포함, 자세히는 [개발 가이드](docs/DEVELOPMENT.md#테스트)) |
+| `bun run size` / `lhci`                   | 번들 크기 예산 / Lighthouse 기준 검사 (먼저 `build` 필요)                                                                                                                     |
+| `bun run check`                           | CI와 같은 검사 전체(린트·타입·커버리지·빌드·번들·E2E·시각 회귀·Lighthouse·Cypress). `bun run check static build`처럼 단계만 고를 수 있음                                      |
+| `bun run test:coverage`                   | 단위 테스트 + v8 커버리지(로직 계층 80%, 전체 기준선)                                                                                                                         |
+| `bun run test:visual:docker`              | 시각 회귀(주요 화면·Histoire 스토리)를 CI와 같은 Linux Docker 이미지에서 비교 (먼저 `build`·`story:build`, 갱신은 `-- --update-snapshots`)                                    |
+| `bun run data:tle`                        | CelesTrak에서 궤도 스냅샷 갱신                                                                                                                                                |
+| `bun run data:commits`                    | GitHub API에서 공개 저장소의 커밋 스냅샷 갱신(`GH_TOKEN`이나 `GITHUB_TOKEN`이 있으면 씀, 주간 워크플로가 함께 받음)                                                           |
+| `bun run data:neo` / `data:space-weather` | NASA/JPL 소행성 접근 / NOAA 우주 기상 스냅샷 갱신 (주간 워크플로가 함께 받음)                                                                                                 |
+| `bun run fonts`                           | 한글 화면 글자 파일 다시 만들기(화면 글자를 바꾼 뒤, 확인만은 `bun run fonts --check`)                                                                                        |
+| `bun run screenshots`                     | README 화면과 링크 공유 미리보기(`public/og.jpg`) 다시 찍기 (먼저 `build:site` 뒤 `preview` 실행)                                                                             |
 
 ## 프로젝트 구조
 
@@ -202,7 +205,11 @@ src/
 | Hanken Grotesk                             | 「우주에서 지구를 보다」·위성 카탈로그 제목·본문 (영문 글자만 받음) | 300·400·700         |
 | Commit Mono                                | 「우주에서 지구를 보다」 아래 띠 (영문 글자만 받음)                 | 400                 |
 
-저작자·라이선스·원본은 아래 출처 표에 있습니다. 모두 같은 사이트에서 제공하고(외부 글꼴 CDN 없음), 첫 화면을 막지 않게 화면을 그린 뒤 받습니다. 에이투지체와 나눔고딕코딩은 화면에 쓰는 글자만 담은 작은 파일을 먼저 쓰고, 나머지 글자 조각은 그 글자를 쓸 때만 받습니다(`bun run fonts`로 다시 만듦, [개발 문서](docs/DEVELOPMENT.md)). 나눔고딕코딩의 화면 글자 파일은 OFL 예약 글꼴 이름(Nanum) 때문에 'BTQ Coding'으로 이름을 바꿨습니다.
+저작자·라이선스·원본은 아래 출처 표에 있습니다.
+
+- 모두 같은 사이트에서 제공하고(외부 글꼴 CDN 없음), 첫 화면을 막지 않게 화면을 그린 뒤 받습니다.
+- 에이투지체와 나눔고딕코딩은 화면에 쓰는 글자만 담은 작은 파일을 먼저 쓰고, 나머지 글자 조각은 그 글자를 쓸 때만 받습니다(`bun run fonts`로 다시 만듦, [개발 문서](docs/DEVELOPMENT.md#품질-예산)).
+- 나눔고딕코딩의 화면 글자 파일은 OFL 예약 글꼴 이름(Nanum) 때문에 'BTQ Coding'으로 이름을 바꿨습니다.
 
 ## 출처
 
