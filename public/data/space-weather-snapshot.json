@@ -1,10 +1,10 @@
 {
-  "fetchedAt": "2026-12-07T15:21:55.828Z",
+  "fetchedAt": "2026-12-25T04:35:49.736Z",
   "source": "NOAA SWPC",
   "scales": {
     "0": {
-      "DateStamp": "2026-12-07",
-      "TimeStamp": "15:20:00",
+      "DateStamp": "2026-12-25",
+      "TimeStamp": "04:33:00",
       "R": {
         "Scale": "0",
         "Text": "none",
@@ -22,12 +22,12 @@
       }
     },
     "1": {
-      "DateStamp": "2026-12-07",
-      "TimeStamp": "15:20:00",
+      "DateStamp": "2026-12-25",
+      "TimeStamp": "04:33:00",
       "R": {
         "Scale": null,
         "Text": null,
-        "MinorProb": "15",
+        "MinorProb": "5",
         "MajorProb": "1"
       },
       "S": {
@@ -41,12 +41,12 @@
       }
     },
     "2": {
-      "DateStamp": "2026-12-08",
+      "DateStamp": "2026-12-26",
       "TimeStamp": "00:00:00",
       "R": {
         "Scale": null,
         "Text": null,
-        "MinorProb": "15",
+        "MinorProb": "5",
         "MajorProb": "1"
       },
       "S": {
@@ -60,12 +60,12 @@
       }
     },
     "3": {
-      "DateStamp": "2026-12-09",
+      "DateStamp": "2026-12-27",
       "TimeStamp": "00:00:00",
       "R": {
         "Scale": null,
         "Text": null,
-        "MinorProb": "15",
+        "MinorProb": "10",
         "MajorProb": "1"
       },
       "S": {
@@ -79,8 +79,8 @@
       }
     },
     "-1": {
-      "DateStamp": "2026-12-06",
-      "TimeStamp": "15:20:00",
+      "DateStamp": "2026-12-24",
+      "TimeStamp": "04:33:00",
       "R": {
         "Scale": "0",
         "Text": "none",
@@ -93,58 +93,58 @@
         "Prob": null
       },
       "G": {
-        "Scale": "0",
-        "Text": "none"
+        "Scale": "2",
+        "Text": "moderate"
       }
     }
   },
   "kp": [
     {
-      "time_tag": "2026-12-06T15:00:00",
-      "Kp": 1.67,
-      "a_running": 6,
+      "time_tag": "2026-12-24T03:00:00",
+      "Kp": 5.67,
+      "a_running": 67,
       "station_count": 8
     },
     {
-      "time_tag": "2026-12-06T18:00:00",
-      "Kp": 1.67,
-      "a_running": 6,
+      "time_tag": "2026-12-24T06:00:00",
+      "Kp": 4.67,
+      "a_running": 39,
       "station_count": 8
     },
     {
-      "time_tag": "2026-12-06T21:00:00",
-      "Kp": 1.33,
-      "a_running": 5,
+      "time_tag": "2026-12-24T09:00:00",
+      "Kp": 4,
+      "a_running": 27,
       "station_count": 8
     },
     {
-      "time_tag": "2026-12-07T00:00:00",
-      "Kp": 2.67,
-      "a_running": 12,
+      "time_tag": "2026-12-24T12:00:00",
+      "Kp": 4.67,
+      "a_running": 39,
       "station_count": 8
     },
     {
-      "time_tag": "2026-12-07T03:00:00",
-      "Kp": 3,
-      "a_running": 15,
+      "time_tag": "2026-12-24T15:00:00",
+      "Kp": 5.33,
+      "a_running": 56,
       "station_count": 8
     },
     {
-      "time_tag": "2026-12-07T06:00:00",
-      "Kp": 2.33,
-      "a_running": 9,
+      "time_tag": "2026-12-24T18:00:00",
+      "Kp": 5.67,
+      "a_running": 67,
       "station_count": 8
     },
     {
-      "time_tag": "2026-12-07T09:00:00",
-      "Kp": 1.67,
-      "a_running": 6,
+      "time_tag": "2026-12-24T21:00:00",
+      "Kp": 3.67,
+      "a_running": 22,
       "station_count": 8
     },
     {
-      "time_tag": "2026-12-07T12:00:00",
-      "Kp": 1,
-      "a_running": 4,
+      "time_tag": "2026-12-25T00:00:00",
+      "Kp": 3.33,
+      "a_running": 18,
       "station_count": 8
     }
   ]
