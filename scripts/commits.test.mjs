@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { COMMIT_KINDS as APP_KINDS } from '../src/entities/commit/model/types.ts'
-import { branchNameOf, COMMIT_KINDS, findCommitsProblem, kindOf, toSystem } from './fetch-commits.mjs'
+import { branchNameOf, COMMIT_KINDS, findCommitsProblem, kindOf, listRepos, toSystem } from './fetch-commits.mjs'
 
 const repo = { name: 'sample', description: null, created_at: '2026-11-01T00:00:00Z', pushed_at: '2026-11-03T00:00:00Z' }
 // API 응답의 커밋 하나(필요한 필드만)
@@ -84,5 +84,38 @@ describe('findCommitsProblem', () => {
   })
   it('문제가 없으면 null이다', () => {
     expect(findCommitsProblem([system], [])).toBeNull()
+  })
+})
+
+describe('listRepos', () => {
+  // 쪽 번호에 맞춰 잘라 주는 가짜 API. 공개 저장소 total개가 있는 계정처럼 답합니다.
+  const fakeApi = (total, extra = []) => {
+    const all = [...Array.from({ length: total }, (_, index) => ({ name: `repo-${index + 1}` })), ...extra]
+    const calls = []
+    const getJson = async (url) => {
+      calls.push(url)
+      const page = Number(new URL(url).searchParams.get('page') ?? 1)
+      const perPage = Number(new URL(url).searchParams.get('per_page'))
+      return all.slice((page - 1) * perPage, page * perPage)
+    }
+    return { getJson, calls }
+  }
+
+  it('저장소가 100개를 넘으면 다음 쪽까지 받는다', async () => {
+    const { getJson, calls } = fakeApi(101)
+    const repos = await listRepos(getJson)
+    expect(repos).toHaveLength(101)
+    expect(repos.at(-1).name).toBe('repo-101')
+    expect(calls).toHaveLength(2)
+  })
+  it('한 쪽을 다 채우지 못하면 거기서 멈추고, 포크·비공개·보관된 저장소는 뺀다', async () => {
+    const { getJson, calls } = fakeApi(3, [
+      { name: 'fork', fork: true },
+      { name: 'private', private: true },
+      { name: 'old', archived: true },
+    ])
+    const repos = await listRepos(getJson)
+    expect(repos.map((repo) => repo.name)).toEqual(['repo-1', 'repo-2', 'repo-3'])
+    expect(calls).toHaveLength(1)
   })
 })

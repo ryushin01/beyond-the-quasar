@@ -111,6 +111,18 @@ export function findCommitsProblem(systems, failures) {
   return null
 }
 
+// 공개 저장소 목록(내가 만든 것만: 포크·보관된 저장소 제외). 한 쪽에 100개까지만 오므로 다 채운 쪽이 오면 다음 쪽도 받습니다.
+// 중간 쪽 요청이 실패하면 getJson이 빈 배열을 주고 실패로 적어 두므로, 잘린 목록은 스냅샷으로 저장되지 않습니다.
+export async function listRepos(getJson) {
+  const repos = []
+  for (let page = 1; ; page++) {
+    const batch = await getJson(`${API}/users/${OWNER}/repos?type=owner&per_page=${PER_PAGE}&sort=created&direction=asc&page=${page}`)
+    repos.push(...batch)
+    if (batch.length < PER_PAGE) break
+  }
+  return repos.filter((repo) => !repo.fork && !repo.private && !repo.archived)
+}
+
 // ── 아래는 실제로 받는 부분(직접 실행했을 때만) ──────────────────────────
 
 // 요청 실패를 모아 둡니다. 하나라도 있으면 스냅샷을 쓰지 않습니다(반쯤 빈 은하를 올리지 않게).
@@ -138,10 +150,7 @@ async function getJson(url) {
 }
 
 async function main() {
-  // 공개 저장소 목록(내가 만든 것만: 포크·보관된 저장소 제외)
-  const repos = (await getJson(`${API}/users/${OWNER}/repos?type=owner&per_page=100&sort=created&direction=asc`)).filter(
-    (repo) => !repo.fork && !repo.private && !repo.archived,
-  )
+  const repos = await listRepos(getJson)
   const systems = []
   for (const repo of repos) {
     // 기본 가지에서 닿는 커밋을 최신부터 받습니다(병합으로 들어온 가지의 커밋도 함께 옴).
