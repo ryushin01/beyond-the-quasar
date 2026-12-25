@@ -4,7 +4,7 @@ Beyond the Quasar는 서버 없이 동작합니다. 공개 자료의 스냅샷�
 
 ## 1. 스냅샷 갱신 (매주)
 
-궤도가 기준이고, 소행성·우주 기상은 실패해도 궤도 갱신을 막지 않습니다. `GITHUB_TOKEN`으로 한 커밋은 push 이벤트를 만들지 않아, 커밋했을 때 배포 워크플로를 직접 부릅니다.
+궤도가 기준이고, 소행성·우주 기상·커밋 기록은 실패해도 궤도 갱신을 막지 않습니다(이슈로만 알림). `GITHUB_TOKEN`으로 한 커밋은 push 이벤트를 만들지 않아, 커밋했을 때 배포 워크플로를 직접 부릅니다.
 
 ```mermaid
 sequenceDiagram
@@ -26,6 +26,9 @@ sequenceDiagram
     end
     스케줄->>스케줄: bun run test:snapshot (스냅샷 검사)
     스케줄->>스크립트: bun run data:neo, data:space-weather, data:commits (실패해도 계속)
+    opt 셋 중 실패한 것이 있음
+        스케줄->>저장소: "보조 스냅샷 갱신 실패" 이슈 열기 또는 댓글
+    end
     alt 바뀐 내용 없음
         스케줄-->>스케줄: 종료
     else 바뀜
