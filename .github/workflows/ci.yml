@@ -22,6 +22,24 @@ env:
   BUN_VERSION: 1.4.4
 
 jobs:
+  # 커밋 기록 전체에 비밀값이 섞였는지 봅니다(무료 바이너리, 버전과 체크섬 고정). 문서만 바뀌어도 늘 돕니다.
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: 비밀값 검사(gitleaks)
+        env:
+          GITLEAKS_VERSION: 8.30.1
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/gitleaks.tar.gz" "https://github.com/gitleaks/gitleaks/releases/download/v$GITLEAKS_VERSION/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "$GITLEAKS_SHA256  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner .
+
   changes:
     name: 바뀐 범위
     runs-on: ubuntu-latest
@@ -300,7 +318,7 @@ jobs:
   # 필수 검사로 걸 작업입니다. 앞선 작업이 실패·취소되면 실패하고, 건너뛴 것(문서만 바뀐 PR의 무거운 작업)은 통과로 봅니다.
   verify:
     if: always()
-    needs: [changes, static, docs-format, build, e2e, visual, lighthouse, component]
+    needs: [changes, secrets, static, docs-format, build, e2e, visual, lighthouse, component]
     runs-on: ubuntu-latest
     steps:
       - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')

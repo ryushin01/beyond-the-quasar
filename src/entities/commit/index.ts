@@ -17,7 +17,6 @@ export {
   groupOf,
   type BranchRow,
   type CommitGroup,
-  type CommitKind,
   type CommitRow,
   type CommitsSnapshot,
   type RepoSystem,
