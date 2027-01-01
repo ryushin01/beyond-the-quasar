@@ -1,5 +1,11 @@
 # 버전 기록
 
+## 1.13.4 (2027-01-01)
+
+의존성 묶음을 올렸습니다(Dependabot #104를 ryushin01 커밋으로 다시 만듦). 화면 동작은 같습니다.
+
+- 의존성: UnoCSS·`@unocss/preset-wind4` 66.15.0, Quasar 2.37.0, three.js·`@types/three` 0.188.0, Vue 3.5.48, vue-i18n 11.6.0, vue-router 5.7.7, `@intlify/unplugin-vue-i18n` 11.2.10, `@vitejs/plugin-vue` 6.1.2, `eslint-plugin-vue` 10.14.0, Stylelint 18.3.0
+
 ## 1.13.3 (2026-12-25)
 
 감사(2026-12-24)에서 나온 스냅샷 갱신의 빈틈 두 가지를 고쳤습니다. 화면 동작은 그대로입니다.
