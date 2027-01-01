@@ -45,7 +45,7 @@
     "@fontsource/saira-condensed": "^5.3.0",
     "@quasar/extras": "^2.1.0",
     "@sentry/browser": "^11.28.0",
-    "@tanstack/vue-query": "^5.108.8",
+    "@tanstack/vue-query": "^5.109.0",
     "@unocss/preset-wind4": "^66.15.0",
     "@vueuse/core": "^15.1.0",
     "astronomy-engine": "^2.1.19",
@@ -86,7 +86,7 @@
     "@types/three": "0.188.0",
     "@types/topojson-client": "^3.1.5",
     "@types/topojson-specification": "^1.0.5",
-    "@typescript-eslint/parser": "^8.76.0",
+    "@typescript-eslint/parser": "^8.79.0",
     "@vitejs/plugin-vue": "^6.1.2",
     "@vitest/coverage-v8": "5.1.2",
     "@vue/test-utils": "^2.6.0",
@@ -101,7 +101,7 @@
     "husky": "^9.1.7",
     "jsdom": "^31.3.0",
     "lint-staged": "^17.7.0",
-    "oxlint": "^1.98.0",
+    "oxlint": "^1.100.0",
     "postcss-html": "^2.0.1",
     "prettier": "^3.10.3",
     "sass-embedded": "^1.109.0",
@@ -114,7 +114,7 @@
     "vite": "7.3.8",
     "vitest": "5",
     "vue-eslint-parser": "^10.5.1",
-    "vue-tsc": "^3.4.3"
+    "vue-tsc": "^3.4.5"
   },
   "overrides": {
     "vite": "7.3.8"
