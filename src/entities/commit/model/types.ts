@@ -3,7 +3,6 @@
 // 커밋 종류. 스냅샷에는 이 목록에서의 순서(번호)만 적혀 있습니다.
 // [주의] 순서를 바꾸면 scripts/fetch-commits.mjs의 COMMIT_KINDS도 함께 바꿔야 합니다(테스트가 두 목록이 같은지 확인).
 export const COMMIT_KINDS = ['feat', 'fix', 'refactor', 'perf', 'docs', 'test', 'style', 'chore', 'ci', 'build', 'merge', 'other'] as const
-export type CommitKind = (typeof COMMIT_KINDS)[number]
 
 // 화면에서 색으로 나누는 네 묶음: 기능, 수정, 병합, 그 밖(문서·정리·검사 등)
 export const COMMIT_GROUPS = ['feat', 'fix', 'merge', 'other'] as const

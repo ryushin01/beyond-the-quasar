@@ -1,5 +1,14 @@
 # 버전 기록
 
+## 1.13.5 (2027-01-01)
+
+CI에 비밀값 검사를 넣고 의존성을 올렸습니다. 화면 동작은 같습니다.
+
+- CI: 비밀값 검사(gitleaks 8.30.1, 체크섬 고정)를 CI와 커밋 훅에 넣음. CI는 커밋 기록 전체를, 훅은 커밋할 변경만 봄
+- 의존성(Dependabot #106을 ryushin01 커밋으로 다시 만듦): `@tanstack/vue-query` 5.109.0, `@typescript-eslint/parser` 8.79.0, oxlint 1.100.0, vue-tsc 3.4.5
+- 의존성: sass-embedded 2.1.0(주 버전, Dependabot #107). `quasar.sass`를 1.109.0과 2.1.0으로 각각 컴파일한 CSS가 바이트까지 같음을 확인함
+- 정리: 쓰지 않는 코드를 지움(`CommitKind` 타입)
+
 ## 1.13.4 (2027-01-01)
 
 의존성 묶음을 올렸습니다(Dependabot #104를 ryushin01 커밋으로 다시 만듦). 화면 동작은 같습니다.
